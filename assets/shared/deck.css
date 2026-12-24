@@ -2436,3 +2436,143 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .iw-compact .iw-ditem{padding:7px 10px;gap:3px}
 .iw-compact .iw-ditem-top b{font-size:12px}
 .iw-compact .iw-ditem-sub{font-size:11px}
+
+/* === Corporate Keynote Editorial Widgets (Phase 6) === */
+.kn-root{width:100%;height:100%;display:flex;flex-direction:column;font-family:inherit;color:#262A34}
+.kn-shell{flex:1;min-height:0;display:flex;flex-direction:column;background:#F4F4F5;border:1px solid #E4E4E7;border-radius:14px;padding:18px 20px;gap:14px;overflow:hidden}
+.kn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #E4E4E7}
+.kn-head-l{display:flex;align-items:baseline;gap:10px;min-width:0}
+.kn-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2563EB}
+.kn-sub{font-size:12.5px;color:#52525B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-meta{font-size:11.5px;color:#52525B;font-weight:500;white-space:nowrap}
+
+/* Two-column keynote stage (Trend & Portfolio) */
+.kn-grid-2{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(250px,0.88fr);gap:16px;align-items:stretch}
+.kn-col-main{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.kn-col-side{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+
+/* KPI Tabs (1230 Trend) */
+.kn-kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kn-kpi{appearance:none;text-align:left;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .16s,box-shadow .16s,transform .16s;color:#262A34}
+.kn-kpi:hover{border-color:#A1A1AA}
+.kn-kpi.is-active{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,235,.14),0 4px 12px rgba(38,42,52,.05)}
+.kn-kpi-num{font-size:28px;font-weight:800;line-height:1.08;letter-spacing:-.03em;color:#262A34}
+.kn-kpi.is-active .kn-kpi-num{color:#2563EB}
+.kn-kpi-lbl{font-size:12.5px;font-weight:700;color:#262A34;line-height:1.3}
+.kn-kpi-src{font-size:11px;color:#52525B;margin-top:2px}
+
+/* Chart Card */
+.kn-chart-card{flex:1;min-height:0;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.kn-chart-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kn-chart-title{font-size:15px;font-weight:700;color:#262A34;margin:0}
+.kn-chart-tag{font-size:11.5px;font-weight:600;color:#52525B}
+.kn-svg-wrap{width:100%;display:block}
+.kn-svg-wrap svg{width:100%;height:auto;display:block}
+.kn-takeaway{background:#F4F4F5;border-radius:10px;padding:11px 14px;display:flex;flex-direction:column;gap:4px}
+.kn-takeaway p{margin:0;font-size:13px;line-height:1.5;color:#262A34;font-weight:500}
+.kn-takeaway small{font-size:11px;color:#52525B}
+
+/* Editorial visual frame */
+.kn-art{background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;overflow:hidden;position:relative;flex-shrink:0}
+.kn-art img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.kn-art-43{aspect-ratio:4/3}
+.kn-art-wide{height:128px;width:252px}
+
+/* White executive callout card */
+.kn-callout{flex:1;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.kn-callout-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2563EB}
+.kn-callout-t{font-size:14.5px;font-weight:700;line-height:1.38;color:#262A34;margin:0}
+.kn-callout-p{font-size:12.5px;line-height:1.55;color:#52525B;margin:0}
+
+/* === Keynote Roadmap (1230 #4) === */
+.kn-rm-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:14px 18px}
+.kn-rm-btext{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.kn-rm-btitle{margin:0;font-size:16px;font-weight:800;color:#262A34;letter-spacing:-.02em}
+.kn-rm-axes{display:flex;flex-wrap:wrap;gap:14px}
+.kn-rm-axis{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#262A34}
+.kn-rm-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.kn-rm-dot.is-def{background:#262A34}
+.kn-rm-dot.is-bld{background:#2563EB}
+
+.kn-rm-trackwrap{position:relative;padding-top:12px}
+.kn-rm-line{position:absolute;top:24px;left:9%;right:9%;height:2px;background:#E4E4E7;z-index:0}
+.kn-rm-fill{height:100%;background:#2563EB;transition:width .24s ease;width:0%}
+.kn-rm-days{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kn-rm-card{appearance:none;text-align:left;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:border-color .16s,box-shadow .16s;color:#262A34}
+.kn-rm-card:hover{border-color:#A1A1AA}
+.kn-rm-card.is-active{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,235,.14),0 4px 12px rgba(38,42,52,.05)}
+.kn-rm-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.kn-rm-num{width:24px;height:24px;border-radius:50%;background:#F4F4F5;color:#262A34;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.kn-rm-card.is-active .kn-rm-num{background:#2563EB;color:#FFFFFF}
+.kn-rm-date{font-size:11.5px;font-weight:700;color:#52525B}
+.kn-rm-card b{font-size:13px;font-weight:700;line-height:1.32;color:#262A34}
+.kn-rm-card small{font-size:11.5px;color:#52525B;line-height:1.35}
+
+.kn-rm-detail{flex:1;min-height:0;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:22px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:center}
+.kn-rm-dcol{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kn-rm-dcol + .kn-rm-dcol{border-left:1px solid #E4E4E7;padding-left:16px}
+.kn-rm-dk{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#52525B}
+.kn-rm-dk.is-pri{color:#2563EB}
+.kn-rm-dk.is-ok{color:#1F7A4C}
+.kn-rm-dv{margin:0;font-size:13.8px;line-height:1.62;color:#262A34;font-weight:500}
+
+/* === Keynote Portfolio Before -> After (0108 #26) === */
+.kn-seg-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kn-seg-btn{appearance:none;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;color:#52525B;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;transition:border-color .16s,color .16s,box-shadow .16s}
+.kn-seg-btn:hover{border-color:#A1A1AA;color:#262A34}
+.kn-seg-btn.is-active{border-color:#2563EB;color:#262A34;box-shadow:0 0 0 2px rgba(37,99,235,.14)}
+.kn-seg-n{font-size:11px;font-weight:800;color:#2563EB}
+
+.kn-ba-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kn-ba-card{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid #E4E4E7}
+.kn-ba-card.is-before{background:#F4F4F5}
+.kn-ba-card.is-after{background:#FFFFFF}
+.kn-ba-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.kn-ba-k.is-warn{color:#A94409}
+.kn-ba-k.is-ok{color:#1F7A4C}
+.kn-ba-quote{margin:0;font-size:15.2px;line-height:1.62;font-weight:600;color:#262A34}
+.kn-ba-card.is-before .kn-ba-quote{color:#52525B;font-weight:500}
+.kn-ba-why{margin:auto 0 0;padding-top:8px;border-top:1px solid #E4E4E7;font-size:12px;line-height:1.45;color:#52525B}
+
+.kn-qa-strip{background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:13px 16px;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.kn-qa-col{display:flex;flex-direction:column;gap:4px}
+.kn-qa-col + .kn-qa-col{border-left:1px solid #E4E4E7;padding-left:14px}
+.kn-qa-col p{margin:0;font-size:12.5px;line-height:1.5;color:#262A34;font-weight:500}
+
+.kn-checklist{flex:1;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+.kn-chk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kn-chk-item{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35;color:#52525B;padding:5px 7px;border-radius:8px;border:1px solid transparent}
+.kn-chk-item.is-active{color:#262A34;font-weight:700;border-color:#2563EB;background:#F4F4F5}
+.kn-chk-dot{width:7px;height:7px;border-radius:50%;background:#1F7A4C;flex:none}
+
+/* Responsive (1280 & Mobile 390) */
+@media (max-width:1100px){
+  .kn-grid-2{grid-template-columns:1fr}
+  .kn-rm-days{grid-template-columns:1fr}
+  .kn-rm-line{display:none}
+  .kn-rm-detail{grid-template-columns:1fr}
+  .kn-rm-dcol + .kn-rm-dcol{border-left:none;border-top:1px solid #E4E4E7;padding-left:0;padding-top:10px}
+  .kn-rm-banner{flex-direction:column;align-items:flex-start}
+  .kn-art-wide{width:100%;height:140px}
+  .kn-seg-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kn-ba-grid,.kn-qa-strip{grid-template-columns:1fr}
+  .kn-qa-col + .kn-qa-col{border-left:none;border-top:1px solid #E4E4E7;padding-left:0;padding-top:10px}
+}
+@media (max-width:640px){
+  .kn-shell{padding:12px;gap:10px}
+  .kn-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .kn-kpi-row{grid-template-columns:1fr}
+  .kn-kpi-num{font-size:24px}
+  .kn-seg-row{grid-template-columns:1fr}
+}
+
+/* Keynote Portfolio Red-Flag Comparison */
+.kn-rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kn-rf-box{border:1px solid #E4E4E7;border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.kn-rf-box.is-bad{background:#F4F4F5}
+.kn-rf-box.is-good{background:#FFFFFF}
+.kn-rf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.kn-rf-list li{font-size:12.3px;line-height:1.45;color:#262A34}
+.kn-rf-list li b{display:block;font-size:12.5px;font-weight:700;color:#262A34;margin-bottom:1px}
+.kn-rf-list li span{color:#52525B}
+@media (max-width:900px){.kn-rf-grid{grid-template-columns:1fr}}
