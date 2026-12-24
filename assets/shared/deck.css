@@ -2392,3 +2392,47 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
   .iw-cw-body{flex:none;overflow-x:auto;overflow-y:visible}
   .iw-cw-bar{flex-wrap:wrap;gap:6px}
 }
+
+
+/* =====================================================================
+   PHASE 4 GENERIC STRIPE FLOW & INTERACTIVE CONSOLE WIDGETS (VINC DTCG)
+   ===================================================================== */
+.iw-fl-grid{display:flex;flex-direction:column;gap:8px;width:100%}
+.iw-fl-link{display:none}
+.iw-fl-node{appearance:none;border:0;text-align:left;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;background:#FFFFFF;color:#262A34;cursor:pointer;box-shadow:0 0 0 1px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);transition:box-shadow .18s cubic-bezier(.22,1,.36,1),transform .18s}
+.iw-fl-node:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(15,23,42,.16),0 6px 14px rgba(15,23,42,.07)}
+.iw-fl-node.is-active{box-shadow:0 0 0 2px #2563EB,0 8px 20px rgba(37,99,235,.12)}
+.iw-fl-n{font-family:var(--mono);font-size:11px;font-weight:800;color:#52525B;width:28px;height:24px;border-radius:6px;background:#F4F4F5;display:inline-flex;align-items:center;justify-content:center}
+.iw-fl-node.is-active .iw-fl-n{background:#2563EB;color:#FFFFFF}
+.iw-fl-node b{font-size:13px;font-weight:700;color:#262A34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iw-fl-node small{font-family:var(--mono);font-size:11px;color:#52525B;white-space:nowrap}
+
+.iw-dlist{display:flex;flex-direction:column;gap:8px;width:100%}
+.iw-ditem{appearance:none;border:0;text-align:left;width:100%;display:flex;flex-direction:column;gap:6px;padding:11px 13px;border-radius:11px;background:#FFFFFF;color:#262A34;cursor:pointer;box-shadow:0 0 0 1px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);transition:box-shadow .18s cubic-bezier(.22,1,.36,1),transform .18s}
+.iw-ditem:hover{transform:translateY(-1px)}
+.iw-ditem.is-active{box-shadow:0 0 0 2px #2563EB,0 8px 20px rgba(37,99,235,.12)}
+.iw-ditem.is-bad .iw-bar i{background:#A94409}
+.iw-ditem-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.iw-ditem-top b{font-size:13px;font-weight:700;color:#262A34}
+.iw-ditem-top em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700}
+.iw-ditem-top em.is-ok{color:#1F7A4C}
+.iw-ditem-top em.is-warn{color:#A94409}
+.iw-ditem-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:11.5px;color:#52525B}
+.iw-ditem-sub strong{font-family:var(--mono);font-size:11px;color:#262A34;flex:none}
+
+.iw-compact .iw-fl-node{padding:8px 10px;gap:8px}
+.iw-compact .iw-fl-node b{font-size:12px}
+.iw-compact .iw-fl-node small{font-size:10px}
+.iw-compact .iw-ditem{padding:9px 10px;gap:4px}
+@media (max-width:760px){
+  .iw-fl-node{grid-template-columns:30px minmax(0,1fr);row-gap:2px}
+  .iw-fl-node small{grid-column:2;white-space:normal}
+}
+
+
+/* Keep compact multi-row dash/flow headers always visible from top */
+.iw-compact .iw-window{justify-content:flex-start}
+.iw-compact .iw-dlist{gap:5px}
+.iw-compact .iw-ditem{padding:7px 10px;gap:3px}
+.iw-compact .iw-ditem-top b{font-size:12px}
+.iw-compact .iw-ditem-sub{font-size:11px}
