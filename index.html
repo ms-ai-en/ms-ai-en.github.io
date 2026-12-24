@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>[Microsoft] AI 엔지니어 통합 강의 포털</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/portal/portal.css">
+</head>
+<body>
+  <div class="stripe-page">
+    <div class="guide-rails" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <main class="stripe-shell">
+      <header class="portal-header">
+        <h1 class="brand-heading">
+          <img id="homeMsLogo" src="" alt="Microsoft">
+          <span>Microsoft AI Engineer 과정</span>
+        </h1>
+      </header>
+
+      <section aria-label="강의 교안 목록">
+        <div class="session-grid" id="sessionGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-bg" id="drawerBg" role="dialog" aria-modal="true" aria-label="상세 정보">
+    <div class="drawer-card" id="drawerCard"></div>
+  </div>
+
+  <script src="./assets/shared/icons-manifest.js"></script>
+  <script src="./assets/portal/sessions-data.js"></script>
+  <script src="./assets/portal/portal.js"></script>
+</body>
+</html>

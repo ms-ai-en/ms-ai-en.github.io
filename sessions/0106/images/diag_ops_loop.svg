@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F6CBD"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+      .t { font-size: 15px; font-weight: 800; fill: #0F172A; }
+      .s { font-size: 12px; font-weight: 600; fill: #475569; }
+      .b { font-size: 11px; font-weight: 800; fill: #0F6CBD; }
+    </style>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="#F8FAFC"/>
+  <text x="36" y="42" class="t" style="font-size:18px;">프로덕션 AI 서비스 4단계 운영·품질·컴플라이언스 순환 구조</text>
+
+  <rect x="36" y="84" width="200" height="196" rx="14" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="54" y="114" class="b">STAGE 1 · DEPLOY</text>
+  <text x="54" y="142" class="t">ACA 무키 배포</text>
+  <text x="54" y="170" class="s">• Managed Identity RBAC</text>
+  <text x="54" y="194" class="s">• Key Vault 비밀 참조</text>
+  <text x="54" y="218" class="s">• Canary 90/10 분할</text>
+  <text x="54" y="242" class="s">• /health · /ready 점검</text>
+
+  <line x1="236" y1="182" x2="268" y2="182" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#ar2)"/>
+
+  <rect x="275" y="84" width="200" height="196" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+  <text x="293" y="114" class="b">STAGE 2 · OBSERVE</text>
+  <text x="293" y="142" class="t">OTel · App Insights</text>
+  <text x="293" y="170" class="s">• 에이전트·도구 스팬 추적</text>
+  <text x="293" y="194" class="s">• 토큰·지연·성공률 집계</text>
+  <text x="293" y="218" class="s">• 전송 전 PII 마스킹</text>
+  <text x="293" y="242" class="s">• SLO 위반 자동 알람</text>
+
+  <line x1="475" y1="182" x2="507" y2="182" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#ar2)"/>
+
+  <rect x="514" y="84" width="200" height="196" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="532" y="114" class="b">STAGE 3 · EVAL &amp; RED TEAM</text>
+  <text x="532" y="142" class="t">품질 · 공격 내성 검증</text>
+  <text x="532" y="170" class="s">• 골든셋 Groundedness</text>
+  <text x="532" y="194" class="s">• CI 릴리스 게이트 차단</text>
+  <text x="532" y="218" class="s">• PyRIT Red Team 스캔</text>
+  <text x="532" y="242" class="s">• ASR 5% 이하 유지</text>
+
+  <line x1="714" y1="182" x2="746" y2="182" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#ar2)"/>
+
+  <rect x="753" y="84" width="175" height="196" rx="14" fill="#FFFFFF" stroke="#0E7A0D" stroke-width="2"/>
+  <text x="771" y="114" style="font-size:11px;font-weight:800;fill:#0E7A0D;">STAGE 4 · COMPLY</text>
+  <text x="771" y="142" class="t">방어 · AI 기본법</text>
+  <text x="771" y="170" class="s">• Prompt Shields 차단</text>
+  <text x="771" y="194" class="s">• 제31조 사전 고지</text>
+  <text x="771" y="218" class="s">• 기계판독 헤더 표시</text>
+  <text x="771" y="242" class="s">• 제34조 인간 감독</text>
+
+  <!-- Continuous improvement return arrow -->
+  <path d="M 840 280 L 840 365 L 136 365 L 136 288" fill="none" stroke="#0F6CBD" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#ar2)"/>
+  <rect x="330" y="348" width="320" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="352" y="369" class="b">운영 실패·공격 로그 -> 골든셋 편입 -> 다음 릴리스 반영</text>
+</svg>

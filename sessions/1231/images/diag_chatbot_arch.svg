@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .t-h { font-family: 'Inter','Noto Sans KR',sans-serif; font-weight: 700; fill: #0A2540; }
+      .t-b { font-family: 'Inter','Noto Sans KR',sans-serif; font-weight: 500; fill: #425466; }
+      .t-s { font-family: 'Inter','Noto Sans KR',sans-serif; font-weight: 600; fill: #697386; }
+      .t-m { font-family: 'JetBrains Mono','Consolas',monospace; font-weight: 600; fill: #1E293B; }
+      .t-w { font-family: 'Inter','Noto Sans KR',sans-serif; font-weight: 700; fill: #FFFFFF; }
+      .t-mw { font-family: 'JetBrains Mono','Consolas',monospace; font-weight: 500; fill: #E2E8F0; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+
+  <text x="56" y="64" class="t-h" font-size="26">누적 실습: 업무 챗봇 6-파일 골격과 후속 회차 확장 지도</text>
+  <text x="56" y="96" class="t-b" font-size="16">오늘 완성하는 6개 파일은 일회성 데모가 아니라 01/04 RAG · 01/05 Agent · 01/06 운영으로 확장되는 기준 골격입니다.</text>
+
+  <!-- Left: 6-file skeleton -->
+  <rect x="56" y="140" width="620" height="516" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="56" y="140" width="620" height="46" rx="14" fill="#0F172A"/>
+  <text x="82" y="170" class="t-w" font-size="16">12/31 산출물: foundry-chatbot-starter/ (6개 핵심 모듈 + pytest)</text>
+
+  <rect x="82" y="208" width="274" height="86" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="100" y="236" class="t-m" font-size="14" fill="#1D4ED8">app.py</text>
+  <text x="100" y="260" class="t-b" font-size="13">Streamlit 멀티턴 UI 진입점</text>
+  <text x="100" y="280" class="t-b" font-size="12.5">스트리밍 출력 · 누적 토큰 표시</text>
+
+  <rect x="376" y="208" width="274" height="86" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="394" y="236" class="t-m" font-size="14" fill="#1D4ED8">chat.py</text>
+  <text x="394" y="260" class="t-b" font-size="13">AIProjectClient + Responses API</text>
+  <text x="394" y="280" class="t-b" font-size="12.5">429 재시도 · refusal · 슬라이딩 윈도우</text>
+
+  <rect x="82" y="314" width="274" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="100" y="342" class="t-m" font-size="14">prompts.py</text>
+  <text x="100" y="366" class="t-b" font-size="13">버전 주석 + 4계층 시스템 프롬프트</text>
+  <text x="100" y="386" class="t-b" font-size="12.5">XML 구분자 인젝션 1차 방어</text>
+
+  <rect x="376" y="314" width="274" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="394" y="342" class="t-m" font-size="14">schemas.py</text>
+  <text x="394" y="366" class="t-b" font-size="13">Pydantic strict TicketRoute</text>
+  <text x="394" y="386" class="t-b" font-size="12.5">IntentCategory · Department Enum</text>
+
+  <rect x="82" y="420" width="274" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="100" y="448" class="t-m" font-size="14">.env.example</text>
+  <text x="100" y="472" class="t-b" font-size="13">PROJECT_ENDPOINT · DEPLOYMENT</text>
+  <text x="100" y="492" class="t-b" font-size="12.5">API 키 미포함 (Entra ID 표준)</text>
+
+  <rect x="376" y="420" width="274" height="86" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="394" y="448" class="t-m" font-size="14" fill="#047857">tests/test_skeleton.py</text>
+  <text x="394" y="472" class="t-b" font-size="13">오프라인 pytest 8종 자동 검증</text>
+  <text x="394" y="492" class="t-b" font-size="12.5">PR CI 게이트(12/30)와 즉시 연동</text>
+
+  <rect x="82" y="528" width="568" height="104" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="104" y="558" class="t-h" font-size="15">실무 분리 원칙</text>
+  <text x="104" y="584" class="t-b" font-size="13.5">UI(app.py)와 호출 로직(chat.py), 프롬프트(prompts.py), 스키마(schemas.py)를 분리해 두면</text>
+  <text x="104" y="608" class="t-b" font-size="13.5">기업 프로젝트에서 Streamlit을 FastAPI/React로 교체해도 핵심 LLM 로직을 그대로 재사용합니다.</text>
+
+  <!-- Right: Future Extensions -->
+  <line x1="676" y1="250" x2="732" y2="220" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="676" y1="398" x2="732" y2="398" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="676" y1="546" x2="732" y2="574" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="740" y="140" width="484" height="154" rx="14" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.8"/>
+  <text x="766" y="176" class="t-s" font-size="13" fill="#0284C7">NEXT · 01/04 RAG 아키텍처</text>
+  <text x="766" y="206" class="t-h" font-size="18">Azure AI Search 하이브리드 검색 주입</text>
+  <text x="766" y="236" class="t-b" font-size="13.5">prompts.py의 그라운딩 슬롯에 사내 문서 검색 결과와</text>
+  <text x="766" y="258" class="t-b" font-size="13.5">출처 인용(citation)을 연결해 환각을 차단합니다.</text>
+
+  <rect x="740" y="320" width="484" height="154" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="766" y="356" class="t-s" font-size="13" fill="#0F766E">NEXT · 01/05 Foundry Agent · MCP</text>
+  <text x="766" y="386" class="t-h" font-size="18">Responses API에서 도구·MCP 승인 실행으로</text>
+  <text x="766" y="416" class="t-b" font-size="13.5">오늘 익힌 Responses API와 strict 스키마를 그대로 확장해</text>
+  <text x="766" y="438" class="t-b" font-size="13.5">Function Calling · 원격 MCP · HITL 승인 게이트를 붙입니다.</text>
+
+  <rect x="740" y="500" width="484" height="156" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="766" y="536" class="t-s" font-size="13" fill="#B45309">NEXT · 01/06 Azure 배포 · 운영 · 품질</text>
+  <text x="766" y="566" class="t-h" font-size="18">Foundry Evaluation · KQL · Container Apps</text>
+  <text x="766" y="596" class="t-b" font-size="13.5">usage 로그와 20행 회귀 평가셋을 자동화하고</text>
+  <text x="766" y="618" class="t-b" font-size="13.5">80/20 카나리 배포와 3시나리오 월 운영비표로 완성합니다.</text>
+</svg>

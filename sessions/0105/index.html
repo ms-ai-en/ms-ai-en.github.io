@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Microsoft Foundry Agent Service AI 에이전트 개발 · Microsoft AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/shared/deck.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="lnb" id="lnb">
+      <div class="lnb-top">
+        <a class="lnb-portal-link" href="../../index.html" aria-label="전체 강의 포털로 돌아가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>전체 강의 포털</span>
+        </a>
+        <button class="lnb-toggle-btn" id="btnLnbClose" type="button" aria-label="목차 접기" title="목차 접기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M15 10l-2 2 2 2"/></svg>
+        </button>
+      </div>
+      <div class="lnb-tree" id="lnbTree"></div>
+    </aside>
+
+    <div class="viewport">
+      <header class="hud-top">
+        <div class="hud-left">
+          <button class="hud-btn mob-btn" id="btnMobLnb" type="button">목차</button>
+          <button class="lnb-open-btn" id="btnLnbOpen" type="button" aria-label="목차 열기" title="목차 열기">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M13 10l2 2-2 2"/></svg>
+            <span>목차</span>
+          </button>
+          <div class="eyebrow-ul" id="hudCrumb"><span>표지</span></div>
+        </div>
+        <div class="hud-right">
+          <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)">
+            <img src="" id="gnbMsLogo" alt="Microsoft" style="width:14px;height:14px">
+            <span>Microsoft AI Engineer</span>
+          </span>
+          <button class="float-dock-tab" id="btnFloatOpen" type="button" aria-label="참고 링크 및 파일 열기">
+            <span>참고 자료</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="slide-wrap" id="slideWrap"></div>
+
+      <aside class="float-panel collapsed" id="floatPanel" aria-label="참고 링크 및 실습 파일">
+        <div class="fp-head">
+          <span class="fp-title" id="fpTitle">참고 자료</span>
+          <button class="fp-close" id="btnFloatClose" type="button" aria-label="패널 접기">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="fp-body">
+          <div class="fp-sec" id="fpSecLinks">
+            <button class="fp-sec-btn" data-fp-toggle="fpSecLinks" type="button">
+              <span>참고 링크</span><span class="fp-chev">▾</span>
+            </button>
+            <div class="fp-sec-body" id="fpLinksList"></div>
+          </div>
+          <div class="fp-sec" id="fpSecFiles">
+            <button class="fp-sec-btn" data-fp-toggle="fpSecFiles" type="button">
+              <span>실습 파일</span><span class="fp-chev">▾</span>
+            </button>
+            <div class="fp-sec-body" id="fpFilesList"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="gloss-pop" id="glossPop" role="tooltip" aria-hidden="true"></div>
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+  <div class="modal-bg" id="zoomBg" role="dialog" aria-modal="true">
+    <img class="zoom-img" id="zoomImg" alt="확대 이미지">
+  </div>
+
+  <script src="../../assets/shared/icons-manifest.js"></script>
+  <script src="./data.js"></script>
+  <script src="../../assets/shared/deck.js"></script>
+</body>
+</html>

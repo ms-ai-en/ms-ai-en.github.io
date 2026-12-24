@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0078D4"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="32" y="28" width="1216" height="664" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="72" y="84" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" font-weight="800" fill="#0F172A">Function Calling 4단계 실행 루프 (실행 주체는 모델이 아니라 내 앱)</text>
+  <text x="72" y="116" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" fill="#475569">모델은 구조화된 호출 요청(function_call)만 생성하며, 권한 통제 · 실행 · 예외 복구는 모두 애플리케이션 책임입니다.</text>
+
+  <!-- Step 1 -->
+  <rect x="72" y="160" width="256" height="210" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="92" y="180" width="68" height="26" rx="13" fill="#0078D4"/>
+  <text x="126" y="198" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 1</text>
+  <text x="92" y="236" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="800" fill="#0F172A">함수 스키마 선언</text>
+  <text x="92" y="266" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">이름 · 설명 · JSON Schema</text>
+  <text x="92" y="290" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">strict: true + enum/required</text>
+  <text x="92" y="314" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">"언제 쓰고 안 쓰는지" 명시</text>
+  <text x="92" y="346" font-family="'JetBrains Mono', 'Consolas', monospace" font-size="12" fill="#1D4ED8">tools=[get_leave_balance]</text>
+
+  <!-- Step 2 -->
+  <rect x="372" y="160" width="256" height="210" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <rect x="392" y="180" width="68" height="26" rx="13" fill="#4F46E5"/>
+  <text x="426" y="198" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 2</text>
+  <text x="392" y="236" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="800" fill="#0F172A">호출 요청 반환</text>
+  <text x="392" y="266" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">모델이 필요 시 function_call</text>
+  <text x="392" y="290" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">항목 목록 생성 (병렬 호출 가능)</text>
+  <text x="392" y="314" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">모델은 직접 코드를 실행 안 함</text>
+  <text x="392" y="346" font-family="'JetBrains Mono', 'Consolas', monospace" font-size="12" fill="#4338CA">call_id + arguments JSON</text>
+
+  <!-- Step 3 -->
+  <rect x="672" y="160" width="256" height="210" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <rect x="692" y="180" width="68" height="26" rx="13" fill="#0F766E"/>
+  <text x="726" y="198" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 3</text>
+  <text x="692" y="236" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="800" fill="#0F172A">내 앱 실행 · 제출</text>
+  <text x="692" y="266" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">권한 확인 · 승인 게이트 통과</text>
+  <text x="692" y="290" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">for item in response.output</text>
+  <text x="692" y="314" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">예외 시 안전한 오류 JSON 반환</text>
+  <text x="692" y="346" font-family="'JetBrains Mono', 'Consolas', monospace" font-size="12" fill="#047857">function_call_output 제출</text>
+
+  <!-- Step 4 -->
+  <rect x="972" y="160" width="236" height="210" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="992" y="180" width="68" height="26" rx="13" fill="#0F172A"/>
+  <text x="1026" y="198" text-anchor="middle" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP 4</text>
+  <text x="992" y="236" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="19" font-weight="800" fill="#0F172A">최종 응답 합성</text>
+  <text x="992" y="266" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">같은 conversation에 결과 반영</text>
+  <text x="992" y="290" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">근거 수치 기반 최종 답변 생성</text>
+  <text x="992" y="314" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" fill="#334155">필요 시 추가 도구 루프 반복</text>
+  <text x="992" y="346" font-family="'JetBrains Mono', 'Consolas', monospace" font-size="12" fill="#334155">responses.create(...)</text>
+
+  <!-- Arrows -->
+  <line x1="328" y1="265" x2="368" y2="265" stroke="#0078D4" stroke-width="3" marker-end="url(#arrB)"/>
+  <line x1="628" y1="265" x2="668" y2="265" stroke="#0078D4" stroke-width="3" marker-end="url(#arrB)"/>
+  <line x1="928" y1="265" x2="968" y2="265" stroke="#0F766E" stroke-width="3" marker-end="url(#arrT)"/>
+
+  <!-- Bottom Guardrail Strip -->
+  <rect x="72" y="420" width="1136" height="224" rx="16" fill="#0F172A"/>
+  <text x="104" y="464" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">실무 4대 주의점 (하네스 · 거버넌스 경계)</text>
+
+  <rect x="104" y="488" width="256" height="128" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="122" y="518" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#38BDF8">1. Run 10분 만료</text>
+  <text x="122" y="544" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">도구 출력 제출이 10분을</text>
+  <text x="122" y="566" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">넘기면 만료. 승인 대기 UI</text>
+  <text x="122" y="588" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">설계 시 타임아웃 처리 필수.</text>
+
+  <rect x="380" y="488" width="256" height="128" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="398" y="518" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#A78BFA">2. Toolbox 제외 대상</text>
+  <text x="398" y="544" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">Function Calling은 내 앱에서</text>
+  <text x="398" y="566" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">실행되므로 Foundry Toolbox에</text>
+  <text x="398" y="588" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">포함 불가 (직접 연결만 가능).</text>
+
+  <rect x="656" y="488" width="256" height="128" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="674" y="518" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#34D399">3. strict 예외 규칙</text>
+  <text x="674" y="544" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">기본은 strict: true 권장.</text>
+  <text x="674" y="566" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">단, Copilot harness 기반</text>
+  <text x="674" y="588" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">Prompt Agent는 strict 거부.</text>
+
+  <rect x="932" y="488" width="244" height="128" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="950" y="518" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FBBF24">4. 오류 복구 패턴</text>
+  <text x="950" y="544" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">스택/비밀값 노출 없이</text>
+  <text x="950" y="566" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">안전한 오류 JSON을 반환해</text>
+  <text x="950" y="588" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" fill="#CBD5E1">모델이 스스로 복구하도록 유도.</text>
+</svg>

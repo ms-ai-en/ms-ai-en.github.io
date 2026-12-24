@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <defs>
+    <marker id="ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F6CBD"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+      .t { font-size: 14px; font-weight: 800; fill: #0F172A; }
+      .s { font-size: 11.5px; font-weight: 600; fill: #475569; }
+      .b { font-size: 11px; font-weight: 800; fill: #0F6CBD; }
+      .k { font-size: 11.5px; font-weight: 800; fill: #0F172A; }
+    </style>
+  </defs>
+  <rect width="960" height="420" rx="16" fill="#F8FAFC"/>
+  <text x="36" y="42" class="t" style="font-size:18px;">기업 프로젝트 5일 수직 슬라이스(Vertical Slice) 실행 리듬</text>
+
+  <rect x="36" y="76" width="164" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="52" y="104" class="b">DAY 1 · 계약 고정</text>
+  <text x="52" y="128" class="t">PRD · RACI · API</text>
+  <text x="52" y="156" class="s">• 1p PRD · Non-Goal</text>
+  <text x="52" y="178" class="s">• ADR-001 아키텍처</text>
+  <text x="52" y="200" class="s">• OpenAPI 계약 확정</text>
+  <text x="52" y="222" class="s">• Linear 이슈 분해</text>
+  <text x="52" y="264" class="k">Gate: 계약 PR 머지</text>
+
+  <line x1="200" y1="182" x2="220" y2="182" stroke="#0F6CBD" stroke-width="2" marker-end="url(#ar9)"/>
+
+  <rect x="226" y="76" width="164" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="242" y="104" class="b">DAY 2 · 수직 슬라이스</text>
+  <text x="242" y="128" class="t">E2E 1기능 관통</text>
+  <text x="242" y="156" class="s">• UI -> API -> LLM</text>
+  <text x="242" y="178" class="s">• Mock -> 실응답 교체</text>
+  <text x="242" y="200" class="s">• Entra ID 무키 연동</text>
+  <text x="242" y="222" class="s">• PR 게이트 CI 가동</text>
+  <text x="242" y="264" class="k">Gate: E2E 200 OK</text>
+
+  <line x1="390" y1="182" x2="410" y2="182" stroke="#0F6CBD" stroke-width="2" marker-end="url(#ar9)"/>
+
+  <rect x="416" y="76" width="164" height="214" rx="12" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="432" y="104" class="b">DAY 3 · 에이전트·평가</text>
+  <text x="432" y="128" class="t">RAG · HITL · Eval</text>
+  <text x="432" y="156" class="s">• File Search · 인용</text>
+  <text x="432" y="178" class="s">• 쓰기 도구 HITL UI</text>
+  <text x="432" y="200" class="s">• 골든셋 30건 평가</text>
+  <text x="432" y="222" class="s">• Groundedness 4.0+</text>
+  <text x="432" y="264" class="b">Gate: Eval CI 통과</text>
+
+  <line x1="580" y1="182" x2="600" y2="182" stroke="#0F6CBD" stroke-width="2" marker-end="url(#ar9)"/>
+
+  <rect x="606" y="76" width="164" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="622" y="104" class="b">DAY 4 · 운영 · 보안</text>
+  <text x="622" y="128" class="t">ACA · Red Team</text>
+  <text x="622" y="156" class="s">• ACA 90/10 Canary</text>
+  <text x="622" y="178" class="s">• OTel · PII 마스킹</text>
+  <text x="622" y="200" class="s">• Red Team ASR &lt;= 5%</text>
+  <text x="622" y="222" class="s">• AI 기본법 헤더·고지</text>
+  <text x="622" y="264" class="k">Gate: 코드 동결(Freeze)</text>
+
+  <line x1="770" y1="182" x2="790" y2="182" stroke="#0F6CBD" stroke-width="2" marker-end="url(#ar9)"/>
+
+  <rect x="796" y="76" width="132" height="214" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+  <text x="812" y="104" class="k">DAY 5 · 데모</text>
+  <text x="812" y="128" class="t">발표 · 회고</text>
+  <text x="812" y="156" class="s">• 라이브 시연</text>
+  <text x="812" y="178" class="s">• 90초 백업 영상</text>
+  <text x="812" y="200" class="s">• KPT 팀 회고</text>
+  <text x="812" y="222" class="s">• Azure 리소스 정리</text>
+  <text x="812" y="264" class="k">Gate: 최종 릴리스</text>
+
+  <rect x="36" y="318" width="892" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="56" y="346" class="k">일일 협업 리듬 (Daily Cadence)</text>
+  <text x="56" y="370" class="s">09:40 데일리 스탠드업(10분 · 블로커 공유)  ->  14:00 중간 통합 체크(PR 머지)  ->  17:40 1분 데모 · 다음 날 리스크 확정</text>
+</svg>

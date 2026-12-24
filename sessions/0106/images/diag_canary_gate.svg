@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F6CBD"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D13438"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+      .t { font-size: 15px; font-weight: 800; fill: #0F172A; }
+      .s { font-size: 12px; font-weight: 600; fill: #475569; }
+      .b { font-size: 11px; font-weight: 800; fill: #0F6CBD; }
+      .br { font-size: 11px; font-weight: 800; fill: #D13438; }
+      .bg { font-size: 11px; font-weight: 800; fill: #0E7A0D; }
+    </style>
+  </defs>
+  <rect width="960" height="460" rx="16" fill="#F8FAFC"/>
+  <text x="36" y="42" class="t" style="font-size:18px;">Azure Container Apps 무키 OIDC 배포 · Canary 트래픽 분할 &amp; SLO 자동 롤백</text>
+
+  <!-- Step 1: GitHub Actions OIDC -->
+  <rect x="36" y="76" width="185" height="124" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="52" y="102" class="b">1. CI/CD · 무키 OIDC</text>
+  <text x="52" y="128" class="t">GitHub Actions</text>
+  <text x="52" y="150" class="s">pytest + Eval Gate 통과</text>
+  <text x="52" y="170" class="s">azure/login@v2 (키 0개)</text>
+  <text x="52" y="188" class="s">ACR 이미지 빌드·푸시</text>
+
+  <line x1="221" y1="138" x2="275" y2="138" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2: ACA Ingress Router -->
+  <rect x="282" y="76" width="175" height="124" rx="12" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="298" y="102" class="b">2. Ingress 트래픽 분할</text>
+  <text x="298" y="128" class="t">ACA Revision Router</text>
+  <text x="298" y="150" class="s">Managed Identity 활성</text>
+  <text x="298" y="170" class="s">Key Vault 비밀 참조</text>
+  <text x="298" y="188" class="s">Scale 0 ~ 10 자동 확장</text>
+
+  <!-- Split arrows -->
+  <path d="M 457 118 L 535 118" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M 457 162 L 496 162 L 496 270 L 535 270" fill="none" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="466" y="108" class="bg">90%</text>
+  <text x="464" y="256" class="b">10%</text>
+
+  <!-- Rev 1 Production -->
+  <rect x="542" y="68" width="195" height="104" rx="12" fill="#FFFFFF" stroke="#0E7A0D" stroke-width="2"/>
+  <text x="558" y="94" class="bg">Production (90%)</text>
+  <text x="558" y="118" class="t">ops-agent--rev01</text>
+  <text x="558" y="140" class="s">안정 검증 버전 유지</text>
+  <text x="558" y="158" class="s">즉시 100% 복귀 가능</text>
+
+  <!-- Rev 2 Canary -->
+  <rect x="542" y="218" width="195" height="108" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <text x="558" y="244" style="font-size:11px;font-weight:800;fill:#B45309;">Canary 신규 후보 (10%)</text>
+  <text x="558" y="268" class="t">ops-agent--rev02</text>
+  <text x="558" y="290" class="s">신규 프롬프트 · 모델 반영</text>
+  <text x="558" y="308" class="s">실트래픽 OTel 계측</text>
+
+  <line x1="737" y1="272" x2="778" y2="272" stroke="#0F6CBD" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- SLO Gate -->
+  <rect x="785" y="196" width="145" height="152" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="800" y="222" class="b">3. SLO 자동 판정</text>
+  <text x="800" y="248" class="s">성공률 &gt;= 95%</text>
+  <text x="800" y="270" class="s">P95 지연 &lt;= 10s</text>
+  <text x="800" y="292" class="s">Eval &gt;= 4.0 / 5</text>
+  <text x="800" y="314" class="s">RedTeam ASR &lt;= 5%</text>
+  <text x="800" y="336" class="bg">통과 -> 100% 승격</text>
+
+  <!-- Rollback feedback loop -->
+  <path d="M 857 348 L 857 408 L 368 408 L 368 208" fill="none" stroke="#D13438" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="495" y="392" width="265" height="30" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="512" y="411" class="br">임계치 이탈 시 Canary 0% 즉시 롤백</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F6CBD"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+      .t { font-size: 15px; font-weight: 800; fill: #0F172A; }
+      .s { font-size: 12px; font-weight: 600; fill: #475569; }
+      .b { font-size: 11px; font-weight: 800; fill: #0F6CBD; }
+      .k { font-size: 11px; font-weight: 800; fill: #0F172A; }
+    </style>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="#F8FAFC"/>
+  <text x="36" y="42" class="t" style="font-size:18px;">AI 프로젝트 4대 직무 산출물 핸드오프 &amp; 계약 경계</text>
+
+  <rect x="36" y="78" width="200" height="210" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="106" class="b">ROLE 01 · PO / PM</text>
+  <text x="54" y="132" class="t">문제 정의 · 범위 통제</text>
+  <text x="54" y="160" class="s">• 1페이지 PRD · Non-Goal</text>
+  <text x="54" y="184" class="s">• 정량 성공 지표 합의</text>
+  <text x="54" y="208" class="s">• Linear 백로그 우선순위</text>
+  <text x="54" y="232" class="s">• 데모 시나리오 · 발표 총괄</text>
+  <rect x="54" y="250" width="164" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A"/>
+  <text x="136" y="266" text-anchor="middle" class="k">산출물: PRD · RACI</text>
+
+  <line x1="236" y1="182" x2="268" y2="182" stroke="#0F6CBD" stroke-width="2.2" marker-end="url(#ar8)"/>
+
+  <rect x="275" y="78" width="200" height="210" rx="14" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="293" y="106" class="b">ROLE 02 · AI ENGINEER</text>
+  <text x="293" y="132" class="t">에이전트 · RAG · 평가</text>
+  <text x="293" y="160" class="s">• Prompt · Tool · HITL 설계</text>
+  <text x="293" y="184" class="s">• 골든셋 30건 평가 게이트</text>
+  <text x="293" y="208" class="s">• Red Team ASR &lt;= 5%</text>
+  <text x="293" y="232" class="s">• Pydantic Strict 출력 계약</text>
+  <rect x="293" y="250" width="164" height="24" rx="6" fill="#FFFFFF" stroke="#0F6CBD"/>
+  <text x="375" y="266" text-anchor="middle" class="b">산출물: Agent · Eval</text>
+
+  <line x1="475" y1="182" x2="507" y2="182" stroke="#0F6CBD" stroke-width="2.2" marker-end="url(#ar8)"/>
+
+  <rect x="514" y="78" width="200" height="210" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="532" y="106" class="b">ROLE 03 · BACKEND / INFRA</text>
+  <text x="532" y="132" class="t">API 계약 · ACA · OTel</text>
+  <text x="532" y="160" class="s">• OpenAPI 3.1 계약 고정</text>
+  <text x="532" y="184" class="s">• OIDC · ACA Canary 배포</text>
+  <text x="532" y="208" class="s">• OTel 스팬 · PII 마스킹</text>
+  <text x="532" y="232" class="s">• AI 기본법 헤더 주입</text>
+  <rect x="532" y="250" width="164" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A"/>
+  <text x="614" y="266" text-anchor="middle" class="k">산출물: OpenAPI · CI/CD</text>
+
+  <line x1="714" y1="182" x2="746" y2="182" stroke="#0F6CBD" stroke-width="2.2" marker-end="url(#ar8)"/>
+
+  <rect x="753" y="78" width="175" height="210" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="771" y="106" class="b">ROLE 04 · FRONTEND / UX</text>
+  <text x="771" y="132" class="t">HITL · 스트리밍 · 고지</text>
+  <text x="771" y="160" class="s">• 스트리밍 응답 · 인용 [1]</text>
+  <text x="771" y="184" class="s">• 쓰기 도구 HITL 승인 UI</text>
+  <text x="771" y="208" class="s">• AI 기본법 사전 고지 배너</text>
+  <text x="771" y="232" class="s">• 오류·폴백 상태 화면</text>
+  <rect x="771" y="250" width="139" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A"/>
+  <text x="840" y="266" text-anchor="middle" class="k">산출물: Web UI · Demo</text>
+
+  <rect x="36" y="324" width="892" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="56" y="354" class="k" style="font-size:13px;">단일 진실 공급원 (Single Source of Truth) 3대 계약</text>
+  <text x="56" y="382" class="s">1) contracts/openapi_contract.yaml (BE·FE·AI 동시 개발)   2) docs/ADR-001.md (결정·트레이드오프 기록)   3) Linear Issue + PR 템플릿 (Fixes MSA-###)</text>
+</svg>
