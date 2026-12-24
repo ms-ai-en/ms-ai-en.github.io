@@ -139,7 +139,7 @@
     },
     "1230": {
       "id": "1230",
-      "num": "01.",
+      "num": "02.",
       "shortDate": "12.30",
       "fullDate": "2026.12.30 (수)",
       "time": "09:30~18:30",
@@ -281,7 +281,7 @@
     },
     "1231": {
       "id": "1231",
-      "num": "02.",
+      "num": "03.",
       "shortDate": "12.31",
       "fullDate": "2026.12.31 (목)",
       "time": "09:30~18:30",
@@ -486,7 +486,7 @@
     },
     "0105": {
       "id": "0105",
-      "num": "03.",
+      "num": "05.",
       "shortDate": "01.05",
       "fullDate": "2027.01.05 (화)",
       "time": "09:30~18:30",
@@ -621,15 +621,15 @@
     },
     "0106": {
       "id": "0106",
-      "num": "04.",
+      "num": "06.",
       "shortDate": "01.06",
       "fullDate": "2027.01.06 (수)",
       "time": "09:30~18:30",
       "title": "Azure 기반 AI 서비스 배포·운영과 품질 관리",
       "shortTitle": "Azure 배포 · 운영 · 품질",
-      "tagline": "평가셋 · 트레이스 · 운영비표로 데모를 운영으로 바꾼다",
-      "summary": "Foundry Evaluation 20행 회귀 평가셋, Application Insights KQL 지연·실패율 알림, Container Apps 80/20 카나리 배포·롤백, Key Vault 무시크릿 참조와 3시나리오 월 운영비 산정표를 완성합니다.",
-      "deliverable": "20행 회귀 평가 비교표 · KQL 알림 쿼리 · 카나리 배포 & 3시나리오 월 운영비표",
+      "tagline": "배포 · 관측 · 평가 · 레드팀 · AI 기본법 게이트로 데모를 운영으로 바꾼다",
+      "summary": "Azure Container Apps 무키 90/10 카나리 배포·롤백, OpenTelemetry 스팬 계측·PII 마스킹·SLO 판정, 골든셋 CI Eval 게이트, PyRIT 레드팀·Prompt Shields 방어와 한국 AI 기본법(제31조·제34조) 거버넌스를 하나의 릴리스 파이프라인으로 연결합니다.",
+      "deliverable": "ACA 90/10 카나리 배포 · OTel SLO 판정 · 골든셋 CI Eval 게이트 & 레드팀·AI 기본법 통합 검증",
       "icon": "azure_monitor",
       "mark": "azure_monitor",
       "art": "./assets/portal/art/art_0106.webp",
@@ -657,38 +657,38 @@
       },
       "chips": [
         [
-          "foundry",
-          "Foundry Evaluation"
-        ],
-        [
-          "app_insights",
-          "Application Insights"
-        ],
-        [
           "azure_app",
           "Container Apps"
         ],
         [
-          "key_vault",
-          "Key Vault"
+          "app_insights",
+          "OpenTelemetry"
         ],
         [
-          "azure_monitor",
-          "Cost Management"
+          "foundry",
+          "Eval Gate"
+        ],
+        [
+          "shield",
+          "PyRIT · Prompt Shields"
+        ],
+        [
+          "check",
+          "AI 기본법"
         ]
       ],
       "metrics": [
         {
-          "k": "사전 품질 회귀 데이터셋",
-          "v": "20 Rows",
+          "k": "골든셋 CI 릴리스 게이트",
+          "v": "4.0+ Gate",
           "pct": 90,
-          "sub": "정상 12 · 경계 5 · 인젝션 공격 3 정량 비교"
+          "sub": "Groundedness · Relevance · Task Adherence 4.0 이상 · ASR 5% 이하"
         },
         {
           "k": "무중단 카나리 트래픽 검증",
-          "v": "80 / 20%",
+          "v": "90 / 10%",
           "pct": 100,
-          "sub": "Revision 분할 배포 · 즉시 롤백 · 3단 비용표"
+          "sub": "ACA Revision 분할 배포 · SLO 이탈 시 롤백"
         }
       ],
       "status": "ready",
@@ -826,15 +826,15 @@
     },
     "0108": {
       "id": "0108",
-      "num": "05.",
+      "num": "08.",
       "shortDate": "01.08",
       "fullDate": "2027.01.08 (금)",
       "time": "09:30~18:30",
       "title": "프로젝트 직무 이해와 협업 체계",
       "shortTitle": "프로젝트 직무 · 협업 체계",
       "tagline": "역할은 직함이 아니라 게이트를 통과시키는 산출물로 정한다",
-      "summary": "6대 표준 직무와 글로벌 PM/PO · AI Builder · FDE 지형을 이해하고, WBS를 넘어선 제품 상세 정책 · AI 기본법(제31조) · 에이전트 신뢰 UX, 12행 RACI, 변경요청 가격표, 팀 GitHub Projects 보드를 확정합니다.",
-      "deliverable": "팀 1차 역할 배정 · 12행 RACI 매트릭스 · 변경요청서 & GitHub Projects 자동화 보드",
+      "summary": "AI 프로젝트 4대 직무(PO/PM · AI Engineer · Backend/Infra · Frontend/UX)와 5행 RACI로 책임 경계를 정하고, Mini PRD · ADR-001, Contract-First OpenAPI 3.1 계약, Linear 스프린트 보드, PR 위생 규칙과 3중 데모 안전망을 확정합니다.",
+      "deliverable": "팀 1차 역할 배정 · 5행 RACI 매트릭스 · Mini PRD/ADR & OpenAPI 계약 · Linear 스프린트 보드",
       "icon": "linear",
       "mark": "linear",
       "art": "./assets/portal/art/art_0108.webp",
@@ -862,38 +862,38 @@
       },
       "chips": [
         [
-          "github",
-          "GitHub Projects"
+          "check",
+          "RACI Matrix"
+        ],
+        [
+          "vscode",
+          "PRD · ADR"
+        ],
+        [
+          "branch",
+          "Contract-First API"
         ],
         [
           "linear",
-          "7 Confirm Gates"
+          "Linear Sprint"
         ],
         [
-          "shield",
-          "AI 기본법 · 정책"
-        ],
-        [
-          "copilot",
-          "Builder · FDE"
-        ],
-        [
-          "check",
-          "RACI Matrix"
+          "pr",
+          "PR 위생"
         ]
       ],
       "metrics": [
         {
           "k": "책임 단일화 매트릭스",
-          "v": "12 RACI",
+          "v": "5 RACI",
           "pct": 100,
-          "sub": "모든 산출물 행마다 최종 책임자(A) 정확히 1명"
+          "sub": "5대 산출물 행마다 최종 책임자(A) 정확히 1명"
         },
         {
-          "k": "파트너사 승인 마일스톤",
-          "v": "7 Gates",
-          "pct": 94,
-          "sub": "1/18 제안 발표부터 2/1 최종 검수까지 보드 연동"
+          "k": "협업 계약 통합 검증",
+          "v": "8 Gates",
+          "pct": 100,
+          "sub": "RACI · PRD · ADR · OpenAPI · PR 위생 · 데모 안전망"
         }
       ],
       "status": "ready",
