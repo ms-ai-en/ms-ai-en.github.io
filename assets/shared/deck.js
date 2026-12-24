@@ -2342,45 +2342,63 @@ const KN_ROADMAP_DAYS = [
 
 const KN_PORTFOLIO_TABS = [
   {
-    num: "01", label: "스펙 · ADR",
-    before: "팀 프로젝트에서 FastAPI와 LLM을 활용해 사내 업무 지원 챗봇을 개발했습니다.",
-    beforeWhy: "무엇을 왜 결정했는지, 팀 충돌을 어떻게 막았는지 검증할 근거가 없습니다.",
-    after: "Mini PRD(Non-Goals 포함)·ADR-001·OpenAPI 3.1 계약을 구현 전 선고정해 4인 병렬 개발 시 API 충돌 0건으로 5일 MVP를 완주했습니다.",
-    afterWhy: "Definer 역량(문제 정의·범위 통제·계약 주도 협업)을 저장소 문서로 즉시 증명합니다.",
-    q: "왜 이 아키텍처와 모델 계층을 선택했나요?",
-    a: "ADR-001에 기록한 대안 비교(파인튜닝 대신 Application Layer Strict Schema 선택)와 Non-Goals 범위를 근거로 답변합니다.",
-    artifact: "docs/PRD_mini.md · docs/ADR-001 · contracts/openapi.yaml"
+    num: "66%",
+    label: "AI 실수 교정 · 통과 신호",
+    src: "CoderPad 2026",
+    mode: "bars",
+    chartTitle: "AI 도구 허용 면접에서 면접관이 실력으로 인정하는 행동",
+    chartTag: "State of Tech Hiring 2026",
+    bars: [
+      { label: "AI 실수·버그 포착 및 직접 수정", val: "66%", pct: 66, color: "#2563EB" },
+      { label: "트레이드오프·정합성 논리 설명", val: "56%", pct: 56, color: "#2563EB" },
+      { label: "엣지 케이스·실패 처리 / 반복 개선", val: "28%", pct: 28, color: "#262A34" },
+      { label: "보안·프라이버시 리스크 고려", val: "25%", pct: 25, color: "#52525B" }
+    ],
+    takeaway: "채용 담당자의 69%가 이력서를 보지만 실제 성과 예측력이 높다고 답한 비율은 16%뿐입니다. 당락은 결국 기술 토론(60%)과 라이브 코딩(60%)에서 갈립니다.",
+    cite: "출처: CoderPad, State of Tech Hiring 2026"
   },
   {
-    num: "02", label: "Agent Harness",
-    before: "OpenAI API에 Function Calling을 붙여서 에이전트 기능을 구현했습니다.",
-    beforeWhy: "외부 쓰기 오작동이나 환각 호출을 어떻게 막았는지 운영 통제 관점이 빠져 있습니다.",
-    after: "MCP 도구 허용 목록·Pydantic extra='forbid'·HITL 필수 승인 게이트를 하네스로 분리해 미승인 외부 쓰기 0건과 규정 인용 100%를 보장했습니다.",
-    afterWhy: "2026 실무 핵심인 Agent Harness 설계 능력과 안전 경계 감각을 보여줍니다.",
-    q: "에이전트가 잘못된 파라미터로 외부 API를 호출하면 어떻게 막나요?",
-    a: "1차 strict JSON Schema 차단, 2차 MCP 허용 목록 검증, 3차 require_approval='always' HITL 승인 분기 3중 방어로 설명합니다.",
-    artifact: "approval_gate.py · test_calculators.py (pytest 통과 로그)"
+    num: "46%",
+    label: "현업 AI 면접 방식 4종",
+    src: "Near 2026.10 · n=41",
+    mode: "bars",
+    chartTitle: "채용 매니저들이 실제로 쓰는 AI 역량 검증 방식",
+    chartTag: "Hiring Managers n=41",
+    bars: [
+      { label: "AI 도구를 켠 라이브 코딩 실습", val: "46%", pct: 92, color: "#2563EB" },
+      { label: "의도적 결함이 심긴 AI 코드 리뷰", val: "27%", pct: 54, color: "#1F7A4C" },
+      { label: "본인 프로젝트 코드 워크스루", val: "15%", pct: 30, color: "#262A34" },
+      { label: "사전 과제 제출 후 디브리핑", val: "10%", pct: 20, color: "#52525B" }
+    ],
+    takeaway: "즉각 탈락 신호: 'AI가 짠 부분이라 잘 모르겠다'는 답변, 테스트 통과만 보고 결함을 승인하는 습관, 버린 이전 버전이나 수정 이유를 설명하지 못하는 경우.",
+    cite: "출처: Near (2026.10), How to Interview Developers for AI Skills (n=41)"
   },
   {
-    num: "03", label: "Eval · Trace",
-    before: "프롬프트를 여러 번 수정하면서 챗봇 답변 품질을 개선했습니다.",
-    beforeWhy: "'느낌상 좋아졌다'는 주관적 표현은 프로덕션 AI 엔지니어 평가에서 감점 요인입니다.",
-    after: "30건 골든셋 Eval 릴리스 게이트와 OTel 트레이스 분석 루프를 구축해 Groundedness 4.2/5, Red Team ASR 1.2%(기준 <=5%) 통과 빌드만 배포했습니다.",
-    afterWhy: "Arize·Snowflake식 관측->분류->Eval->수정 데이터 기반 운영 역량을 증명합니다.",
-    q: "프롬프트나 모델을 바꿨을 때 품질이 안 떨어졌다는 걸 어떻게 확신하나요?",
-    a: "golden-set-30.jsonl 회귀 평가 수치와 OTel Span 워터폴(P95 지연·Prompt Shield 차단 로그)을 PR 코멘트 증거로 제시합니다.",
-    artifact: "eval/golden-set-30.jsonl · OTel Trace · Red Team 리포트"
-  },
-  {
-    num: "04", label: "OIDC · Canary",
-    before: "Azure에 Docker 컨테이너를 올려서 웹 서비스를 배포했습니다.",
-    beforeWhy: "API 키 하드코딩 위험, 장애 시 롤백 전략, AI 법규 대응 여부가 드러나지 않습니다.",
-    after: "정적 API 키 없는 GitHub Actions-Entra ID OIDC 무키 배포와 ACA 90/10 Canary 롤백(P95>10s 자동 복구), AI 기본법 제31조 고지 헤더를 구현했습니다.",
-    afterWhy: "신입 단계에서 보안·무중단 운영·국내 AI 기본법 컴플라이언스까지 갖춘 실무 완성도를 어필합니다.",
-    q: "배포 직후 지연이 급증하거나 장애가 나면 어떻게 대응하나요?",
-    a: "ACA 리비전 90/10 Canary 분할로 피해 반경을 10%로 제한하고, SLO 위반 시 이전 리비전으로 즉시 트래픽을 복구하는 절차를 제시합니다.",
-    artifact: ".github/workflows/deploy.yml (OIDC) · ACA Canary PR 기록"
+    num: "3대 기준",
+    label: "거르는 기준 vs 통과 기준",
+    src: "Fueler · Bouchard 2026",
+    mode: "compare",
+    chartTitle: "부트캠프 포트폴리오 100건 분석과 AI 엔지니어 채용 기준",
+    chartTag: "실제 서류·면접 탈락/통과 패턴",
+    bad: [
+      ["기준선 없는 단순 래퍼", "API 응답만 감싼 앱, 평가 기준선이나 전후 비교가 없음"],
+      ["부정확한 기술 용어", "프롬프트 수정을 파인튜닝이라 적는 등 과장된 표현"],
+      ["클론해도 안 돌아가는 저장소", "실행 방법·환경변수 예시가 빠져 검증 불가한 Dead Repo"]
+    ],
+    good: [
+      ["Ship · 실행 가능한 작은 완성품", "면접관이 README 보고 5분 안에 로컬 실행 가능한 상태"],
+      ["Measure · 10~30건 기준선 평가", "적은 건수라도 실패 케이스와 전후 개선 수치를 기록"],
+      ["Defend · 깨진 흔적과 선택 방어", "어디서 실패했고 무엇을 포기했는지 커밋·ADR로 설명"]
+    ],
+    takeaway: "면접에 통과한 포트폴리오의 공통점은 '처음부터 완벽한 앱'이 아니라 어디서 깨졌는지, 어떤 트레이드오프를 택했는지 기록으로 남긴 프로젝트입니다.",
+    cite: "출처: Fueler (2026.09, 100건 분석) · Louis Bouchard (2026.03)"
   }
+];
+const KN_PORTFOLIO_EVIDENCE = [
+  "12/30 · AI PR 리뷰 반박·수용 기록 + 경계 테스트(pytest)",
+  "01/05 · HITL 승인 차단 로그 & MCP 허용 목록",
+  "01/06 · 30건 골든셋 Eval 기준선 & OTel 트레이스",
+  "01/08 · ADR-001 트레이드오프 & 실행 가능한 README"
 ];
 
 function knRenderTrendSvg(bars) {
@@ -2464,33 +2482,45 @@ function renderKeynoteRoadmap(compact) {
     + '</div></div>';
 }
 
+function knRenderPortfolioBody(tab) {
+  if (tab.mode === "compare") {
+    const badLi = tab.bad.map(([h, s]) => '<li><b>' + esc(h) + '</b><span>' + esc(s) + '</span></li>').join("");
+    const goodLi = tab.good.map(([h, s]) => '<li><b>' + esc(h) + '</b><span>' + esc(s) + '</span></li>').join("");
+    return '<div class="kn-rf-grid">'
+      + '<div class="kn-rf-box is-bad"><span class="kn-ba-k is-warn">바로 걸러지는 3대 레드플래그</span><ul class="kn-rf-list">' + badLi + '</ul></div>'
+      + '<div class="kn-rf-box is-good"><span class="kn-ba-k is-ok">면접관 통과 기준 · Ship · Measure · Defend</span><ul class="kn-rf-list">' + goodLi + '</ul></div>'
+      + '</div>';
+  }
+  return knRenderTrendSvg(tab.bars);
+}
+
 function renderKeynotePortfolio(compact) {
   const p0 = KN_PORTFOLIO_TABS[0];
   const imgSrc = (window.IMGS && window.IMGS.keynote_portfolio_career) || "images/keynote_portfolio_career.webp";
-  const segs = KN_PORTFOLIO_TABS.map((p, i) =>
-    '<button type="button" class="kn-seg-btn' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="knport" data-iw-val="' + i + '">'
-    + '<span class="kn-seg-n">' + esc(p.num) + '</span><span>' + esc(p.label) + '</span></button>'
+  const kpis = KN_PORTFOLIO_TABS.map((t, i) =>
+    '<button type="button" class="kn-kpi' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="knport" data-iw-val="' + i + '">'
+    + '<span class="kn-kpi-num">' + esc(t.num) + '</span>'
+    + '<span class="kn-kpi-lbl">' + esc(t.label) + '</span>'
+    + '<span class="kn-kpi-src">' + esc(t.src) + '</span>'
+    + '</button>'
   ).join("");
-  const checks = KN_PORTFOLIO_TABS.map((p, i) =>
-    '<li class="kn-chk-item' + (i === 0 ? ' is-active' : '') + '" data-kn-chk="' + i + '"><span class="kn-chk-dot" aria-hidden="true"></span><span>' + esc(p.artifact) + '</span></li>'
+  const evList = KN_PORTFOLIO_EVIDENCE.map(e =>
+    '<li class="kn-chk-item"><span class="kn-chk-dot" aria-hidden="true"></span><span>' + esc(e) + '</span></li>'
   ).join("");
   return '<div class="iw-root kn-root' + (compact ? ' iw-compact' : '') + '" data-iw-id="keynote-portfolio">'
     + '<div class="kn-shell">'
-    + '<div class="kn-head"><div class="kn-head-l"><span class="kn-eyebrow">CAREER PROOF · BEFORE & AFTER</span><span class="kn-sub">5일 산출물을 이력서·기술 면접 실무 증거로 전환</span></div><span class="kn-meta">4 Verified Hiring Signals</span></div>'
-    + '<div class="kn-seg-row" role="tablist" aria-label="포트폴리오 어필 영역 선택">' + segs + '</div>'
+    + '<div class="kn-head"><div class="kn-head-l"><span class="kn-eyebrow">2026 HIRING EVIDENCE</span><span class="kn-sub">채용 매니저 조사 · 포트폴리오 100건 분석 기반</span></div><span class="kn-meta">CoderPad · Near · Fueler · Bouchard</span></div>'
     + '<div class="kn-grid-2">'
-    + '<div class="kn-col-main" aria-live="polite">'
-    + '<div class="kn-ba-grid">'
-    + '<div class="kn-ba-card is-before"><span class="kn-ba-k is-warn">BEFORE · 일반 취준생 이력서 표현</span><p class="kn-ba-quote" data-iw-field="knbefore">&ldquo;' + esc(p0.before) + '&rdquo;</p><p class="kn-ba-why" data-iw-field="knbwhy">' + esc(p0.beforeWhy) + '</p></div>'
-    + '<div class="kn-ba-card is-after"><span class="kn-ba-k is-ok">AFTER · 5일 산출물 실무 증거</span><p class="kn-ba-quote" data-iw-field="knafter">&ldquo;' + esc(p0.after) + '&rdquo;</p><p class="kn-ba-why" data-iw-field="knawhy">' + esc(p0.afterWhy) + '</p></div>'
-    + '</div>'
-    + '<div class="kn-qa-strip">'
-    + '<div class="kn-qa-col"><span class="kn-rm-dk is-pri">면접관 핵심 질문</span><p data-iw-field="knq">' + esc(p0.q) + '</p></div>'
-    + '<div class="kn-qa-col"><span class="kn-rm-dk is-ok">근거 기반 답변 포인트</span><p data-iw-field="kna">' + esc(p0.a) + '</p></div>'
+    + '<div class="kn-col-main">'
+    + '<div class="kn-kpi-row" role="tablist" aria-label="2026 채용·면접 기준 선택">' + kpis + '</div>'
+    + '<div class="kn-chart-card" aria-live="polite">'
+    + '<div class="kn-chart-top"><h3 class="kn-chart-title" data-iw-field="knptitle">' + esc(p0.chartTitle) + '</h3><span class="kn-chart-tag" data-iw-field="knptag">' + esc(p0.chartTag) + '</span></div>'
+    + '<div class="kn-svg-wrap" data-iw-el="knpbody">' + knRenderPortfolioBody(p0) + '</div>'
+    + '<div class="kn-takeaway"><p data-iw-field="knptake">' + esc(p0.takeaway) + '</p><small data-iw-field="knpcite">' + esc(p0.cite) + '</small></div>'
     + '</div></div>'
     + '<aside class="kn-col-side">'
     + '<div class="kn-art kn-art-43"><img loading="lazy" src="' + imgSrc + '" alt="엔지니어링 산출물이 검증된 커리어 프리즘으로 완성되는 일러스트" data-zoom="1"></div>'
-    + '<div class="kn-checklist"><span class="kn-callout-k">VERIFIED GITHUB ARTIFACTS</span><ul class="kn-chk-list">' + checks + '</ul></div>'
+    + '<div class="kn-checklist"><span class="kn-callout-k">이번 5일 산출물에서 꺼낼 실제 증거</span><ul class="kn-chk-list">' + evList + '</ul></div>'
     + '</aside>'
     + '</div></div></div>';
 }
@@ -2928,15 +2958,12 @@ function bindInteractiveWidgets(scope) {
           const p = KN_PORTFOLIO_TABS[idx];
           if (!p) return;
           selectIn(widget, "knport", btn);
-          setF(widget, "knbefore", "\u201C" + p.before + "\u201D");
-          setF(widget, "knbwhy", p.beforeWhy);
-          setF(widget, "knafter", "\u201C" + p.after + "\u201D");
-          setF(widget, "knawhy", p.afterWhy);
-          setF(widget, "knq", p.q);
-          setF(widget, "kna", p.a);
-          widget.querySelectorAll("[data-kn-chk]").forEach(li => {
-            li.classList.toggle("is-active", Number(li.dataset.knChk) === idx);
-          });
+          setF(widget, "knptitle", p.chartTitle);
+          setF(widget, "knptag", p.chartTag);
+          setF(widget, "knptake", p.takeaway);
+          setF(widget, "knpcite", p.cite);
+          const body = widget.querySelector('[data-iw-el="knpbody"]');
+          if (body) body.innerHTML = knRenderPortfolioBody(p);
           replay(widget);
         });
       });

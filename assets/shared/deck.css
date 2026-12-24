@@ -2565,3 +2565,14 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
   .kn-kpi-num{font-size:24px}
   .kn-seg-row{grid-template-columns:1fr}
 }
+
+/* Keynote Portfolio Red-Flag Comparison */
+.kn-rf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kn-rf-box{border:1px solid #E4E4E7;border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.kn-rf-box.is-bad{background:#F4F4F5}
+.kn-rf-box.is-good{background:#FFFFFF}
+.kn-rf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.kn-rf-list li{font-size:12.3px;line-height:1.45;color:#262A34}
+.kn-rf-list li b{display:block;font-size:12.5px;font-weight:700;color:#262A34;margin-bottom:1px}
+.kn-rf-list li span{color:#52525B}
+@media (max-width:900px){.kn-rf-grid{grid-template-columns:1fr}}
