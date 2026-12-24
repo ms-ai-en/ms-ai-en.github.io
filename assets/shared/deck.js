@@ -1015,7 +1015,7 @@ function renderSlideHtml(entry) {
 }
 
 
-/* ===== INTERACTIVE IMAGE + UI HYBRID WIDGETS (PHASE 1 · VINC DTCG) ===== */
+/* ===== INTERACTIVE IMAGE + UI HYBRID WIDGETS (PHASE 1 · STRIPE-GRADE · VINC DTCG) ===== */
 const IW_TOOLS = [
   { id: "file_search", cat: "지식", icon: "foundry_models", name: "File Search", exec: "Foundry 관리형 런타임", auth: "프로젝트 벡터 스토어 (읽기 전용)", gov: "인덱스 문서 접근 권한을 프로젝트 단위로 격리" },
   { id: "foundry_iq", cat: "지식", icon: "foundry", name: "Foundry IQ", exec: "Foundry 관리형 검색 엔진", auth: "Azure AI Search Managed Identity", gov: "문서 단위 ACL과 출처 URL 반환 필수 확인" },
@@ -1032,175 +1032,173 @@ const IW_DAYS = [
   { day: "Day 5", tag: "데모 · 회고", title: "라이브 데모 리허설 · 발표 · 팀 회고", deliv: "5분 라이브 데모 시나리오 · 운영 이관 목록 · KPT 회고", owner: "팀 전원 · 발표 담당", gate: "실시간 데모 성공 · 실패 대비 폴백 확보" }
 ];
 const IW_PITFALLS = [
-  { tab: "선택 필드 누락", title: "Strict 모드에서는 모든 필드가 required", bad: "note: str = None", good: "note: str | None", tip: "선택 값은 기본값 대신 nullable 유니온으로 선언해 required 배열에 포함시킵니다." },
-  { tab: "추가 키 허용", title: "additionalProperties: false 미선언", bad: "extra 기본값 'ignore'", good: "model_config = ConfigDict(extra='forbid')", tip: "Pydantic v2의 extra='forbid'가 additionalProperties: false를 자동 생성합니다." },
-  { tab: "Refusal 미검사", title: "output_parsed 접근 전 refusal 선검사 누락", bad: "route = res.output_parsed", good: "if msg.refusal: return fallback_route()", tip: "안전 정책 거절 시 모델은 스키마 대신 refusal 텍스트를 반환하므로 먼저 분기합니다." },
-  { tab: "자유 문자열 분류", title: "라우팅 · 우선순위 필드에 일반 str 사용", bad: "intent: str", good: "intent: IntentEnum", tip: "Constrained Decoding이 Enum/Literal 집합 밖의 토큰 생성을 차단합니다." }
+  { tab: "선택 필드 누락", title: "Strict 모드에서는 모든 필드가 required", file: "schemas.py", bad: "note: str = None", good: "note: str | None", tip: "선택 값은 기본값 대신 nullable 유니온으로 선언해 required 배열에 포함시킵니다." },
+  { tab: "추가 키 허용", title: "additionalProperties: false 미선언", file: "schemas.py", bad: "extra 기본값 'ignore'", good: "model_config = ConfigDict(extra='forbid')", tip: "Pydantic v2의 extra='forbid'가 additionalProperties: false를 자동 생성합니다." },
+  { tab: "Refusal 미검사", title: "output_parsed 접근 전 refusal 선검사 누락", file: "route_agent.py", bad: "route = res.output_parsed", good: "if msg.refusal: return fallback_route()", tip: "안전 정책 거절 시 모델은 스키마 대신 refusal 텍스트를 반환하므로 먼저 분기합니다." },
+  { tab: "자유 문자열 분류", title: "라우팅 · 우선순위 필드에 일반 str 사용", file: "schemas.py", bad: "intent: str", good: "intent: IntentEnum", tip: "Constrained Decoding이 Enum/Literal 집합 밖의 토큰 생성을 차단합니다." }
 ];
 
 function iwIcon(key, alt) {
   const src = ICONS[key] || ICONS.foundry || "";
-  return src ? `<img class="iw-ico" src="${src}" alt="${esc(alt || "")}">` : "";
+  return src ? '<img class="iw-ico" src="' + src + '" alt="' + esc(alt || "") + '">' : "";
+}
+
+function iwHead(fig, name, meta, controls) {
+  return '<div class="iw-head">'
+    + '<div class="iw-head-l"><span class="iw-fig">' + fig + '</span><span class="iw-head-sep" aria-hidden="true"></span><span class="iw-head-name">' + name + '</span></div>'
+    + (controls ? '<div class="iw-head-c">' + controls + '</div>' : '')
+    + '<div class="iw-head-r">' + (meta || '') + '</div>'
+    + '</div>';
+}
+
+function iwDots() {
+  return '<span class="iw-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+}
+
+const IW_COPY_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-1A1 1 0 0 0 9.5 1.5h-7a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+function iwCode(src) {
+  let s = esc(src);
+  const store = [];
+  s = s.replace(/'[^']*'/g, m => { store.push('<span class="tk-s">' + m + '</span>'); return '\u0001' + (store.length - 1) + '\u0001'; });
+  s = s.replace(/\b(if|return|import|from|class|def)\b/g, '<span class="tk-k">$1</span>');
+  s = s.replace(/\b(str|None|ConfigDict|IntentEnum|fallback_route|output_parsed|refusal|model_config|extra|note|route|res|msg|intent)\b/g, '<span class="tk-n">$1</span>');
+  s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => store[Number(i)]);
+  return s;
+}
+
+function iwTakeaway(mode) {
+  return mode === "before"
+    ? '<b class="iw-take-k is-warn">Before</b><span>도구별 개별 인증 · PAT · 중복 자격 증명으로 키 로테이션과 권한 감사가 에이전트마다 흩어집니다.</span>'
+    : '<b class="iw-take-k is-ok">After</b><span>Project Connection에 인증을 격리하고 공유 도구를 Toolbox로 큐레이션해 단일 MCP 엔드포인트로 재사용합니다.</span>';
+}
+
+function iwGatePath(val) {
+  return val === "approve"
+    ? '<b class="is-ok">승인 경로</b><span class="iw-steps-chain"><span>HITL 승인 게이트</span><i></i><span>에이전트 3: 실행 및 배포</span><i></i><span>최종 완료</span></span><em class="is-ok">EXECUTED_WITH_APPROVAL</em>'
+    : '<b class="is-warn">반려 경로</b><span class="iw-steps-chain"><span>HITL 승인 게이트</span><i></i><span>수정 요청 피드백 전달</span><i></i><span>에이전트 1: 초안 재작성</span></span><em class="is-warn">BLOCKED_OR_REVISE</em>';
 }
 
 function renderInteractiveWidget(widgetId, compact) {
-  const cls = "iw-root iw-hybrid" + (compact ? " iw-compact" : "");
+  const cls = "iw-root iw-hybrid iw-stripe" + (compact ? " iw-compact" : "");
 
   if (widgetId === "toolbox-before-after") {
-    return `
-      <div class="${cls}" data-iw-id="toolbox-before-after" data-state="before">
-        <div class="iw-toolbar">
-          <div class="iw-seg" role="tablist" aria-label="Before / After 전환">
-            <button type="button" class="iw-seg-btn is-active" role="tab" aria-selected="true" data-iw-action="mode" data-iw-val="before">Before · 개별 연결 파편화</button>
-            <button type="button" class="iw-seg-btn" role="tab" aria-selected="false" data-iw-action="mode" data-iw-val="after">After · 중앙 Foundry Toolbox</button>
-          </div>
-          <span class="iw-hint">이미지 클릭 시 확대</span>
-        </div>
-        <div class="iw-figure is-show" data-iw-view="before">
-          <img loading="lazy" src="${IMGS.arch_toolbox_before}" alt="Before: 각 에이전트가 개별적으로 도구 직접 연결 (파편화된 구성)" data-zoom="1">
-        </div>
-        <div class="iw-figure" data-iw-view="after">
-          <img loading="lazy" src="${IMGS.arch_toolbox}" alt="After: Microsoft Foundry Toolbox 단일 MCP 엔드포인트 아키텍처" data-zoom="1">
-        </div>
-        <div class="iw-takeaway" data-iw-el="takeaway">
-          <b class="iw-take-k is-warn">Before</b>
-          <span>도구별 개별 인증 · PAT · 중복 자격 증명으로 키 로테이션과 권한 감사가 에이전트마다 흩어집니다.</span>
-        </div>
-      </div>
-    `;
+    const seg = '<div class="iw-seg" role="tablist" aria-label="Before / After 전환">'
+      + '<button type="button" class="iw-seg-btn is-active" role="tab" aria-selected="true" data-iw-action="mode" data-iw-val="before">Before · 개별 연결 파편화</button>'
+      + '<button type="button" class="iw-seg-btn" role="tab" aria-selected="false" data-iw-action="mode" data-iw-val="after">After · 중앙 Foundry Toolbox</button>'
+      + '</div>';
+    return '<div class="' + cls + ' iw-image" data-iw-id="toolbox-before-after" data-state="before">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 02", "TOOLBOX · BEFORE / AFTER", '<span class="iw-meta" data-iw-el="file">toolbox-before.png</span>', seg)
+      + '<div class="iw-canvas">'
+      + '<div class="iw-figure is-show" data-iw-view="before"><img loading="lazy" src="' + IMGS.arch_toolbox_before + '" alt="Before: 각 에이전트가 개별적으로 도구 직접 연결 (파편화된 구성)" data-zoom="1"></div>'
+      + '<div class="iw-figure" data-iw-view="after"><img loading="lazy" src="' + IMGS.arch_toolbox + '" alt="After: Microsoft Foundry Toolbox 단일 MCP 엔드포인트 아키텍처" data-zoom="1"></div>'
+      + '</div>'
+      + '<div class="iw-caption" data-iw-el="takeaway">' + iwTakeaway("before") + '<span class="iw-zoomhint">이미지 클릭 시 확대</span></div>'
+      + '</div></div>';
   }
 
   if (widgetId === "seq-hitl-flow") {
-    return `
-      <div class="${cls}" data-iw-id="seq-hitl-flow" data-decision="approve">
-        <div class="iw-figure iw-figure-hero">
-          <img loading="lazy" src="${IMGS.arch_seq_hitl}" alt="Sequential + HITL 승인 순차 워크플로우와 인간 검토 승인 게이트" data-zoom="1">
-        </div>
-        <div class="iw-gatebar">
-          <div class="iw-seg" role="tablist" aria-label="HITL 승인 분기">
-            <button type="button" class="iw-seg-btn is-active is-ok" role="tab" aria-selected="true" data-iw-action="decision" data-iw-val="approve">승인 (Approve)</button>
-            <button type="button" class="iw-seg-btn" role="tab" aria-selected="false" data-iw-action="decision" data-iw-val="reject">거절 · 수정 요청 (Reject)</button>
-          </div>
-          <div class="iw-gate-path" data-iw-el="path">
-            <b class="is-ok">승인 경로</b><span>HITL 승인 게이트</span><i>-></i><span>에이전트 3: 실행 및 배포</span><i>-></i><span>최종 완료</span><em class="is-ok">EXECUTED_WITH_APPROVAL</em>
-          </div>
-        </div>
-      </div>
-    `;
+    const seg = '<div class="iw-seg" role="tablist" aria-label="HITL 승인 분기">'
+      + '<button type="button" class="iw-seg-btn is-active" role="tab" aria-selected="true" data-iw-action="decision" data-iw-val="approve">승인 (Approve)</button>'
+      + '<button type="button" class="iw-seg-btn" role="tab" aria-selected="false" data-iw-action="decision" data-iw-val="reject">거절 · 수정 요청 (Reject)</button>'
+      + '</div>';
+    return '<div class="' + cls + ' iw-image" data-iw-id="seq-hitl-flow" data-decision="approve">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 04", "ORCHESTRATION · SEQUENTIAL + HITL", '<span class="iw-meta">orchestration-sequential-hitl.png</span>', compact ? "" : seg)
+      + '<div class="iw-canvas"><div class="iw-figure iw-figure-hero"><img loading="lazy" src="' + IMGS.arch_seq_hitl + '" alt="Sequential + HITL 승인 순차 워크플로우와 인간 검토 승인 게이트" data-zoom="1"></div></div>'
+      + '<div class="iw-caption iw-gatebar">' + (compact ? seg : '') + '<div class="iw-gate-path" data-iw-el="path">' + iwGatePath("approve") + '</div><span class="iw-zoomhint">이미지 클릭 시 확대</span></div>'
+      + '</div></div>';
   }
 
   if (widgetId === "toolbox-6tools") {
     const f = IW_TOOLS[0];
-    const groups = ["지식", "실행", "외부 REST", "외부 서버"];
-    return `
-      <div class="${cls}" data-iw-id="toolbox-6tools">
-        <div class="iw-map">
-          <svg class="iw-map-svg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M170 260 C 230 260, 230 260, 290 260" />
-            <path d="M470 260 C 530 260, 520 62, 600 62" />
-            <path d="M470 260 C 530 260, 520 138, 600 138" />
-            <path d="M470 260 C 530 260, 520 214, 600 214" />
-            <path d="M470 260 C 530 260, 520 306, 600 306" />
-            <path d="M470 260 C 530 260, 520 382, 600 382" />
-            <path d="M470 260 C 530 260, 520 458, 600 458" />
-          </svg>
-          <div class="iw-map-agent">
-            ${iwIcon("foundry_agent", "Agent")}
-            <b>에이전트</b>
-            <span>Foundry Agent Service · Agent Framework · GitHub Copilot</span>
-          </div>
-          <div class="iw-map-hub">
-            ${iwIcon("foundry", "Foundry Toolbox")}
-            <b>Foundry Toolbox</b>
-            <span>단일 MCP 엔드포인트</span>
-            <ul>
-              <li>Build · 도구 큐레이션</li>
-              <li>Discover · tool search</li>
-              <li>Consume · 중앙 인증 · 거버넌스</li>
-            </ul>
-          </div>
-          <div class="iw-map-tools" role="tablist" aria-label="Foundry 6대 도구 선택">
-            ${IW_TOOLS.map((t, i) => `
-              <button type="button" class="iw-tool ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-iw-action="tool" data-iw-val="${t.id}">
-                ${iwIcon(t.icon, t.name)}
-                <span class="iw-tool-txt"><b>${t.name}</b><small>${t.cat} · ${t.exec}</small></span>
-              </button>
-            `).join("")}
-          </div>
-        </div>
-        <div class="iw-inspector" data-iw-el="inspector">
-          <div class="iw-insp-title"><small data-iw-field="cat">${f.cat}</small><b data-iw-field="name">${f.name}</b></div>
-          <div class="iw-insp-item"><small>실행 주체</small><span data-iw-field="exec">${f.exec}</span></div>
-          <div class="iw-insp-item"><small>인증 · 권한 경계</small><span data-iw-field="auth">${f.auth}</span></div>
-          <div class="iw-insp-item"><small class="is-warn">에이전트 거버넌스</small><span data-iw-field="gov">${f.gov}</span></div>
-        </div>
-      </div>
-    `;
+    const ys = [62, 138, 214, 306, 382, 458];
+    return '<div class="' + cls + '" data-iw-id="toolbox-6tools" data-active="0">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 01", "FOUNDRY TOOLBOX · TOOL MAP", '<span class="iw-meta">MCP · 6 tools</span>')
+      + '<div class="iw-split">'
+      + '<div class="iw-stage">'
+      + '<div class="iw-map">'
+      + '<svg class="iw-map-svg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path class="iw-base" d="M160 260 C 190 260, 190 260, 220 260"/>'
+      + ys.map((y, i) => '<path class="iw-base" d="M500 260 C 530 260, 530 ' + y + ', 560 ' + y + '"/>').join("")
+      + '<path class="iw-flow is-on" data-iw-flow="src" d="M160 260 C 190 260, 190 260, 220 260"/>'
+      + ys.map((y, i) => '<path class="iw-flow' + (i === 0 ? " is-on" : "") + '" data-iw-flow="' + i + '" d="M500 260 C 530 260, 530 ' + y + ', 560 ' + y + '"/>').join("")
+      + '</svg>'
+      + '<div class="iw-map-agent">' + iwIcon("foundry_agent", "Agent") + '<b>에이전트</b><span>Foundry Agent Service · Agent Framework · GitHub Copilot</span></div>'
+      + '<div class="iw-map-hub">' + iwIcon("foundry", "Foundry Toolbox") + '<b>Foundry Toolbox</b><span>단일 MCP 엔드포인트</span>'
+      + '<ul><li><em>01</em><span><b>Build</b><small>도구 큐레이션</small></span></li><li><em>02</em><span><b>Discover</b><small>tool search</small></span></li><li><em>03</em><span><b>Consume</b><small>중앙 인증 · 거버넌스</small></span></li></ul></div>'
+      + '<div class="iw-map-tools" role="tablist" aria-label="Foundry 6대 도구 선택">'
+      + IW_TOOLS.map((t, i) => '<button type="button" class="iw-tool' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="tool" data-iw-val="' + t.id + '">'
+        + iwIcon(t.icon, t.name) + '<span class="iw-tool-txt"><b>' + t.name + '</b><small>' + t.cat + ' · ' + t.exec + '</small></span><span class="iw-tool-dot" aria-hidden="true"></span></button>').join("")
+      + '</div></div></div>'
+      + '<aside class="iw-dark">'
+      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file">foundry-toolbox.json</span><span class="iw-dark-tag" data-iw-field="cat">' + f.cat + '</span></div>'
+      + '<div class="iw-dark-body">'
+      + '<div class="iw-dark-title"><small>SELECTED TOOL</small><b data-iw-field="name">' + f.name + '</b></div>'
+      + '<dl class="iw-dark-kv">'
+      + '<div><dt>실행 주체</dt><dd data-iw-field="exec">' + f.exec + '</dd></div>'
+      + '<div><dt>인증 · 권한 경계</dt><dd data-iw-field="auth">' + f.auth + '</dd></div>'
+      + '<div><dt class="is-warn-d">거버넌스</dt><dd data-iw-field="gov">' + f.gov + '</dd></div>'
+      + '</dl>'
+      + '</div></aside>'
+      + '</div></div></div>';
   }
 
   if (widgetId === "cadence-5day") {
     const f = IW_DAYS[0];
-    return `
-      <div class="${cls}" data-iw-id="cadence-5day">
-        <div class="iw-timeline" role="tablist" aria-label="5일 MVP 실행 리듬">
-          <span class="iw-tl-track" aria-hidden="true"><span class="iw-tl-fill" data-iw-el="fill" style="width:0%"></span></span>
-          ${IW_DAYS.map((d, i) => `
-            <button type="button" class="iw-tl-node ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-iw-action="day" data-iw-val="${i}">
-              <span class="iw-tl-dot">${i + 1}</span>
-              <b>${d.day}</b>
-              <small>${d.tag}</small>
-            </button>
-          `).join("")}
-        </div>
-        <div class="iw-day-focus">
-          <div class="iw-day-focus-title"><small data-iw-field="day">${f.day}</small><b data-iw-field="title">${f.title}</b></div>
-        </div>
-        <div class="iw-inspector iw-inspector-day">
-          <div class="iw-insp-item"><small>핵심 산출물</small><span data-iw-field="deliv">${f.deliv}</span></div>
-          <div class="iw-insp-item"><small>주도 직무 (RACI)</small><span data-iw-field="owner">${f.owner}</span></div>
-          <div class="iw-insp-item"><small class="is-ok">통과 게이트</small><span data-iw-field="gate">${f.gate}</span></div>
-        </div>
-      </div>
-    `;
+    return '<div class="' + cls + '" data-iw-id="cadence-5day">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 03", "MVP SPRINT · 5-DAY VERTICAL SLICE", '<span class="iw-meta">Day <span data-iw-el="daynum">1</span> / 5</span>')
+      + '<div class="iw-split iw-split-cadence">'
+      + '<div class="iw-stage">'
+      + '<div class="iw-timeline" role="tablist" aria-label="5일 MVP 실행 리듬">'
+      + '<span class="iw-tl-track" aria-hidden="true"><span class="iw-tl-fill" data-iw-el="fill" style="width:0%"></span><span class="iw-tl-pulse" data-iw-el="pulse" style="left:0%"></span></span>'
+      + IW_DAYS.map((d, i) => '<button type="button" class="iw-tl-node' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="day" data-iw-val="' + i + '">'
+        + '<span class="iw-tl-dot">' + (i + 1) + '</span><b>' + d.day + '</b><small>' + d.tag + '</small></button>').join("")
+      + '</div>'
+      + '<div class="iw-day-focus"><small data-iw-field="day">' + f.day + '</small><b data-iw-field="title">' + f.title + '</b></div>'
+      + '</div>'
+      + '<aside class="iw-dark">'
+      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file" data-iw-el="dayfile">sprint-day-01.md</span><span class="iw-dark-tag">MVP</span></div>'
+      + '<div class="iw-dark-body">'
+      + '<div class="iw-md-h"><span class="tk-k">#</span> <span data-iw-field="day">' + f.day + '</span> · <span data-iw-field="title">' + f.title + '</span></div>'
+      + '<dl class="iw-dark-kv">'
+      + '<div><dt><span class="tk-k">##</span> 핵심 산출물</dt><dd data-iw-field="deliv">' + f.deliv + '</dd></div>'
+      + '<div><dt><span class="tk-k">##</span> 주도 직무 (RACI)</dt><dd data-iw-field="owner">' + f.owner + '</dd></div>'
+      + '<div><dt class="is-ok-d"><span class="tk-k">##</span> 통과 게이트</dt><dd data-iw-field="gate">' + f.gate + '</dd></div>'
+      + '</dl></div></aside>'
+      + '</div></div></div>';
   }
 
   if (widgetId === "structured-output-flow") {
     const f = IW_PITFALLS[0];
-    return `
-      <div class="${cls}" data-iw-id="structured-output-flow">
-        <div class="iw-pipe">
-          <div class="iw-pipe-node">
-            ${iwIcon("vscode", "Prompt + Pydantic Schema")}
-            <b>Prompt + Pydantic Schema</b>
-            <small>Enum · extra='forbid'</small>
-          </div>
-          <div class="iw-pipe-link"><span></span><i>-></i><small>strict JSON Schema</small></div>
-          <div class="iw-pipe-node is-focus">
-            ${iwIcon("azure_openai", "Strict JSON Enforcement")}
-            <b>Strict JSON Enforcement</b>
-            <small>responses.parse() · Constrained Decoding</small>
-          </div>
-          <div class="iw-pipe-link"><span></span><i>-></i><small>refusal 선검사</small></div>
-          <div class="iw-pipe-node">
-            ${iwIcon("check", "Validated Object")}
-            <b>Validated Object</b>
-            <small>output_parsed · 타입 안전 객체</small>
-          </div>
-        </div>
-        <div class="iw-pit-tabs" role="tablist" aria-label="실무 4대 함정">
-          <span class="iw-pit-lbl">실무 4대 함정</span>
-          ${IW_PITFALLS.map((p, i) => `
-            <button type="button" class="iw-pit-tab ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-iw-action="pitfall" data-iw-val="${i}">${i + 1}. ${p.tab}</button>
-          `).join("")}
-        </div>
-        <div class="iw-inspector iw-inspector-pit">
-          <div class="iw-insp-title"><b data-iw-field="title">${f.title}</b></div>
-          <div class="iw-insp-item"><small class="is-warn">위험</small><code data-iw-field="bad">${esc(f.bad)}</code></div>
-          <div class="iw-insp-item"><small class="is-ok">안전</small><code data-iw-field="good">${esc(f.good)}</code></div>
-          <div class="iw-insp-tip" data-iw-field="tip">${f.tip}</div>
-        </div>
-      </div>
-    `;
+    return '<div class="' + cls + '" data-iw-id="structured-output-flow">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 05", "STRUCTURED OUTPUT · STRICT PIPELINE", '<span class="iw-meta">responses.parse()</span>')
+      + '<div class="iw-split iw-split-so">'
+      + '<div class="iw-stage">'
+      + '<div class="iw-pipe">'
+      + '<div class="iw-pipe-node">' + iwIcon("vscode", "Prompt + Pydantic Schema") + '<span class="iw-pipe-txt"><b>Prompt + Pydantic Schema</b><small>Enum · extra=\'forbid\'</small></span><em>01</em></div>'
+      + '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>strict JSON Schema</small></div>'
+      + '<div class="iw-pipe-node is-focus">' + iwIcon("azure_openai", "Strict JSON Enforcement") + '<span class="iw-pipe-txt"><b>Strict JSON Enforcement</b><small>responses.parse() · Constrained Decoding</small></span><em>02</em></div>'
+      + '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>refusal 선검사</small></div>'
+      + '<div class="iw-pipe-node">' + iwIcon("check", "Validated Object") + '<span class="iw-pipe-txt"><b>Validated Object</b><small>output_parsed · 타입 안전 객체</small></span><em>03</em></div>'
+      + '</div></div>'
+      + '<aside class="iw-dark">'
+      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file" data-iw-el="file">' + f.file + '</span>'
+      + '<button type="button" class="iw-copy" data-iw-action="copy" aria-label="안전 코드 복사">' + IW_COPY_SVG + '<span data-iw-el="copylbl">복사</span></button></div>'
+      + '<div class="iw-pit-tabs" role="tablist" aria-label="실무 4대 함정">'
+      + IW_PITFALLS.map((p, i) => '<button type="button" class="iw-pit-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="pitfall" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + p.tab + '</button>').join("")
+      + '</div>'
+      + '<div class="iw-dark-body">'
+      + '<div class="iw-dark-title iw-dark-title-sm"><small>실무 함정</small><b data-iw-field="title">' + f.title + '</b></div>'
+      + '<div class="iw-cmp"><div class="iw-cmp-l"><small class="is-warn-d">위험</small><code data-iw-field="bad">' + iwCode(f.bad) + '</code></div>'
+      + '<div class="iw-cmp-l is-safe"><small class="is-ok-d">안전</small><code data-iw-field="good" data-iw-raw="' + esc(f.good) + '">' + iwCode(f.good) + '</code></div></div>'
+      + '<div class="iw-dark-tip" data-iw-field="tip">' + f.tip + '</div>'
+      + '</div></aside>'
+      + '</div></div></div>';
   }
   return "";
 }
@@ -1222,7 +1220,13 @@ function bindInteractiveWidgets(scope) {
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
   };
-  const setF = (widget, k, v) => { const el = widget.querySelector('[data-iw-field="' + k + '"]'); if (el) el.textContent = v; };
+  const setF = (widget, k, v) => { widget.querySelectorAll('[data-iw-field="' + k + '"]').forEach(el => { el.textContent = v; }); };
+  const setEl = (widget, k, v) => { const el = widget.querySelector('[data-iw-el="' + k + '"]'); if (el) el.textContent = v; };
+  const replay = (widget) => {
+    widget.classList.remove("iw-swap");
+    void widget.offsetWidth;
+    widget.classList.add("iw-swap");
+  };
 
   rootEl.querySelectorAll(".iw-root").forEach(widget => {
     if (widget.dataset.iwBound) return;
@@ -1236,9 +1240,8 @@ function bindInteractiveWidgets(scope) {
           selectIn(widget, "mode", btn);
           widget.querySelectorAll("[data-iw-view]").forEach(v => v.classList.toggle("is-show", v.dataset.iwView === val));
           const t = widget.querySelector('[data-iw-el="takeaway"]');
-          if (t) t.innerHTML = val === "before"
-            ? '<b class="iw-take-k is-warn">Before</b><span>도구별 개별 인증 · PAT · 중복 자격 증명으로 키 로테이션과 권한 감사가 에이전트마다 흩어집니다.</span>'
-            : '<b class="iw-take-k is-ok">After</b><span>Project Connection에 인증을 격리하고 공유 도구를 Toolbox로 큐레이션해 단일 MCP 엔드포인트로 재사용합니다.</span>';
+          if (t) t.innerHTML = iwTakeaway(val) + '<span class="iw-zoomhint">이미지 클릭 시 확대</span>';
+          setEl(widget, "file", val === "before" ? "toolbox-before.png" : "toolbox-after.png");
         });
       });
     } else if (id === "seq-hitl-flow") {
@@ -1247,23 +1250,23 @@ function bindInteractiveWidgets(scope) {
           const val = btn.dataset.iwVal;
           widget.dataset.decision = val;
           selectIn(widget, "decision", btn);
-          widget.querySelectorAll('[data-iw-action="decision"]').forEach(b => {
-            b.classList.toggle("is-ok", b === btn && val === "approve");
-            b.classList.toggle("is-warn", b === btn && val === "reject");
-          });
           const p = widget.querySelector('[data-iw-el="path"]');
-          if (p) p.innerHTML = val === "approve"
-            ? '<b class="is-ok">승인 경로</b><span>HITL 승인 게이트</span><i>-></i><span>에이전트 3: 실행 및 배포</span><i>-></i><span>최종 완료</span><em class="is-ok">EXECUTED_WITH_APPROVAL</em>'
-            : '<b class="is-warn">반려 경로</b><span>HITL 승인 게이트</span><i>-></i><span>수정 요청 피드백 전달</span><i>-></i><span>에이전트 1: 초안 재작성</span><em class="is-warn">BLOCKED_OR_REVISE</em>';
+          if (p) p.innerHTML = iwGatePath(val);
+          replay(widget);
         });
       });
     } else if (id === "toolbox-6tools") {
-      widget.querySelectorAll('[data-iw-action="tool"]').forEach(btn => {
+      widget.querySelectorAll('[data-iw-action="tool"]').forEach((btn, i) => {
         btn.addEventListener("click", () => {
           const d = IW_TOOLS.find(t => t.id === btn.dataset.iwVal);
           if (!d) return;
           selectIn(widget, "tool", btn);
           for (const k of ["cat", "name", "exec", "auth", "gov"]) setF(widget, k, d[k]);
+          widget.querySelectorAll("[data-iw-flow]").forEach(p => {
+            p.classList.toggle("is-on", p.dataset.iwFlow === "src" || Number(p.dataset.iwFlow) === i);
+          });
+          widget.dataset.active = String(i);
+          replay(widget);
         });
       });
     } else if (id === "cadence-5day") {
@@ -1275,9 +1278,14 @@ function bindInteractiveWidgets(scope) {
           selectIn(widget, "day", btn);
           widget.querySelectorAll(".iw-tl-node").forEach((n, j) => n.classList.toggle("is-done", j < i));
           const fill = widget.querySelector('[data-iw-el="fill"]');
-          if (fill) fill.style.width = (i * 25) + "%";
+          if (fill) { fill.style.width = (i * 25) + "%"; fill.style.setProperty("--iw-fill", (i * 25) + "%"); }
+          const pulse = widget.querySelector('[data-iw-el="pulse"]');
+          if (pulse) pulse.style.left = (i * 25) + "%";
+          setEl(widget, "daynum", String(i + 1));
+          setEl(widget, "dayfile", "sprint-day-0" + (i + 1) + ".md");
           setF(widget, "day", d.day);
           for (const k of ["title", "deliv", "owner", "gate"]) setF(widget, k, d[k]);
+          replay(widget);
         });
       });
     } else if (id === "structured-output-flow") {
@@ -1286,7 +1294,33 @@ function bindInteractiveWidgets(scope) {
           const d = IW_PITFALLS[Number(btn.dataset.iwVal)];
           if (!d) return;
           selectIn(widget, "pitfall", btn);
-          for (const k of ["title", "bad", "good", "tip"]) setF(widget, k, d[k]);
+          setF(widget, "title", d.title);
+          setF(widget, "tip", d.tip);
+          setEl(widget, "file", d.file);
+          const bad = widget.querySelector('[data-iw-field="bad"]');
+          const good = widget.querySelector('[data-iw-field="good"]');
+          if (bad) bad.innerHTML = iwCode(d.bad);
+          if (good) { good.innerHTML = iwCode(d.good); good.dataset.iwRaw = d.good; }
+          replay(widget);
+        });
+      });
+      widget.querySelectorAll('[data-iw-action="copy"]').forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const good = widget.querySelector('[data-iw-field="good"]');
+          const text = good ? (good.dataset.iwRaw || good.textContent) : "";
+          let ok = false;
+          try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+            } catch (e2) { ok = false; }
+          }
+          const lbl = btn.querySelector('[data-iw-el="copylbl"]');
+          if (lbl) lbl.textContent = ok ? "복사됨" : "복사 실패";
+          btn.classList.toggle("is-done", ok);
+          clearTimeout(btn._iwT);
+          btn._iwT = setTimeout(() => { if (lbl) lbl.textContent = "복사"; btn.classList.remove("is-done"); }, 1600);
         });
       });
     }
