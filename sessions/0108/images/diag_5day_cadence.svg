@@ -5,10 +5,10 @@
     </marker>
     <style>
       text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
-      .t { font-size: 14px; font-weight: 800; fill: #0F172A; }
-      .s { font-size: 11.5px; font-weight: 600; fill: #475569; }
-      .b { font-size: 11px; font-weight: 800; fill: #0F6CBD; }
-      .k { font-size: 11.5px; font-weight: 800; fill: #0F172A; }
+      .t { font-size: 15px; font-weight: 800; fill: #0F172A; }
+      .s { font-size: 13px; font-weight: 600; fill: #475569; }
+      .b { font-size: 12.5px; font-weight: 800; fill: #0F6CBD; }
+      .k { font-size: 13px; font-weight: 800; fill: #0F172A; }
     </style>
   </defs>
   <rect width="960" height="420" rx="16" fill="#F8FAFC"/>

@@ -27,9 +27,20 @@ function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;"
 const GLOSS_KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
 const GLOSS_RE = new RegExp("(" + GLOSS_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
 
+function glossify(safe) {
+  if (!GLOSS_KEYS.length) return safe;
+  return safe.replace(GLOSS_RE, m => `<span class="gloss-term" tabindex="0" data-term="${esc(m)}">${m}</span>`);
+}
+
 function enrich(str) {
   const safe = esc(str);
-  return safe.replace(GLOSS_RE, m => `<span class="gloss-term" tabindex="0" data-term="${esc(m)}">${m}</span>`);
+  // Markdown-style `code` spans in prose render as <code> instead of literal backticks.
+  if (!safe.includes("`")) return glossify(safe);
+  return safe.split(/(`[^`\n]+`)/g).map(part =>
+    part.length > 2 && part.startsWith("`") && part.endsWith("`")
+      ? `<code class="inl-code">${glossify(part.slice(1, -1))}</code>`
+      : glossify(part)
+  ).join("");
 }
 
 function copyText(text, btn) {
@@ -55,8 +66,8 @@ function showGlossary(el) {
   glossPop.innerHTML = `
     <div class="gp-top"><span class="gp-cat">${esc(item.cat)}</span></div>
     <h4 class="gp-title">${esc(item.title)}</h4>
-    <p class="gp-sum">${esc(item.summary)}</p>
-    <p class="gp-why"><b>왜 알아야 하나요?</b> ${esc(item.why)}</p>
+    <p class="gp-sum">${enrich(item.summary)}</p>
+    <p class="gp-why"><b>왜 알아야 하나요?</b> ${enrich(item.why)}</p>
     <pre class="gp-ex">${esc(item.ex)}</pre>
   `;
   glossPop.classList.add("open");
@@ -619,12 +630,12 @@ function renderSlideHtml(entry) {
                 <path d="M 68 26 C 142 36, 178 122, 240 134 C 302 142, 355 143, 412 143 L 412 144 L 68 144 Z" fill="url(#costGrad1231)"/>
                 <path d="M 68 26 C 142 36, 178 122, 240 134 C 302 142, 355 143, 412 143" fill="none" stroke="#635BFF" stroke-width="3.2" stroke-linecap="round"/>
                 <circle cx="68" cy="26" r="5.5" fill="#0F172A" stroke="#fff" stroke-width="2"/>
-                <circle cx="240" cy="134" r="5.5" fill="#635BFF" stroke="#fff" stroke-width="2"/>
+                <circle cx="240" cy="134" r="5.5" fill="#4F46E5" stroke="#fff" stroke-width="2"/>
                 <circle cx="412" cy="143" r="6" fill="#0A2540" stroke="#fff" stroke-width="2"/>
                 <rect x="82" y="12" width="76" height="22" rx="11" fill="#0F172A"/>
                 <text x="120" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">기준 100%</text>
                 <rect x="192" y="96" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
-                <text x="240" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#635BFF">7.7% (1/13)</text>
+                <text x="240" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4F46E5">7.7% (1/13)</text>
                 <rect x="318" y="102" width="110" height="26" rx="13" fill="#FFFFFF" stroke="#0A2540"/>
                 <text x="373" y="119" text-anchor="middle" font-size="12" font-weight="800" fill="#0A2540">0.6% (1/169)</text>
                 <text x="68" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">기준 시점</text>
@@ -659,7 +670,7 @@ function renderSlideHtml(entry) {
                 <rect x="28" y="80" width="32" height="18" rx="4" fill="#CBD5E1"/>
                 <rect x="78" y="68" width="32" height="30" rx="4" fill="#93C5FD"/>
                 <rect x="128" y="50" width="32" height="48" rx="4" fill="#60A5FA"/>
-                <rect x="178" y="28" width="32" height="70" rx="4" fill="#635BFF"/>
+                <rect x="178" y="28" width="32" height="70" rx="4" fill="#4F46E5"/>
                 <path d="M 244 92 C 288 88, 336 62, 424 18 L 424 98 L 244 98 Z" fill="url(#ecoFill0105)"/>
                 <path d="M 244 92 C 288 88, 336 62, 424 18" fill="none" stroke="url(#ecoGrad0105)" stroke-width="3.2" stroke-linecap="round"/>
                 <circle cx="424" cy="18" r="5.5" fill="#4F46E5" stroke="#fff" stroke-width="2"/>
@@ -1006,13 +1017,14 @@ function goTo(idx) {
   document.getElementById("slideWrap").innerHTML = renderSlideHtml(cur);
   const gLabel = cur.slide.kicker_txt || cur.slide.short;
   document.getElementById("hudCrumb").innerHTML = `<span>${esc(gLabel)}</span>`;
-  const _bp = document.getElementById("btnPrev"); if (_bp) _bp.disabled = st.idx === 0;
-  const _bn = document.getElementById("btnNext"); if (_bn) _bn.disabled = st.idx === FLAT.length - 1;
+  document.querySelectorAll("#btnPrev, [data-nav-prev]").forEach(b => { b.disabled = st.idx === 0; });
+  document.querySelectorAll("#btnNext, [data-nav-next]").forEach(b => { b.disabled = st.idx === FLAT.length - 1; });
   document.getElementById("lnb").classList.remove("mob-open");
 
   renderLnb();
-  renderFloatPanel();
+  try { renderFloatPanel(); } catch (e) { console.warn("float panel render failed", e); }
   bindSlide();
+  syncHash();
 }
 
 function bindSlide() {
@@ -1086,9 +1098,23 @@ function bindSlide() {
 }
 
 
+// Accept both canonical {links, files} and legacy array [{t, u, d}] group resources.
+function normalizeGroupResources(raw) {
+  const toLink = l => (typeof l === "string" ? { label: l, url: l } : {
+    label: l.label || l.t || l.title || l.url || l.u || "",
+    url: l.url || l.u || "#",
+  });
+  if (Array.isArray(raw)) return { links: raw.filter(Boolean).map(toLink), files: [] };
+  if (!raw || typeof raw !== "object") return { links: [], files: [] };
+  return {
+    links: Array.isArray(raw.links) ? raw.links.filter(Boolean).map(toLink) : [],
+    files: Array.isArray(raw.files) ? raw.files.filter(f => typeof f === "string") : [],
+  };
+}
+
 function renderFloatPanel() {
   const g = FLAT[st.idx].group;
-  const res = GROUP_RESOURCES[g.group_id] || { links: [], files: [] };
+  const res = normalizeGroupResources(GROUP_RESOURCES[g.group_id]);
   document.getElementById("fpTitle").textContent = `${g.label} 참고 자료`;
   const linksEl = document.getElementById("fpLinksList");
   const filesEl = document.getElementById("fpFilesList");
@@ -1163,8 +1189,31 @@ document.querySelectorAll("[data-fp-toggle]").forEach(btn => {
     document.getElementById(btn.dataset.fpToggle).classList.toggle("closed");
   });
 });
-const _bpEl = document.getElementById("btnPrev"); if (_bpEl) _bpEl.addEventListener("click", () => goTo(st.idx - 1));
-const _bnEl = document.getElementById("btnNext"); if (_bnEl) _bnEl.addEventListener("click", () => goTo(st.idx + 1));
+document.querySelectorAll("#btnPrev, [data-nav-prev]").forEach(el => el.addEventListener("click", () => goTo(st.idx - 1)));
+document.querySelectorAll("#btnNext, [data-nav-next]").forEach(el => el.addEventListener("click", () => goTo(st.idx + 1)));
+
+// Touch swipe navigation (mobile): horizontal swipe on the slide area.
+(function bindSwipe() {
+  const wrap = document.getElementById("slideWrap");
+  if (!wrap) return;
+  let sx = 0, sy = 0, stime = 0, tracking = false;
+  wrap.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    if (e.target.closest("pre, code, input, textarea, .st-track, .pr-thumbs, .modal-bg")) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; stime = Date.now(); tracking = true;
+  }, { passive: true });
+  wrap.addEventListener("touchend", e => {
+    if (!tracking) return;
+    tracking = false;
+    const tch = e.changedTouches[0];
+    const dx = tch.clientX - sx, dy = tch.clientY - sy;
+    if (Date.now() - stime > 800) return;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    goTo(dx < 0 ? st.idx + 1 : st.idx - 1);
+  }, { passive: true });
+})();
 document.getElementById("btnMobLnb").addEventListener("click", () => document.getElementById("lnb").classList.toggle("mob-open"));
 
 document.getElementById("zoomBg").addEventListener("click", closeModals);
@@ -1196,6 +1245,14 @@ if (btnLnbOpen) btnLnbOpen.addEventListener("click", () => toggleLnb(false));
 
 const modalBg = document.getElementById("modalBg");
 if (modalBg) modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModals(); });
+
+function syncHash() {
+  const want = "#slide=" + st.idx;
+  if (window.location.hash === want) return;
+  try {
+    history.replaceState(history.state, "", window.location.pathname + window.location.search + want);
+  } catch (e) { /* file:// or sandboxed: ignore */ }
+}
 
 function readHashSlide() {
   const m = window.location.hash.match(/slide=(\d+)/);
