@@ -2257,7 +2257,248 @@ function renderPhase2Widget(widgetId, compact) {
   return "";
 }
 
+
+/* === Corporate Keynote Editorial Widgets (Phase 6) === */
+const KN_TREND_TABS = [
+  {
+    num: "79%",
+    label: "스쿼드 축소 · 2축 융합",
+    src: "McKinsey 2026.08",
+    chartTitle: "AI 가속 상위 조직의 팀 규모 및 성과 격차",
+    chartTag: "n=334 글로벌 조사",
+    bars: [
+      { label: "팀 규모 중앙값 (기존)", val: "10명", pct: 100, color: "#D4D4D8" },
+      { label: "AI 가속 팀 중앙값", val: "7명", pct: 70, color: "#2563EB" },
+      { label: "도구만 도입 (Adopters)", val: "27% 상위 가속", pct: 54, color: "#D4D4D8" },
+      { label: "역할 재설계 (Transformers)", val: "40% 상위 가속", pct: 80, color: "#1F7A4C" }
+    ],
+    takeaway: "전통적인 PM·디자인·개발·QA 4개 분업이 Definer(스펙·수락기준)와 Builder(구현·검증·운영) 2축으로 압축되며, 리더급 약 20%는 이미 1~4명 소형 팀으로 일합니다.",
+    cite: "출처: McKinsey (2026.08), Beyond the Copilot: Scaling the Agentic PDLC"
+  },
+  {
+    num: "-40%",
+    label: "주니어 단순 코딩 채용",
+    src: "Revelio · IZA 2026",
+    chartTitle: "AI 도입 기업의 주니어 채용 구조 변화",
+    chartTag: "대기업 5,414곳 · Lightcast 공고",
+    bars: [
+      { label: "단순 코딩 중심 비중 (이전)", val: "72%", pct: 72, color: "#D4D4D8" },
+      { label: "단순 코딩 중심 비중 (현재)", val: "52%", pct: 52, color: "#A94409" },
+      { label: "Copilot 도입 주니어 분기 채용", val: "약 40% 감소", pct: 40, color: "#A94409" },
+      { label: "시니어 대비 주니어 공고", val: "14~15% 상대 하락", pct: 32, color: "#262A34" }
+    ],
+    takeaway: "단순 타이핑형 주니어 채용은 빠르게 줄어든 반면, 살아남은 신입 공고는 문제 해결·커뮤니케이션·디테일(스펙 검증과 코드 리뷰)을 강하게 요구합니다.",
+    cite: "출처: Revelio Labs (2026.12, n=5,414) · IZA Institute of Labor Economics (2026.06)"
+  },
+  {
+    num: "2x",
+    label: "Product Builder · AI 스택",
+    src: "CPO Report · LinkedIn",
+    chartTitle: "제너럴리스트 PM 급증과 2026 신입 핵심 스택",
+    chartTag: "2026 CPO Insights · LinkedIn Graph",
+    bars: [
+      { label: "제너럴리스트 PM 의존도 (1년 전)", val: "15%", pct: 30, color: "#D4D4D8" },
+      { label: "제너럴리스트 PM 의존도 (2026)", val: "28% (약 2배)", pct: 56, color: "#2563EB" },
+      { label: "과거 신입 중심 (HTML/CSS/JS)", val: "웹 기초 중심", pct: 42, color: "#D4D4D8" },
+      { label: "2026 신입 핵심 스택", val: "Python · Cloud · SQL · AI", pct: 92, color: "#1F7A4C" }
+    ],
+    takeaway: "Vibe Coding을 넘어 컨텍스트 엔지니어링·워크플로우 오케스트레이션·거버넌스를 다루는 Python·클라우드·SQL·AI 조합이 2026 신입의 기본기가 됐습니다.",
+    cite: "출처: Products That Count 2026 CPO Insights · LinkedIn Economic Graph (2026.02) · Forrester (2025.11)"
+  }
+];
+
+const KN_ROADMAP_DAYS = [
+  {
+    code: "D1", date: "12/30", title: "협업 · CI/CD 뼈대", axis: "Builder 기초",
+    roleFocus: "Spec-Anchored 개발과 AGENTS.md 컨텍스트 주입, 경계 테스트(pytest), AI+사람 이중 PR 리뷰, Azure OIDC 무키 배포까지 팀 개발 규율 전체를 세웁니다.",
+    deliverable: "harbor-starter-kit CI 게이트 통과 + Azure OIDC 무키 라이브 배포",
+    day5Link: "5일차 프로젝트 저장소의 브랜치·PR 위생·자동 테스트·무키 배포 표준으로 그대로 재사용합니다."
+  },
+  {
+    code: "D2", date: "12/31", title: "Foundry LLM · Strict Output", axis: "AI Eng · App Layer",
+    roleFocus: "Chip Huyen 3계층 중 Application Layer(컨텍스트 구성·Pydantic strict JSON Schema·refusal 선검사)로 파인튜닝 없이 모델 출력 신뢰성을 확보합니다.",
+    deliverable: "Foundry Responses API 구조화 출력 파이프라인 + Streamlit 프로토타입",
+    day5Link: "5일차 백엔드 API의 요청·응답 계약(OpenAPI 3.1 + Pydantic)의 핵심 추론 엔진이 됩니다."
+  },
+  {
+    code: "D3", date: "01/05", title: "Agent Harness · MCP · HITL", axis: "AI Eng · 도구·승인",
+    roleFocus: "모델이 아닌 에이전트 하네스(File Search 인용 근거, MCP 도구 허용 목록, Sequential + HITL 사람 승인 게이트)로 부작용 없는 업무 자동화를 설계합니다.",
+    deliverable: "승인 없는 외부 쓰기 0건을 보장하는 Sequential + HITL 업무 에이전트",
+    day5Link: "5일차 프로젝트 핵심 워크플로우와 안전 경계(위험 작업 승인 흐름)를 구성합니다."
+  },
+  {
+    code: "D4", date: "01/06", title: "Canary · OTel · Eval · Red Team", axis: "DevOps · QA · Security",
+    roleFocus: "OTel 트레이스 워터폴, 30건 골든셋 Eval 릴리스 게이트, Red Team ASR 5% 이하 차단, ACA 90/10 Canary 롤백과 AI 기본법 제31조 고지까지 운영 품질을 닫습니다.",
+    deliverable: "자동 Eval 게이트 + OTel 트레이스 + ACA Canary 배포 + 법규 헤더 검증",
+    day5Link: "5일차 최종 데모 전 '감'이 아니라 수치(Eval·ASR·P95 지연)로 배포 판정을 내리는 기준입니다."
+  },
+  {
+    code: "D5", date: "01/08", title: "4대 직무 협업 · 5일 MVP 실행", axis: "Definer + Builder 통합",
+    roleFocus: "4~6명 소형 AI 팀에서 Mini PRD·ADR-001·OpenAPI 3.1 계약을 선고정하고, Linear WIP<=1 보드와 3-Tier 데모 안전망으로 최종 프로젝트를 완주합니다.",
+    deliverable: "PRD·ADR·OpenAPI 계약 + 4인 병렬 PR + 최종 프로젝트 데모 및 포트폴리오 증거",
+    day5Link: "1~4일차 기술을 실제 기업 팀 프로세스로 묶어 최종 프로젝트 착수와 취업 포트폴리오로 연결합니다."
+  }
+];
+
+const KN_PORTFOLIO_TABS = [
+  {
+    num: "01", label: "스펙 · ADR",
+    before: "팀 프로젝트에서 FastAPI와 LLM을 활용해 사내 업무 지원 챗봇을 개발했습니다.",
+    beforeWhy: "무엇을 왜 결정했는지, 팀 충돌을 어떻게 막았는지 검증할 근거가 없습니다.",
+    after: "Mini PRD(Non-Goals 포함)·ADR-001·OpenAPI 3.1 계약을 구현 전 선고정해 4인 병렬 개발 시 API 충돌 0건으로 5일 MVP를 완주했습니다.",
+    afterWhy: "Definer 역량(문제 정의·범위 통제·계약 주도 협업)을 저장소 문서로 즉시 증명합니다.",
+    q: "왜 이 아키텍처와 모델 계층을 선택했나요?",
+    a: "ADR-001에 기록한 대안 비교(파인튜닝 대신 Application Layer Strict Schema 선택)와 Non-Goals 범위를 근거로 답변합니다.",
+    artifact: "docs/PRD_mini.md · docs/ADR-001 · contracts/openapi.yaml"
+  },
+  {
+    num: "02", label: "Agent Harness",
+    before: "OpenAI API에 Function Calling을 붙여서 에이전트 기능을 구현했습니다.",
+    beforeWhy: "외부 쓰기 오작동이나 환각 호출을 어떻게 막았는지 운영 통제 관점이 빠져 있습니다.",
+    after: "MCP 도구 허용 목록·Pydantic extra='forbid'·HITL 필수 승인 게이트를 하네스로 분리해 미승인 외부 쓰기 0건과 규정 인용 100%를 보장했습니다.",
+    afterWhy: "2026 실무 핵심인 Agent Harness 설계 능력과 안전 경계 감각을 보여줍니다.",
+    q: "에이전트가 잘못된 파라미터로 외부 API를 호출하면 어떻게 막나요?",
+    a: "1차 strict JSON Schema 차단, 2차 MCP 허용 목록 검증, 3차 require_approval='always' HITL 승인 분기 3중 방어로 설명합니다.",
+    artifact: "approval_gate.py · test_calculators.py (pytest 통과 로그)"
+  },
+  {
+    num: "03", label: "Eval · Trace",
+    before: "프롬프트를 여러 번 수정하면서 챗봇 답변 품질을 개선했습니다.",
+    beforeWhy: "'느낌상 좋아졌다'는 주관적 표현은 프로덕션 AI 엔지니어 평가에서 감점 요인입니다.",
+    after: "30건 골든셋 Eval 릴리스 게이트와 OTel 트레이스 분석 루프를 구축해 Groundedness 4.2/5, Red Team ASR 1.2%(기준 <=5%) 통과 빌드만 배포했습니다.",
+    afterWhy: "Arize·Snowflake식 관측->분류->Eval->수정 데이터 기반 운영 역량을 증명합니다.",
+    q: "프롬프트나 모델을 바꿨을 때 품질이 안 떨어졌다는 걸 어떻게 확신하나요?",
+    a: "golden-set-30.jsonl 회귀 평가 수치와 OTel Span 워터폴(P95 지연·Prompt Shield 차단 로그)을 PR 코멘트 증거로 제시합니다.",
+    artifact: "eval/golden-set-30.jsonl · OTel Trace · Red Team 리포트"
+  },
+  {
+    num: "04", label: "OIDC · Canary",
+    before: "Azure에 Docker 컨테이너를 올려서 웹 서비스를 배포했습니다.",
+    beforeWhy: "API 키 하드코딩 위험, 장애 시 롤백 전략, AI 법규 대응 여부가 드러나지 않습니다.",
+    after: "정적 API 키 없는 GitHub Actions-Entra ID OIDC 무키 배포와 ACA 90/10 Canary 롤백(P95>10s 자동 복구), AI 기본법 제31조 고지 헤더를 구현했습니다.",
+    afterWhy: "신입 단계에서 보안·무중단 운영·국내 AI 기본법 컴플라이언스까지 갖춘 실무 완성도를 어필합니다.",
+    q: "배포 직후 지연이 급증하거나 장애가 나면 어떻게 대응하나요?",
+    a: "ACA 리비전 90/10 Canary 분할로 피해 반경을 10%로 제한하고, SLO 위반 시 이전 리비전으로 즉시 트래픽을 복구하는 절차를 제시합니다.",
+    artifact: ".github/workflows/deploy.yml (OIDC) · ACA Canary PR 기록"
+  }
+];
+
+function knRenderTrendSvg(bars) {
+  const rowH = 38;
+  const h = bars.length * rowH + 8;
+  const rows = bars.map((b, idx) => {
+    const y = idx * rowH + 6;
+    const barW = Math.max(8, Math.round((b.pct / 100) * 320));
+    return '<g transform="translate(0,' + y + ')">'
+      + '<text x="0" y="12" fill="#262A34" font-size="11.5" font-weight="600">' + esc(b.label) + '</text>'
+      + '<text x="460" y="12" text-anchor="end" fill="' + (b.color === "#D4D4D8" ? "#52525B" : b.color) + '" font-size="12" font-weight="700">' + esc(b.val) + '</text>'
+      + '<rect x="0" y="19" width="460" height="8" rx="4" fill="#F4F4F5"/>'
+      + '<rect x="0" y="19" width="' + Math.round((b.pct / 100) * 460) + '" height="8" rx="4" fill="' + b.color + '"/>'
+      + '</g>';
+  }).join("");
+  return '<svg viewBox="0 0 460 ' + h + '" role="img" aria-label="2026 직무 변화 비교 차트">' + rows + '</svg>';
+}
+
+function renderKeynoteTrend(compact) {
+  const t0 = KN_TREND_TABS[0];
+  const imgSrc = (window.IMGS && window.IMGS.keynote_2026_roles) || "images/keynote_2026_roles.webp";
+  const kpis = KN_TREND_TABS.map((t, i) =>
+    '<button type="button" class="kn-kpi' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="kntrend" data-iw-val="' + i + '">'
+    + '<span class="kn-kpi-num">' + esc(t.num) + '</span>'
+    + '<span class="kn-kpi-lbl">' + esc(t.label) + '</span>'
+    + '<span class="kn-kpi-src">' + esc(t.src) + '</span>'
+    + '</button>'
+  ).join("");
+  return '<div class="iw-root kn-root' + (compact ? ' iw-compact' : '') + '" data-iw-id="keynote-trend">'
+    + '<div class="kn-shell">'
+    + '<div class="kn-head"><div class="kn-head-l"><span class="kn-eyebrow">2026 MARKET BRIEF</span><span class="kn-sub">글로벌 리포트 · 채용 실증 데이터 기반</span></div><span class="kn-meta">McKinsey · Revelio · IZA · LinkedIn</span></div>'
+    + '<div class="kn-grid-2">'
+    + '<div class="kn-col-main">'
+    + '<div class="kn-kpi-row" role="tablist" aria-label="2026 직무 변화 핵심 지표">' + kpis + '</div>'
+    + '<div class="kn-chart-card" aria-live="polite">'
+    + '<div class="kn-chart-top"><h3 class="kn-chart-title" data-iw-field="kntitle">' + esc(t0.chartTitle) + '</h3><span class="kn-chart-tag" data-iw-field="kntag">' + esc(t0.chartTag) + '</span></div>'
+    + '<div class="kn-svg-wrap" data-iw-el="knsvg">' + knRenderTrendSvg(t0.bars) + '</div>'
+    + '<div class="kn-takeaway"><p data-iw-field="kntake">' + esc(t0.takeaway) + '</p><small data-iw-field="kncite">' + esc(t0.cite) + '</small></div>'
+    + '</div></div>'
+    + '<aside class="kn-col-side">'
+    + '<div class="kn-art kn-art-43"><img loading="lazy" src="' + imgSrc + '" alt="4개 분업 역할이 Definer와 Builder 2축으로 통합되는 구조 일러스트" data-zoom="1"></div>'
+    + '<div class="kn-callout">'
+    + '<span class="kn-callout-k">NEW-GRAD SURVIVAL RULE</span>'
+    + '<h4 class="kn-callout-t">신입의 경쟁력은 코드 타이핑이 아니라 문제 정의 · 스펙 · 검증입니다</h4>'
+    + '<p class="kn-callout-p">에이전트가 코드를 빠르게 생성할수록 요구사항 고정(Definer), 하네스·Eval 게이트·무키 배포(Builder)를 팀 단위로 증명하는 엔지니어가 선택받습니다.</p>'
+    + '</div></aside>'
+    + '</div></div></div>';
+}
+
+function renderKeynoteRoadmap(compact) {
+  const d0 = KN_ROADMAP_DAYS[0];
+  const imgSrc = (window.IMGS && window.IMGS.keynote_5day_roadmap) || "images/keynote_5day_roadmap.webp";
+  const cards = KN_ROADMAP_DAYS.map((d, i) =>
+    '<button type="button" class="kn-rm-card' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="knmap" data-iw-val="' + i + '">'
+    + '<div class="kn-rm-top"><span class="kn-rm-num">' + esc(d.code) + '</span><span class="kn-rm-date">' + esc(d.date) + '</span></div>'
+    + '<b>' + esc(d.title) + '</b>'
+    + '<small>' + esc(d.axis) + '</small>'
+    + '</button>'
+  ).join("");
+  return '<div class="iw-root kn-root' + (compact ? ' iw-compact' : '') + '" data-iw-id="keynote-roadmap">'
+    + '<div class="kn-shell">'
+    + '<div class="kn-head"><div class="kn-head-l"><span class="kn-eyebrow">5-DAY CURRICULUM ROADMAP</span><span class="kn-sub">1~4일차 실전 기술 구축 후 5일차 팀 협업 통합</span></div><span class="kn-meta">12/30 → 01/08 · 5 Sessions</span></div>'
+    + '<div class="kn-rm-banner">'
+    + '<div class="kn-rm-btext">'
+    + '<h3 class="kn-rm-btitle">2개 메가 축(Definer · Builder)으로 5일 실습을 하나로 연결합니다</h3>'
+    + '<div class="kn-rm-axes">'
+    + '<span class="kn-rm-axis"><i class="kn-rm-dot is-def"></i><b>Definer</b> 의도 정의 · Mini PRD · ADR · OpenAPI 계약</span>'
+    + '<span class="kn-rm-axis"><i class="kn-rm-dot is-bld"></i><b>Builder</b> CI/CD · Strict Schema · Agent Harness · Eval · Canary</span>'
+    + '</div></div>'
+    + '<div class="kn-art kn-art-wide"><img loading="lazy" src="' + imgSrc + '" alt="5일 과정 상승 로드맵 건축 일러스트" data-zoom="1"></div>'
+    + '</div>'
+    + '<div class="kn-rm-trackwrap">'
+    + '<div class="kn-rm-line" aria-hidden="true"><div class="kn-rm-fill" data-iw-el="knrmfill" style="width:0%"></div></div>'
+    + '<div class="kn-rm-days" role="tablist" aria-label="5일 과정 로드맵">' + cards + '</div>'
+    + '</div>'
+    + '<div class="kn-rm-detail" aria-live="polite">'
+    + '<div class="kn-rm-dcol"><span class="kn-rm-dk is-pri" data-iw-field="knrmrole">D1 (12/30) · 핵심 역량 & 역할</span><p class="kn-rm-dv" data-iw-field="knrmfocus">' + esc(d0.roleFocus) + '</p></div>'
+    + '<div class="kn-rm-dcol"><span class="kn-rm-dk is-ok">오늘의 핵심 산출물</span><p class="kn-rm-dv" data-iw-field="knrmdeliv">' + esc(d0.deliverable) + '</p></div>'
+    + '<div class="kn-rm-dcol"><span class="kn-rm-dk">5일차 팀 프로젝트 연결</span><p class="kn-rm-dv" data-iw-field="knrmlink">' + esc(d0.day5Link) + '</p></div>'
+    + '</div>'
+    + '</div></div>';
+}
+
+function renderKeynotePortfolio(compact) {
+  const p0 = KN_PORTFOLIO_TABS[0];
+  const imgSrc = (window.IMGS && window.IMGS.keynote_portfolio_career) || "images/keynote_portfolio_career.webp";
+  const segs = KN_PORTFOLIO_TABS.map((p, i) =>
+    '<button type="button" class="kn-seg-btn' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="knport" data-iw-val="' + i + '">'
+    + '<span class="kn-seg-n">' + esc(p.num) + '</span><span>' + esc(p.label) + '</span></button>'
+  ).join("");
+  const checks = KN_PORTFOLIO_TABS.map((p, i) =>
+    '<li class="kn-chk-item' + (i === 0 ? ' is-active' : '') + '" data-kn-chk="' + i + '"><span class="kn-chk-dot" aria-hidden="true"></span><span>' + esc(p.artifact) + '</span></li>'
+  ).join("");
+  return '<div class="iw-root kn-root' + (compact ? ' iw-compact' : '') + '" data-iw-id="keynote-portfolio">'
+    + '<div class="kn-shell">'
+    + '<div class="kn-head"><div class="kn-head-l"><span class="kn-eyebrow">CAREER PROOF · BEFORE & AFTER</span><span class="kn-sub">5일 산출물을 이력서·기술 면접 실무 증거로 전환</span></div><span class="kn-meta">4 Verified Hiring Signals</span></div>'
+    + '<div class="kn-seg-row" role="tablist" aria-label="포트폴리오 어필 영역 선택">' + segs + '</div>'
+    + '<div class="kn-grid-2">'
+    + '<div class="kn-col-main" aria-live="polite">'
+    + '<div class="kn-ba-grid">'
+    + '<div class="kn-ba-card is-before"><span class="kn-ba-k is-warn">BEFORE · 일반 취준생 이력서 표현</span><p class="kn-ba-quote" data-iw-field="knbefore">&ldquo;' + esc(p0.before) + '&rdquo;</p><p class="kn-ba-why" data-iw-field="knbwhy">' + esc(p0.beforeWhy) + '</p></div>'
+    + '<div class="kn-ba-card is-after"><span class="kn-ba-k is-ok">AFTER · 5일 산출물 실무 증거</span><p class="kn-ba-quote" data-iw-field="knafter">&ldquo;' + esc(p0.after) + '&rdquo;</p><p class="kn-ba-why" data-iw-field="knawhy">' + esc(p0.afterWhy) + '</p></div>'
+    + '</div>'
+    + '<div class="kn-qa-strip">'
+    + '<div class="kn-qa-col"><span class="kn-rm-dk is-pri">면접관 핵심 질문</span><p data-iw-field="knq">' + esc(p0.q) + '</p></div>'
+    + '<div class="kn-qa-col"><span class="kn-rm-dk is-ok">근거 기반 답변 포인트</span><p data-iw-field="kna">' + esc(p0.a) + '</p></div>'
+    + '</div></div>'
+    + '<aside class="kn-col-side">'
+    + '<div class="kn-art kn-art-43"><img loading="lazy" src="' + imgSrc + '" alt="엔지니어링 산출물이 검증된 커리어 프리즘으로 완성되는 일러스트" data-zoom="1"></div>'
+    + '<div class="kn-checklist"><span class="kn-callout-k">VERIFIED GITHUB ARTIFACTS</span><ul class="kn-chk-list">' + checks + '</ul></div>'
+    + '</aside>'
+    + '</div></div></div>';
+}
+
 function renderInteractiveWidget(widgetId, compact) {
+  if (widgetId === "dash:1230-trend-2026") return renderKeynoteTrend(compact);
+  if (widgetId === "flow:1230-course-map") return renderKeynoteRoadmap(compact);
+  if (widgetId === "dash:0108-portfolio-pitch") return renderKeynotePortfolio(compact);
   const cls = "iw-root iw-hybrid iw-stripe" + (compact ? " iw-compact" : "");
 
   if (widgetId === "toolbox-before-after") {
@@ -2646,6 +2887,56 @@ function bindInteractiveWidgets(scope) {
           setF(widget, "ttarget", t.target);
           const ul = widget.querySelector('[data-iw-el="tchecks"]');
           if (ul) ul.innerHTML = t.checks.map(c => '<li>' + esc(c) + '</li>').join("");
+          replay(widget);
+        });
+      });
+    } else if (id === "keynote-trend") {
+      widget.querySelectorAll('[data-iw-action="kntrend"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = KN_TREND_TABS[Number(btn.dataset.iwVal)];
+          if (!t) return;
+          selectIn(widget, "kntrend", btn);
+          setF(widget, "kntitle", t.chartTitle);
+          setF(widget, "kntag", t.chartTag);
+          setF(widget, "kntake", t.takeaway);
+          setF(widget, "kncite", t.cite);
+          const wrap = widget.querySelector('[data-iw-el="knsvg"]');
+          if (wrap) wrap.innerHTML = knRenderTrendSvg(t.bars);
+          replay(widget);
+        });
+      });
+    } else if (id === "keynote-roadmap") {
+      widget.querySelectorAll('[data-iw-action="knmap"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.iwVal);
+          const d = KN_ROADMAP_DAYS[idx];
+          if (!d) return;
+          selectIn(widget, "knmap", btn);
+          const fill = widget.querySelector('[data-iw-el="knrmfill"]');
+          if (fill) fill.style.width = (idx * 25) + "%";
+          setF(widget, "knrmrole", d.code + " (" + d.date + ") · 핵심 역량 & 역할");
+          setF(widget, "knrmfocus", d.roleFocus);
+          setF(widget, "knrmdeliv", d.deliverable);
+          setF(widget, "knrmlink", d.day5Link);
+          replay(widget);
+        });
+      });
+    } else if (id === "keynote-portfolio") {
+      widget.querySelectorAll('[data-iw-action="knport"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.iwVal);
+          const p = KN_PORTFOLIO_TABS[idx];
+          if (!p) return;
+          selectIn(widget, "knport", btn);
+          setF(widget, "knbefore", "\u201C" + p.before + "\u201D");
+          setF(widget, "knbwhy", p.beforeWhy);
+          setF(widget, "knafter", "\u201C" + p.after + "\u201D");
+          setF(widget, "knawhy", p.afterWhy);
+          setF(widget, "knq", p.q);
+          setF(widget, "kna", p.a);
+          widget.querySelectorAll("[data-kn-chk]").forEach(li => {
+            li.classList.toggle("is-active", Number(li.dataset.knChk) === idx);
+          });
           replay(widget);
         });
       });
