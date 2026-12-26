@@ -818,7 +818,7 @@ function renderSlideHtml(entry) {
               </div>
             </div>
             `}
-            <div class="ax-src-line">출처 · AX-Report 2026 · Microsoft</div>
+            <div class="ax-src-line">${esc(s.src_line || "출처 · AX-Report 2026 · Microsoft")}</div>
           </div>
           <div class="ax-panel">
             <div class="ax-panel-hdr">
