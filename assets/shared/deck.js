@@ -1971,8 +1971,8 @@ function renderFlowChevron(flowId, compact, f) {
   const nodes = f.steps.map((st, i) =>
     '<button type="button" class="iw-chev-step' + (i === 0 ? ' is-first' : '') + (i === n - 1 ? ' is-last' : '') + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-iw-action="flstep" data-iw-val="' + i + '">'
     + '<span class="iw-chev-n">' + esc(st.code) + '</span>'
-    + '<b>' + esc(st.label) + '</b>'
-    + '<small>' + esc(st.sub) + '</small>'
+    + '<b>' + enrich(st.label) + '</b>'
+    + '<small>' + enrich(st.sub) + '</small>'
     + '</button>'
   ).join("");
   return '<div class="' + cls + '" data-iw-id="flow-widget" data-iw-flowid="' + esc(flowId) + '" data-iw-chev="1">'
@@ -1983,13 +1983,13 @@ function renderFlowChevron(flowId, compact, f) {
     + '<section class="iw-chev-card" aria-live="polite">'
     + '<header class="iw-chev-card-h">'
     + '<span class="iw-chev-stage" data-iw-field="flcode">STAGE ' + esc(s0.code) + '</span>'
-    + '<h3 class="iw-chev-title" data-iw-field="fllabel">' + esc(s0.label) + '</h3>'
+    + '<h3 class="iw-chev-title" data-iw-field="fllabel">' + enrich(s0.label) + '</h3>'
     + '<span class="iw-chev-meta"><span class="iw-chev-file" data-iw-field="flfile">' + esc(s0.file) + '</span><span class="iw-chev-tag" data-iw-field="fltag">' + esc(s0.tag) + '</span></span>'
     + '</header>'
     + '<div class="iw-chev-cols">'
-    + '<div class="iw-chev-col"><small>동작 설명</small><p data-iw-field="fldetail">' + esc(s0.detail) + '</p></div>'
-    + '<div class="iw-chev-col"><small class="is-rule">핵심 원칙</small><p data-iw-field="flrule">' + esc(s0.rule) + '</p></div>'
-    + '<div class="iw-chev-col"><small class="is-out">산출물 · 결과</small><p class="iw-chev-out" data-iw-field="flout">' + esc(s0.output) + '</p></div>'
+    + '<div class="iw-chev-col"><small>동작 설명</small><p data-iw-field="fldetail">' + enrich(s0.detail) + '</p></div>'
+    + '<div class="iw-chev-col"><small class="is-rule">핵심 원칙</small><p data-iw-field="flrule">' + enrich(s0.rule) + '</p></div>'
+    + '<div class="iw-chev-col"><small class="is-out">산출물 · 결과</small><p class="iw-chev-out" data-iw-field="flout">' + enrich(s0.output) + '</p></div>'
     + '</div></section>'
     + '</div></div></div>';
 }
@@ -3024,10 +3024,20 @@ function bindInteractiveWidgets(scope) {
           setF(widget, "flfile", st.file);
           setF(widget, "fltag", st.tag);
           setF(widget, "flcode", "STAGE " + st.code);
-          setF(widget, "fllabel", st.label);
-          setF(widget, "fldetail", st.detail);
-          setF(widget, "flrule", st.rule);
-          setF(widget, "flout", st.output);
+          if (widget.dataset.iwChev === "1") {
+            // 12/30 셰브론 상세 카드: 단계 전환 뒤에도 용어 팝오버(점선 밑줄)가 유지되도록 enrich 사용
+            const setFH = (k, v) => { widget.querySelectorAll('[data-iw-field="' + k + '"]').forEach(el => { el.innerHTML = enrich(v); }); };
+            setFH("fllabel", st.label);
+            setFH("fldetail", st.detail);
+            setFH("flrule", st.rule);
+            setFH("flout", st.output);
+            bindGlossaryTerms(widget);
+          } else {
+            setF(widget, "fllabel", st.label);
+            setF(widget, "fldetail", st.detail);
+            setF(widget, "flrule", st.rule);
+            setF(widget, "flout", st.output);
+          }
           replay(widget);
         });
       });
@@ -3068,6 +3078,18 @@ function goTo(idx) {
   bindSlide();
   syncHash();
   if (is1230Session()) sync1230NoteButton();
+}
+
+function bindGlossaryTerms(root) {
+  (root || document).querySelectorAll(".gloss-term").forEach(el => {
+    if (el.dataset.glossBound === "1") return;
+    el.dataset.glossBound = "1";
+    el.addEventListener("mouseenter", () => showGlossary(el));
+    el.addEventListener("mouseleave", hideGlossarySoon);
+    el.addEventListener("focus", () => showGlossary(el));
+    el.addEventListener("blur", hideGlossarySoon);
+    el.addEventListener("click", e => { e.stopPropagation(); showGlossary(el); });
+  });
 }
 
 function bindSlide() {
@@ -3153,13 +3175,7 @@ function bindSlide() {
   document.querySelectorAll("[data-open-file]").forEach(btn => {
     btn.addEventListener("click", () => openFileModal(btn.dataset.openFile));
   });
-  document.querySelectorAll(".gloss-term").forEach(el => {
-    el.addEventListener("mouseenter", () => showGlossary(el));
-    el.addEventListener("mouseleave", hideGlossarySoon);
-    el.addEventListener("focus", () => showGlossary(el));
-    el.addEventListener("blur", hideGlossarySoon);
-    el.addEventListener("click", e => { e.stopPropagation(); showGlossary(el); });
-  });
+  bindGlossaryTerms(document);
 }
 
 
@@ -3472,18 +3488,19 @@ function render1230NotePanel() {
     '</div>',
     '<div class="nd-body">',
       '<article class="nd-doc">',
-        '<h1 class="nd-h1">' + esc(s ? slide1230Title(s) : "") + '</h1>',
-        '<div class="nd-callout"><span class="nd-callout-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span><div><small>핵심 메시지</small><p>' + esc(n.core || "") + '</p></div></div>',
+        '<h1 class="nd-h1">' + enrich(s ? slide1230Title(s) : "") + '</h1>',
+        '<div class="nd-callout"><span class="nd-callout-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span><div><small>핵심 메시지</small><p>' + enrich(n.core || "") + '</p></div></div>',
         '<hr class="nd-hr">',
         '<h2 class="nd-h2">설명 포인트</h2>',
-        '<ul class="nd-list">' + pts.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>',
+        '<ul class="nd-list">' + pts.map(p => '<li>' + enrich(p) + '</li>').join("") + '</ul>',
         '<hr class="nd-hr">',
         '<h2 class="nd-h2">다음 장 연결</h2>',
-        '<p class="nd-next">' + esc(n.next || "") + '</p>',
+        '<p class="nd-next">' + enrich(n.next || "") + '</p>',
       '</article>',
     '</div>'
   ].join("");
   dock.dataset.slideId = s ? s.id : "";
+  bindGlossaryTerms(dock);
   const body = dock.querySelector(".nd-body");
   if (body && sameSlide) body.scrollTop = prevTop;
   const closeBtn = document.getElementById("btn1230NoteClose");
