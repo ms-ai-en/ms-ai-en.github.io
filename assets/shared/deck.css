@@ -2709,10 +2709,10 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .note-dock{
   flex:0 0 0px;width:0;min-width:0;overflow:hidden;
   display:flex;flex-direction:column;background:#FFFFFF;
-  border-left:1px solid transparent;
+  border-left:0 solid transparent;
   transition:flex-basis .28s var(--ease),width .28s var(--ease);
 }
-.note-dock.open{flex-basis:392px;width:392px;border-left-color:#E4E4E7}
+.note-dock.open{flex-basis:392px;width:392px;border-left-width:1px;border-left-color:#E4E4E7}
 .nd-top{
   flex:none;height:44px;display:flex;align-items:center;gap:6px;
   padding:0 14px 0 24px;border-bottom:1px solid #F4F4F5;

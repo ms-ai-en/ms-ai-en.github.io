@@ -226,7 +226,7 @@ function renderSlideHtml(entry) {
         brand: "GitHub Copilot",
         icon: "copilot",
         cap: "Ask · Plan · Agent 모드를 작업 범위와 크레딧 기준으로 분기합니다.",
-        cta: "지형도 보기",
+        cta: "시작하기",
         target: goGroup("01"),
         art: `<svg class="st-art" viewBox="0 0 320 340" preserveAspectRatio="xMidYMid slice">
           <defs>
@@ -3196,7 +3196,7 @@ function normalizeGroupResources(raw) {
 function renderFloatPanel() {
   const g = FLAT[st.idx].group;
   const res = normalizeGroupResources(GROUP_RESOURCES[g.group_id]);
-  document.getElementById("fpTitle").textContent = `${g.label} 참고 자료`;
+  document.getElementById("fpTitle").textContent = is1230Session() ? "참고 자료" : `${g.label} 참고 자료`;
   const linksEl = document.getElementById("fpLinksList");
   const filesEl = document.getElementById("fpFilesList");
 
@@ -3452,6 +3452,8 @@ function fit1230SlideForNote() {
   slide.style.transform = "";
   slide.style.transformOrigin = "";
   slide.classList.remove("is-note-fit");
+  slide.style.removeProperty("--note-fit-w");
+  slide.style.removeProperty("--note-fit-h");
   if (!note1230Open) return;
   const fullW = stage.clientWidth;
   const availW = wrap.clientWidth;
@@ -3523,9 +3525,10 @@ function set1230NotePanel(open) {
     btn.classList.toggle("is-on", note1230Open);
   }
   // 슬라이드가 줄어든 폭에 맞춰 다시 배치되도록 전환 중·후에 리사이즈 알림
-  const fire = () => window.dispatchEvent(new Event("resize"));
-  fire();
-  setTimeout(fire, 320);
+  // 닫을 때는 노트용 축소(transform/width/height)를 즉시, 그리고 전환이 끝난 뒤 한 번 더 완전히 해제
+  const refit = () => { fit1230SlideForNote(); window.dispatchEvent(new Event("resize")); if (!note1230Open) fit1230SlideForNote(); };
+  refit();
+  setTimeout(refit, 320);
 }
 
 function open1230ModalShell(card, html, openerId) {
