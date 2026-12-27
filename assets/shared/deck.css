@@ -2805,3 +2805,69 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-practice.ps-prose-mode .pr-step:hover:not(.active) .pr-step-t{color:#262A34 !important;opacity:1}
 .ly-practice.ps-prose-mode .pr-step:hover:not(.active) .pr-step-d{color:#3F4451 !important;opacity:1}
 .ly-practice.ps-prose-mode .pr-step-t code,.ly-practice.ps-prose-mode .pr-step-d code{font-size:.92em}
+
+/* =====================================================================
+   12/30 전용: 실습(practice-split) 한 번에 한 단계만 표시 + 상단 얇은 분할 진행선
+   ===================================================================== */
+.ly-practice.ps-prose-mode{gap:12px !important}
+.ly-practice.ps-prose-mode .ps-segbar{
+  flex:none;
+  display:grid;
+  gap:8px;
+  width:100%;
+  margin:0 0 2px;
+}
+.ly-practice.ps-prose-mode .ps-seg{
+  display:block;
+  width:100%;
+  padding:8px 0;
+  margin:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:6px;
+}
+.ly-practice.ps-prose-mode .ps-seg:focus{outline:none}
+.ly-practice.ps-prose-mode .ps-seg:focus-visible{outline:2px solid #2563EB;outline-offset:1px}
+.ly-practice.ps-prose-mode .ps-seg-line{
+  display:block;
+  height:4px;
+  border-radius:999px;
+  background:#E4E4E7;
+  transition:background-color .2s ease;
+}
+.ly-practice.ps-prose-mode .ps-seg.is-done .ps-seg-line{background:#94A3B8}
+.ly-practice.ps-prose-mode .ps-seg.active .ps-seg-line{background:#2563EB}
+.ly-practice.ps-prose-mode .ps-seg:hover:not(.active) .ps-seg-line{background:#CBD5E1}
+.ly-practice.ps-prose-mode .pr-body{grid-template-columns:minmax(0,420px) minmax(0,1fr) !important;gap:36px !important}
+.ly-practice.ps-prose-mode .pr-steps{height:100% !important;justify-content:center !important}
+.ly-practice.ps-prose-mode .pr-step:not(.active),
+.ly-practice.ps-prose-mode .pr-step.is-btn:not(.active){display:none !important}
+.ly-practice.ps-prose-mode .pr-step,
+.ly-practice.ps-prose-mode .pr-step.is-btn,
+.ly-practice.ps-prose-mode .pr-step.active,
+.ly-practice.ps-prose-mode .pr-step.is-btn.active,
+.ly-practice.ps-prose-mode .pr-step:hover,
+.ly-practice.ps-prose-mode .pr-step.is-btn:hover{
+  border-bottom:0 !important;
+  padding:0 2px !important;
+  cursor:default;
+}
+.ly-practice.ps-prose-mode .pr-step-txt{gap:16px !important}
+.ly-practice.ps-prose-mode .pr-step-t,
+.ly-practice.ps-prose-mode .pr-step.active .pr-step-t{
+  font-size:22px !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  letter-spacing:-.02em;
+  color:#262A34 !important;
+  opacity:1;
+}
+.ly-practice.ps-prose-mode .pr-step-d,
+.ly-practice.ps-prose-mode .pr-step.active .pr-step-d{
+  font-size:16px !important;
+  font-weight:450 !important;
+  line-height:1.75 !important;
+  color:#3F4451 !important;
+  opacity:1;
+}

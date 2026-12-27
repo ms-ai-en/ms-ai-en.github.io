@@ -951,6 +951,9 @@ function renderSlideHtml(entry) {
           <h1>${esc(s.title)}</h1>
           ${fileBtns ? `<div class="pr-files-inline"><span class="pr-files-lbl">실습 파일</span><div class="file-btns">${fileBtns}</div></div>` : ""}
         </div>
+        ${is1230Session() && normSteps.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${normSteps.length},minmax(0,1fr))">
+          ${normSteps.map((stp, i) => `<button class="ps-seg${i === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-step-idx="${i}" aria-label="${esc(stp.t)}"><span class="ps-seg-line" aria-hidden="true"></span></button>`).join("")}
+        </div>` : ""}
         <div class="pr-body">
           <div class="pr-col">
             ${is1230Session() ? "" : `<div class="pr-col-lbl">실습 단계 ${hasMultiScreens ? "(단계 클릭 시 화면 전환)" : ""}</div>`}
@@ -3101,7 +3104,14 @@ function bindSlide() {
         if (badgeEl) badgeEl.textContent = "0" + (i + 1) + " / 0" + normSteps.length + " 단계";
         const titleEl = document.getElementById("prStageTitle");
         if (titleEl) titleEl.textContent = target.t || "";
-        stepBtns.forEach(el => el.classList.toggle("active", Number(el.dataset.stepIdx) === i));
+        stepBtns.forEach(el => {
+          const k = Number(el.dataset.stepIdx);
+          el.classList.toggle("active", k === i);
+          if (el.classList.contains("ps-seg")) {
+            el.classList.toggle("is-done", k < i);
+            el.setAttribute("aria-selected", k === i ? "true" : "false");
+          }
+        });
       };
       stepBtns.forEach(el => el.addEventListener("click", () => activateStep(Number(el.dataset.stepIdx))));
     }
@@ -3580,22 +3590,32 @@ document.addEventListener("keydown", e => {
     }
     return;
   }
-  // 12/30 실습(practice-split) 전용: 위/아래 방향키와 숫자 1~3으로 왼쪽 본문 단계 전환 (흐름 위젯 슬라이드가 아닐 때만)
-  if (!is1230ModalOpen() && (k === "ArrowUp" || k === "ArrowDown" || /^[1-9]$/.test(k))) {
+  // 12/30 실습(practice-split) 전용: 한 번에 한 단계만 표시, 파워포인트처럼 →/Space 다음 단계, ← 이전 단계, 끝에서 슬라이드 이동
+  if (!is1230ModalOpen() && ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", " ", "Spacebar", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(k)) {
     const curP = FLAT[st.idx] && FLAT[st.idx].slide;
     const wrapP = document.getElementById("slideWrap");
     const hasChev = wrapP && wrapP.querySelector('[data-iw-id="flow-widget"][data-iw-chev="1"]');
-    const modalOpenAny = ["modalBg", "zoomBg"].some(id => { const m = document.getElementById(id); return m && m.classList.contains("open"); });
-    if (curP && curP.layout === "practice-split" && !hasChev && !modalOpenAny) {
-      const pBtns = Array.from(document.querySelectorAll(".ps-prose-mode .pr-step[data-step-idx]"));
-      if (pBtns.length) {
-        let cur = pBtns.findIndex(b => b.classList.contains("active"));
-        if (cur < 0) cur = 0;
-        if (k === "ArrowDown") { e.preventDefault(); pBtns[Math.min(pBtns.length - 1, cur + 1)].click(); return; }
-        if (k === "ArrowUp") { e.preventDefault(); pBtns[Math.max(0, cur - 1)].click(); return; }
-        const num = Number(k);
-        if (num <= pBtns.length) { e.preventDefault(); pBtns[num - 1].click(); return; }
+    const segs = curP && curP.layout === "practice-split" && !hasChev ? Array.from(document.querySelectorAll(".ps-prose-mode .ps-seg[data-step-idx]")) : [];
+    if (segs.length) {
+      const isSpace = k === " " || k === "Spacebar";
+      if (isSpace && e.target && e.target.closest && e.target.closest("button, a, .iw-root")) return;
+      let cur = segs.findIndex(b => b.classList.contains("active"));
+      if (cur < 0) cur = 0;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (k === "ArrowRight" || isSpace || k === "ArrowDown") {
+        if (cur < segs.length - 1) segs[cur + 1].click();
+        else if (k !== "ArrowDown") goTo(st.idx + 1);
+        return;
       }
+      if (k === "ArrowLeft" || k === "ArrowUp") {
+        if (cur > 0) segs[cur - 1].click();
+        else if (k === "ArrowLeft") goTo(st.idx - 1);
+        return;
+      }
+      const num = Number(k);
+      if (num <= segs.length) segs[num - 1].click();
+      return;
     }
   }
   if (is1230ModalOpen() && ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", " ", "Spacebar"].includes(k)) {
