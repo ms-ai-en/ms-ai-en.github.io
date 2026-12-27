@@ -584,7 +584,7 @@ function renderSlideHtml(entry) {
         <div class="vis-stage${s.widget ? " is-widget" : ""}">
           ${stageInner}
         </div>
-        <div class="vis-note">${enrich(s.note)}</div>
+        ${is1230Session() ? "" : `<div class="vis-note">${enrich(s.note)}</div>`}
       </div>
     `;
   }
@@ -953,7 +953,7 @@ function renderSlideHtml(entry) {
         </div>
         <div class="pr-body">
           <div class="pr-col">
-            <div class="pr-col-lbl">실습 단계 ${hasMultiScreens ? "(단계 클릭 시 화면 전환)" : ""}</div>
+            <div class="pr-col-lbl">실습 단계 ${hasMultiScreens && !is1230Session() ? "(단계 클릭 시 화면 전환)" : ""}</div>
             <div class="pr-steps">
               ${normSteps.map((stp, i) => hasMultiScreens ? `
                 <button class="pr-step is-btn ${i === 0 ? "active" : ""}" type="button" data-step-idx="${i}">
@@ -984,7 +984,7 @@ function renderSlideHtml(entry) {
                 <span class="pr-stage-badge" id="prStageBadge">01 / 0${totalSt} 단계</span>
                 <span class="pr-stage-title" id="prStageTitle">${esc(first.t)}</span>
               </div>
-              <span class="pr-stage-hint" id="prStageHint">${first.widget ? (first.widget.startsWith("code:") ? "탭 전환 · 코드 복사 가능" : "항목 클릭 시 상태 전환") : "이미지 클릭 시 확대"}</span>
+              ${is1230Session() ? "" : `<span class="pr-stage-hint" id="prStageHint">${first.widget ? (first.widget.startsWith("code:") ? "탭 전환 · 코드 복사 가능" : "항목 클릭 시 상태 전환") : "이미지 클릭 시 확대"}</span>`}
             </div>
             <div class="pr-img-wrap${first.widget ? " is-widget" : ""}" id="prStageWrap">
               ${first.widget ? renderInteractiveWidget(first.widget, true) : `<img id="prMainImg" loading="lazy" src="${IMGS[first.img] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`}
@@ -1957,6 +1957,10 @@ function isChevronSession() {
   return !!(window.SESSION_DATA && window.SESSION_DATA.id === "1230");
 }
 
+function is1230Session() {
+  return isChevronSession();
+}
+
 function renderFlowChevron(flowId, compact, f) {
   const s0 = f.steps[0];
   const n = f.steps.length;
@@ -1984,7 +1988,6 @@ function renderFlowChevron(flowId, compact, f) {
     + '<div class="iw-chev-col"><small class="is-rule">핵심 원칙</small><p data-iw-field="flrule">' + esc(s0.rule) + '</p></div>'
     + '<div class="iw-chev-col"><small class="is-out">산출물 · 결과</small><p class="iw-chev-out" data-iw-field="flout">' + esc(s0.output) + '</p></div>'
     + '</div></section>'
-    + '<div class="iw-chev-hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> 단계 이동 <span>·</span> <kbd>1</kbd>–<kbd>' + n + '</kbd> 바로가기 <span>·</span> 마지막 단계에서 <kbd>→</kbd> 다음 슬라이드</div>'
     + '</div></div></div>';
 }
 
@@ -3061,6 +3064,7 @@ function goTo(idx) {
   try { renderFloatPanel(); } catch (e) { console.warn("float panel render failed", e); }
   bindSlide();
   syncHash();
+  if (is1230Session()) sync1230NoteButton();
 }
 
 function bindSlide() {
@@ -3351,6 +3355,241 @@ window.addEventListener("hashchange", () => {
   const target = readHashSlide();
   if (target !== st.idx) goTo(target);
 });
+
+
+// ===== 12/30 전용: 노트 도킹 패널 + 조작 안내 모달 (다른 회차에는 버튼·단축키를 만들지 않음) =====
+let note1230Open = false;
+
+function is1230ModalOpen() {
+  return ["modalBg", "zoomBg"].some(id => { const m = document.getElementById(id); return m && m.classList.contains("open"); });
+}
+
+function setup1230InstructorTools() {
+  if (!is1230Session() || document.getElementById("btn1230Help")) return;
+  const right = document.querySelector(".hud-top .hud-right");
+  if (right) {
+    const help = document.createElement("button");
+    help.type = "button";
+    help.id = "btn1230Help";
+    help.className = "hud-help-btn";
+    help.setAttribute("aria-label", "조작 안내 열기");
+    help.setAttribute("aria-haspopup", "dialog");
+    help.title = "조작 안내 (?)";
+    help.innerHTML = '<span class="hud-help-q" aria-hidden="true">?</span><span>조작 안내</span>';
+    help.addEventListener("click", () => open1230HelpModal());
+
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.id = "btn1230Note";
+    nb.className = "hud-help-btn hud-note-btn";
+    nb.setAttribute("aria-label", "노트 패널 열기");
+    nb.setAttribute("aria-controls", "noteDock");
+    nb.setAttribute("aria-expanded", "false");
+    nb.title = "노트 (N)";
+    nb.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6"/><path d="M9 13h6"/></svg><span>노트</span>';
+    nb.addEventListener("click", () => set1230NotePanel(!note1230Open));
+
+    const ref = document.getElementById("btnFloatOpen");
+    if (ref && ref.parentElement === right) { right.insertBefore(help, ref); right.insertBefore(nb, ref); }
+    else { right.appendChild(help); right.appendChild(nb); }
+  }
+  const wrap = document.getElementById("slideWrap");
+  if (wrap && wrap.parentElement) {
+    const stage = document.createElement("div");
+    stage.className = "deck-stage";
+    stage.id = "deckStage";
+    wrap.parentElement.insertBefore(stage, wrap);
+    stage.appendChild(wrap);
+    const dock = document.createElement("aside");
+    dock.className = "note-dock";
+    dock.id = "noteDock";
+    dock.setAttribute("aria-label", "노트");
+    dock.setAttribute("aria-hidden", "true");
+    stage.appendChild(dock);
+  }
+}
+
+function sync1230NoteButton() {
+  fit1230SlideForNote();
+  if (!note1230Open) return;
+  render1230NotePanel();
+}
+
+// 노트 패널이 열리면 슬라이드를 줄어든 폭에 맞춰 원래 비율 그대로 축소해 글자 깨짐·잘림 없이 보여 줌
+function fit1230SlideForNote() {
+  const wrap = document.getElementById("slideWrap");
+  const stage = document.getElementById("deckStage");
+  const slide = wrap && wrap.querySelector(".slide");
+  if (!slide || !stage) return;
+  slide.style.width = "";
+  slide.style.height = "";
+  slide.style.transform = "";
+  slide.style.transformOrigin = "";
+  slide.classList.remove("is-note-fit");
+  if (!note1230Open) return;
+  const fullW = stage.clientWidth;
+  const availW = wrap.clientWidth;
+  const availH = wrap.clientHeight;
+  if (!fullW || !availW) return;
+  const scale = Math.min(1, availW / fullW);
+  if (scale >= 0.999) return;
+  slide.style.setProperty("--note-fit-w", fullW + "px");
+  slide.style.setProperty("--note-fit-h", (availH / scale) + "px");
+  slide.style.transformOrigin = "top left";
+  slide.style.transform = "scale(" + scale.toFixed(4) + ")";
+  slide.classList.add("is-note-fit");
+}
+
+function slide1230Title(s) {
+  const el = document.querySelector("#slideWrap h1");
+  const txt = el ? (el.innerText || el.textContent).replace(/\s+/g, " ").trim() : "";
+  return txt || s.title || s.short || "";
+}
+
+function render1230NotePanel() {
+  const dock = document.getElementById("noteDock");
+  if (!dock) return;
+  const s = FLAT[st.idx] && FLAT[st.idx].slide;
+  const n = (s && s.speakerNote) || { core: "", points: [], next: "" };
+  const pts = Array.isArray(n.points) ? n.points : [];
+  const scroll = dock.querySelector(".nd-body");
+  const prevTop = scroll ? scroll.scrollTop : 0;
+  const sameSlide = dock.dataset.slideId === (s && s.id);
+  dock.innerHTML = [
+    '<div class="nd-top">',
+      '<span class="nd-label">노트</span><span class="nd-dot" aria-hidden="true">·</span><span class="nd-id">' + esc(s ? s.id : "") + '</span>',
+      '<button class="nd-close" id="btn1230NoteClose" type="button" aria-label="노트 패널 접기" title="노트 패널 접기 (ESC)">×</button>',
+    '</div>',
+    '<div class="nd-body">',
+      '<article class="nd-doc">',
+        '<h1 class="nd-h1">' + esc(s ? slide1230Title(s) : "") + '</h1>',
+        '<div class="nd-callout"><span class="nd-callout-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span><div><small>핵심 메시지</small><p>' + esc(n.core || "") + '</p></div></div>',
+        '<hr class="nd-hr">',
+        '<h2 class="nd-h2">설명 포인트</h2>',
+        '<ul class="nd-list">' + pts.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>',
+        '<hr class="nd-hr">',
+        '<h2 class="nd-h2">다음 장 연결</h2>',
+        '<p class="nd-next">' + esc(n.next || "") + '</p>',
+      '</article>',
+    '</div>'
+  ].join("");
+  dock.dataset.slideId = s ? s.id : "";
+  const body = dock.querySelector(".nd-body");
+  if (body && sameSlide) body.scrollTop = prevTop;
+  const closeBtn = document.getElementById("btn1230NoteClose");
+  if (closeBtn) closeBtn.addEventListener("click", () => { set1230NotePanel(false); const b = document.getElementById("btn1230Note"); if (b) b.focus(); });
+}
+
+function set1230NotePanel(open) {
+  if (!is1230Session()) return;
+  const dock = document.getElementById("noteDock");
+  const stage = document.getElementById("deckStage");
+  if (!dock || !stage) return;
+  note1230Open = !!open;
+  if (note1230Open) render1230NotePanel();
+  dock.classList.toggle("open", note1230Open);
+  stage.classList.toggle("note-open", note1230Open);
+  dock.setAttribute("aria-hidden", note1230Open ? "false" : "true");
+  const btn = document.getElementById("btn1230Note");
+  if (btn) {
+    btn.setAttribute("aria-expanded", note1230Open ? "true" : "false");
+    btn.classList.toggle("is-on", note1230Open);
+  }
+  // 슬라이드가 줄어든 폭에 맞춰 다시 배치되도록 전환 중·후에 리사이즈 알림
+  const fire = () => window.dispatchEvent(new Event("resize"));
+  fire();
+  setTimeout(fire, 320);
+}
+
+function open1230ModalShell(card, html, openerId) {
+  card.innerHTML = html;
+  card.classList.add("is-1230-modal");
+  const bg = document.getElementById("modalBg");
+  bg.classList.add("open", "is-1230-modal-bg");
+  const closeBtn = document.getElementById("mCloseBtn");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => { closeModals(); const o = document.getElementById(openerId); if (o) o.focus(); });
+    closeBtn.focus();
+  }
+}
+
+const _closeModalsBase = closeModals;
+closeModals = function () {
+  _closeModalsBase();
+  const card = document.getElementById("modalCard");
+  if (card) card.classList.remove("is-1230-modal");
+  const bg = document.getElementById("modalBg");
+  if (bg) bg.classList.remove("is-1230-modal-bg");
+};
+
+function open1230HelpModal() {
+  if (!is1230Session()) return;
+  const card = document.getElementById("modalCard");
+  const row = (keys, text) => '<li><span class="hp-keys">' + keys.map(k => '<kbd>' + esc(k) + '</kbd>').join("") + '</span><span class="hp-txt">' + esc(text) + '</span></li>';
+  open1230ModalShell(card, [
+    '<div class="sn-head">',
+      '<div class="sn-head-txt"><span class="sn-kicker">사용 설명서</span><h3 class="sn-title"><span>조작 안내</span></h3></div>',
+      '<button class="sn-close" id="mCloseBtn" type="button" aria-label="닫기 (ESC)" title="닫기 (ESC)">×</button>',
+    '</div>',
+    '<div class="hp-grid">',
+      '<section class="hp-sec"><small>슬라이드 이동</small><ul>',
+        row(["←"], "이전 슬라이드"),
+        row(["→", "Space"], "다음 슬라이드"),
+      '</ul></section>',
+      '<section class="hp-sec"><small>흐름 위젯 단계 이동</small><ul>',
+        row(["←", "→"], "이전 · 다음 단계로 전환"),
+        row(["1", "~", "N"], "해당 번호 단계로 바로가기"),
+        row(["→"], "마지막 단계에서 한 번 더 누르면 다음 슬라이드"),
+        row(["클릭"], "단계 박스를 눌러 선택"),
+      '</ul></section>',
+      '<section class="hp-sec"><small>노트</small><ul>',
+        row(["N"], "상단 노트 버튼 또는 N 키로 노트 패널 펼치기 · 접기"),
+      '</ul></section>',
+      '<section class="hp-sec"><small>모달 · 참고 자료</small><ul>',
+        row(["ESC"], "열린 모달 닫기 (배경 클릭도 가능), 모달이 없으면 노트 패널 접기"),
+        row(["참고 자료"], "오른쪽 위 참고 자료 버튼으로 링크 · 실습 파일 패널 열기"),
+      '</ul></section>',
+    '</div>'
+  ].join(""), "btn1230Help");
+}
+
+document.addEventListener("keydown", e => {
+  if (!is1230Session()) return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (k === "n" || k === "N" || k === "ㅜ" || e.code === "KeyN") {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    set1230NotePanel(!note1230Open);
+    return;
+  }
+  if (k === "?" || (e.code === "Slash" && e.shiftKey)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const bg = document.getElementById("modalBg");
+    if (bg && bg.classList.contains("open") && document.querySelector("#modalCard .hp-grid")) { closeModals(); return; }
+    open1230HelpModal();
+    return;
+  }
+  if (k === "Escape") {
+    if (!is1230ModalOpen() && note1230Open) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      set1230NotePanel(false);
+    }
+    return;
+  }
+  if (is1230ModalOpen() && ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", " ", "Spacebar"].includes(k)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  } else if (is1230ModalOpen() && /^[1-9]$/.test(k)) {
+    e.stopImmediatePropagation();
+  }
+}, true);
+
+setup1230InstructorTools();
+if (is1230Session()) window.addEventListener("resize", () => { if (note1230Open) fit1230SlideForNote(); });
 
 const msLogoEl = document.getElementById("gnbMsLogo");
 if (msLogoEl && ICONS.microsoft) msLogoEl.src = ICONS.microsoft;
