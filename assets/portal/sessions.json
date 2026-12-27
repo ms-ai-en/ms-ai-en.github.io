@@ -287,7 +287,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 34,
+      "slidesCount": 32,
       "filesCount": 14,
       "modules": [
         {
@@ -295,62 +295,62 @@
           "label": "시작하기",
           "time": "09:30",
           "startIdx": 0,
-          "count": 5
+          "count": 4
         },
         {
           "id": "",
           "label": "Copilot 지형도",
           "time": "09:30~10:30",
-          "startIdx": 5,
+          "startIdx": 4,
           "count": 4
         },
         {
           "id": "",
           "label": "커스텀 지시 · Plan",
           "time": "10:30~11:30",
-          "startIdx": 9,
+          "startIdx": 8,
           "count": 3
         },
         {
           "id": "",
           "label": "에이전트 개발 · 테스트",
           "time": "11:30~13:00",
-          "startIdx": 12,
+          "startIdx": 11,
           "count": 4
         },
         {
           "id": "",
           "label": "브랜치 · PR 리뷰",
           "time": "14:00~15:00",
-          "startIdx": 16,
+          "startIdx": 15,
           "count": 4
         },
         {
           "id": "",
           "label": "결함 리뷰 · 판정",
           "time": "15:00~16:00",
-          "startIdx": 20,
+          "startIdx": 19,
           "count": 3
         },
         {
           "id": "",
           "label": "Actions CI 게이트",
           "time": "16:00~17:00",
-          "startIdx": 23,
+          "startIdx": 22,
           "count": 3
         },
         {
           "id": "",
           "label": "Azure OIDC 배포",
           "time": "17:00~18:00",
-          "startIdx": 26,
+          "startIdx": 25,
           "count": 4
         },
         {
           "id": "",
           "label": "회고 · 팀 규칙",
           "time": "18:00~18:30",
-          "startIdx": 30,
+          "startIdx": 29,
           "count": 3
         }
       ]
