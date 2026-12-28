@@ -13,6 +13,34 @@
 
   const { days: DAYS, dayOrder: DAY_ORDER, relay: RELAY } = DATA;
 
+  // ---- Instructor unlock gate (client-side convenience gate, not server auth) ----
+  const INSTRUCTOR_KEY = "ms_ai_en_instructor_unlocked";
+  const AUTH = DATA.instructorAuth || {};
+  const AUTH_CONFIGURED = /^[0-9a-f]{64}$/i.test(String(AUTH.passwordHash || ""));
+  let instructorUnlocked = false;
+  try { instructorUnlocked = sessionStorage.getItem(INSTRUCTOR_KEY) === "1"; } catch (e) {}
+  const DECK_EXISTS = {};
+
+  async function probeDeck(did) {
+    const d = DAYS[did];
+    if (!d || !d.url) return false;
+    const target = d.url.endsWith("/") ? d.url + "index.html" : d.url;
+    try {
+      const res = await fetch(target, { method: "GET", cache: "no-cache" });
+      return res.ok;
+    } catch (e) {
+      // file:// blocks fetch; fall back to the recorded slide count
+      return Number(d.slidesCount) > 0;
+    }
+  }
+
+  function canOpenDeck(did) {
+    const d = DAYS[did];
+    if (!d) return false;
+    if (d.status === "ready") return true;
+    return instructorUnlocked && !!DECK_EXISTS[did];
+  }
+
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -26,7 +54,7 @@
 
   function navigateSession(did, slideIdx) {
     const d = DAYS[did];
-    if (!d || d.status !== "ready") return;
+    if (!d || !canOpenDeck(did)) return;
     if (window.PORTAL_PREVIEW_MODE) {
       openSessionDrawer(did);
       return;
@@ -95,6 +123,8 @@
     </svg>`
   };
 
+  await Promise.all(DAY_ORDER.map(async did => { DECK_EXISTS[did] = await probeDeck(did); }));
+
   // Render 3-Column Session Cards (all 8 sessions)
   const grid = document.getElementById("sessionGrid");
   grid.innerHTML = DAY_ORDER.map(did => {
@@ -131,13 +161,13 @@
         openSessionDrawer(did);
         return;
       }
-      if (DAYS[did].status === "ready") navigateSession(did, 0);
+      if (canOpenDeck(did)) navigateSession(did, 0);
       else openSessionDrawer(did);
     });
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        if (DAYS[did].status === "ready") navigateSession(did, 0);
+        if (canOpenDeck(did)) navigateSession(did, 0);
         else openSessionDrawer(did);
       }
     });
@@ -154,11 +184,13 @@
   function openSessionDrawer(did) {
     const d = DAYS[did];
     const ready = d.status === "ready";
+    const openable = canOpenDeck(did);
+    const deckMissing = instructorUnlocked && !ready && !DECK_EXISTS[did];
     const chipsHtml = (d.chips || []).map(([ic, nm]) =>
       `<span class="drawer-chip"><img src="${esc(ICONS[ic] || "")}" alt=""><span>${esc(nm)}</span></span>`
     ).join("");
     const modsHtml = (d.modules || []).map(m => `
-      <button class="mod-btn" type="button" data-jump-slide="${m.startIdx}" ${ready ? "" : "disabled"}>
+      <button class="mod-btn" type="button" data-jump-slide="${m.startIdx}" ${openable ? "" : "disabled"}>
         <span>${esc(m.label)}</span>
       </button>
     `).join("");
@@ -166,7 +198,7 @@
     drawerCard.innerHTML = `
       <div class="drawer-head">
         <div>
-          <div class="drawer-kicker">${ready ? "학습 가능" : "준비 중"}</div>
+          <div class="drawer-kicker">${ready ? "학습 가능" : openable ? "강사 모드 · 열람 가능" : "준비 중"}</div>
           <h2 class="drawer-title">${esc(d.title)}</h2>
         </div>
         <button class="drawer-close" type="button" aria-label="닫기">×</button>
@@ -175,19 +207,21 @@
       <div class="drawer-chips">${chipsHtml}</div>
       <div>
         <div style="font-size:12.5px;font-weight:700;color:var(--ink-subtle);margin-bottom:8px">
-          ${ready ? "섹션 바로가기" : "예정 커리큘럼 구성"}
+          ${openable ? "섹션 바로가기" : "예정 커리큘럼 구성"}
         </div>
         <div class="mod-list">${modsHtml}</div>
       </div>
       <div class="drawer-foot">
         <span style="font-size:13px;color:var(--ink-subtle)">산출물: ${esc(d.deliverable)}</span>
-        ${ready
+        ${openable
           ? `<button class="stripe-cta" type="button" data-drawer-launch="1">교안 열기${ARROW_SVG}</button>`
-          : `<span class="nav-pill">제작 준비 중</span>`}
+          : deckMissing
+            ? `<span class="nav-pill">교안 파일 준비 중</span>`
+            : `<span class="nav-pill">제작 준비 중</span>`}
       </div>
     `;
     drawerCard.querySelector(".drawer-close").addEventListener("click", closeDrawer);
-    if (ready) {
+    if (openable) {
       drawerCard.querySelectorAll("[data-jump-slide]").forEach(btn => {
         btn.addEventListener("click", () => navigateSession(did, Number(btn.dataset.jumpSlide)));
       });
@@ -236,6 +270,176 @@
   });
   const btnRelay = document.getElementById("btnOpenRelay");
   if (btnRelay) btnRelay.addEventListener("click", openRelayDrawer);
+
+  // ---- Instructor password modal + badge ----
+  function sha256FallbackHex(text) {
+    // Pure-JS SHA-256 for contexts without crypto.subtle (e.g. file://)
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bytes = Array.from(new TextEncoder().encode(text));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+    bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    const W = new Array(64);
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        const j = off + i * 4;
+        W[i] = ((bytes[j]<<24)|(bytes[j+1]<<16)|(bytes[j+2]<<8)|bytes[j+3]) >>> 0;
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(W[i-15],7) ^ rotr(W[i-15],18) ^ (W[i-15] >>> 3);
+        const s1 = rotr(W[i-2],17) ^ rotr(W[i-2],19) ^ (W[i-2] >>> 10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    return H.map(x => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  async function sha256Hex(text) {
+    if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+      try {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (e) { /* fall through */ }
+    }
+    return sha256FallbackHex(text);
+  }
+
+  async function verifyInstructorPassword(input) {
+    if (!AUTH_CONFIGURED) return false;
+    const salt = String(AUTH.salt || "");
+    const hex = await sha256Hex(salt + ":" + input);
+    return hex.toLowerCase() === String(AUTH.passwordHash).toLowerCase();
+  }
+
+  function stripInstructorParams() {
+    try {
+      const url = new URL(window.location.href);
+      let changed = false;
+      if (url.searchParams.has("instructor")) { url.searchParams.delete("instructor"); changed = true; }
+      if (url.searchParams.get("mode") === "instructor") { url.searchParams.delete("mode"); changed = true; }
+      if (changed) history.replaceState(null, "", url.pathname + (url.search || "") + url.hash);
+    } catch (e) {}
+  }
+
+  function renderInstructorBadge() {
+    let pill = document.getElementById("instructorPill");
+    if (!instructorUnlocked) { if (pill) pill.remove(); return; }
+    if (pill) return;
+    pill = document.createElement("div");
+    pill.id = "instructorPill";
+    pill.className = "instructor-pill";
+    pill.setAttribute("role", "status");
+    pill.innerHTML = `<span class="instructor-pill-dot" aria-hidden="true"></span><span>강사 모드 활성</span><span aria-hidden="true">·</span><button type="button" class="instructor-pill-lock" id="instructorLockBtn">잠금</button>`;
+    document.body.appendChild(pill);
+    pill.querySelector("#instructorLockBtn").addEventListener("click", lockInstructor);
+  }
+
+  function lockInstructor() {
+    instructorUnlocked = false;
+    try { sessionStorage.removeItem(INSTRUCTOR_KEY); } catch (e) {}
+    renderInstructorBadge();
+    closeDrawer();
+  }
+
+  function unlockInstructor() {
+    instructorUnlocked = true;
+    try { sessionStorage.setItem(INSTRUCTOR_KEY, "1"); } catch (e) {}
+    closeInstructorModal();
+    stripInstructorParams();
+    renderInstructorBadge();
+  }
+
+  let instructorBg = null;
+  function closeInstructorModal() {
+    if (instructorBg) { instructorBg.remove(); instructorBg = null; }
+  }
+
+  function openInstructorModal() {
+    if (instructorBg) return;
+    instructorBg = document.createElement("div");
+    instructorBg.className = "drawer-bg instructor-bg open";
+    instructorBg.id = "instructorBg";
+    instructorBg.setAttribute("role", "dialog");
+    instructorBg.setAttribute("aria-modal", "true");
+    instructorBg.setAttribute("aria-labelledby", "instructorTitle");
+    const configured = AUTH_CONFIGURED;
+    instructorBg.innerHTML = `
+      <form class="drawer-card instructor-card" id="instructorForm" novalidate autocomplete="off">
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-kicker">INSTRUCTOR ONLY</div>
+            <h2 class="drawer-title" id="instructorTitle">강사 전용 비밀번호</h2>
+          </div>
+          <button class="drawer-close" type="button" aria-label="닫기">×</button>
+        </div>
+        <p class="instructor-desc">비밀번호를 입력하면 준비 중인 강의 교안을 열람할 수 있습니다.</p>
+        <label class="instructor-label" for="instructorPw">비밀번호</label>
+        <input class="instructor-input" id="instructorPw" name="instructorPw" type="password" autocomplete="current-password" ${configured ? "" : "disabled"} aria-describedby="instructorMsg">
+        <p class="instructor-msg" id="instructorMsg" role="alert" aria-live="polite">${configured ? "" : "강사 비밀번호가 아직 설정되지 않았습니다."}</p>
+        <div class="drawer-foot instructor-foot">
+          <button class="story-outline-btn" type="button" data-instructor-cancel="1">취소</button>
+          <button class="stripe-cta" type="submit" ${configured ? "" : "disabled"}>잠금 해제${ARROW_SVG}</button>
+        </div>
+      </form>`;
+    document.body.appendChild(instructorBg);
+    const form = instructorBg.querySelector("#instructorForm");
+    const input = instructorBg.querySelector("#instructorPw");
+    const msg = instructorBg.querySelector("#instructorMsg");
+    if (!configured) msg.classList.add("is-error");
+    instructorBg.querySelector(".drawer-close").addEventListener("click", () => { closeInstructorModal(); stripInstructorParams(); });
+    instructorBg.querySelector("[data-instructor-cancel]").addEventListener("click", () => { closeInstructorModal(); stripInstructorParams(); });
+    instructorBg.addEventListener("click", e => { if (e.target === instructorBg) { closeInstructorModal(); stripInstructorParams(); } });
+    instructorBg.addEventListener("keydown", e => { if (e.key === "Escape") { closeInstructorModal(); stripInstructorParams(); } });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!configured) return;
+      const value = input.value;
+      const ok = value.length > 0 && await verifyInstructorPassword(value);
+      if (ok) { unlockInstructor(); return; }
+      msg.textContent = "비밀번호가 일치하지 않습니다. 다시 시도해 주세요.";
+      msg.classList.add("is-error");
+      input.classList.add("is-error");
+      input.value = "";
+      input.focus();
+      input.select();
+    });
+    input.addEventListener("input", () => { input.classList.remove("is-error"); });
+    setTimeout(() => input.focus(), 30);
+  }
+
+  renderInstructorBadge();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const wantsInstructor = params.get("instructor") === "1" || params.get("mode") === "instructor";
+    if (wantsInstructor) {
+      if (instructorUnlocked) stripInstructorParams();
+      else openInstructorModal();
+    }
+  } catch (e) {}
 
   const msLogo = document.getElementById("homeMsLogo");
   if (msLogo && ICONS.microsoft) msLogo.src = ICONS.microsoft;
