@@ -219,7 +219,7 @@
       "shortDate": "12.30",
       "fullDate": "2026.12.30 (수)",
       "time": "09:30~18:30",
-      "title": "GitHub Copilot 기반 AI 개발 실무",
+      "title": "마크다운 규칙 · Linear 기반 AI 업무 실무",
       "shortTitle": "Copilot AI 개발 실무",
       "tagline": "코드를 맡기고, 흐름으로 검증한다",
       "summary": "커스텀 지시 파일로 데이터 권한 경계를 고정하고, 경계 테스트 우선 설계 · PR 이중 리뷰 · GitHub Actions CI 게이트 · 무비밀키 Azure OIDC 자동 배포까지 하루에 완주합니다.",
@@ -273,22 +273,22 @@
       ],
       "metrics": [
         {
-          "k": "파이프라인 검증 단계",
-          "v": "6 Stages",
+          "k": "마크다운 권한 · 스킬 설계",
+          "v": "3 Layers",
           "pct": 100,
-          "sub": "Linear 이슈 -> Agent -> 이중 리뷰 -> CI -> OIDC"
+          "sub": "copilot-instructions.md · AGENTS.md · SKILL.md + HITL"
         },
         {
-          "k": "베이스라인 & 경계 테스트",
-          "v": "16 Tests",
-          "pct": 88,
-          "sub": "기본 pytest 11건 + 사람 정의 경계 케이스 5건"
+          "k": "Linear 티켓 -> 자동 게이트",
+          "v": "8 Labs",
+          "pct": 92,
+          "sub": "12/29 작업표 연계 · 경계 검증 · 이중 리뷰 · PR/CI 체험"
         }
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 32,
-      "filesCount": 14,
+      "slidesCount": 33,
+      "filesCount": 18,
       "modules": [
         {
           "id": "",
@@ -299,61 +299,62 @@
         },
         {
           "id": "",
-          "label": "강의 시작 · 환경 준비",
+          "label": "환경 준비 · Copilot 시작",
           "time": "09:30~10:30",
           "startIdx": 4,
           "count": 4
         },
         {
           "id": "",
-          "label": "커스텀 지시 · Plan",
+          "label": "Linear 업무 티켓 워크플로",
           "time": "10:30~11:30",
           "startIdx": 8,
           "count": 3
         },
         {
           "id": "",
-          "label": "에이전트 개발 · 테스트",
-          "time": "11:30~13:00",
+          "label": "지시 파일 · 권한 경계 설계",
+          "time": "11:30~12:30",
           "startIdx": 11,
-          "count": 4
+          "count": 5
         },
         {
           "id": "",
-          "label": "브랜치 · PR 리뷰",
-          "time": "14:00~15:00",
-          "startIdx": 15,
-          "count": 4
+          "label": "SKILL.md · 권한 승인 분기",
+          "time": "13:30~14:30",
+          "startIdx": 16,
+          "count": 3
         },
         {
           "id": "",
-          "label": "결함 리뷰 · 판정",
-          "time": "15:00~16:00",
+          "label": "Plan · Agent 실행 & 경계 검증",
+          "time": "14:30~15:30",
           "startIdx": 19,
-          "count": 3
-        },
-        {
-          "id": "",
-          "label": "Actions CI 게이트",
-          "time": "16:00~17:00",
-          "startIdx": 22,
-          "count": 3
-        },
-        {
-          "id": "",
-          "label": "Azure OIDC 배포",
-          "time": "17:00~18:00",
-          "startIdx": 25,
           "count": 4
         },
         {
           "id": "",
-          "label": "회고 · 팀 규칙",
-          "time": "18:00~18:30",
-          "startIdx": 29,
+          "label": "이중 리뷰 · 권한 위반 판정",
+          "time": "15:30~16:30",
+          "startIdx": 23,
+          "count": 3
+        },
+        {
+          "id": "",
+          "label": "Git · PR · CI · Azure 배포 체험",
+          "time": "16:30~17:30",
+          "startIdx": 26,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "규칙 쇼케이스 · Linear 마감",
+          "time": "17:30~18:30",
+          "startIdx": 30,
           "count": 3
         }
-      ]
+      ],
+      "subtitle": "Linear 업무 티켓을 중심으로 AGENTS.md · copilot-instructions.md · SKILL.md 권한 경계와 HITL 승인을 직접 설계하고, Copilot이 실행하는 PR · CI · OIDC 배포를 체험합니다."
     },
     "1231": {
       "id": "1231",
@@ -632,7 +633,7 @@
           "sub": "allowed_tools 최소 노출 + require_approval"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0105/",
       "slidesCount": 28,
       "filesCount": 9,
@@ -767,7 +768,7 @@
           "sub": "ACA Revision 분할 배포 · SLO 이탈 시 롤백"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0106/",
       "slidesCount": 28,
       "filesCount": 3,
@@ -972,7 +973,7 @@
           "sub": "RACI · PRD · ADR · OpenAPI · PR 위생 · 데모 안전망"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0108/",
       "slidesCount": 27,
       "filesCount": 3,
