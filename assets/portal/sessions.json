@@ -364,8 +364,8 @@
       "title": "Microsoft Foundry 기반 LLM 애플리케이션 개발",
       "shortTitle": "Foundry LLM 앱 개발",
       "tagline": "프롬프트 실험에서 엔터프라이즈 제품 골격으로",
-      "summary": "New Foundry 프로젝트 계층과 Global Standard 배포 유형을 이해하고, azure-ai-projects 2.x 무키 인증 · 인젝션 방어 프롬프트 · Pydantic Structured Output으로 확장형 업무 챗봇 골격을 구축합니다.",
-      "deliverable": "Global Standard 모델 배포 · Pydantic 의도 분류기 · 멀티턴 업무 챗봇 골격",
+      "summary": "New Foundry 배포와 azure-ai-projects 2.x 무키 인증 위에, 12/30에 마크다운으로 설계한 PUBLIC_CS / INTERNAL_OPS 권한 경계와 사람 승인(HITL) 기준을 업무 챗봇의 프롬프트와 스키마에 이식하고, 코드 수정 없이 채팅 공격 테스트로 규칙이 작동하는지 확인합니다.",
+      "deliverable": "Global Standard 모델 배포 · 12/30 규칙이 들어간 4계층 프롬프트 · 승인 분기 필드가 있는 의도 분류기 · 공격 테스트 기록",
       "icon": "foundry",
       "mark": "foundry",
       "art": "./assets/portal/art/art_1231.webp",
@@ -430,7 +430,7 @@
       "status": "ready",
       "url": "./sessions/1231/",
       "slidesCount": 28,
-      "filesCount": 8,
+      "filesCount": 9,
       "modules": [
         {
           "id": "",
@@ -456,35 +456,35 @@
         {
           "id": "",
           "label": "SDK 2.x · 인증",
-          "time": "11:30~13:00",
+          "time": "11:30~12:30",
           "startIdx": 12,
           "count": 4
         },
         {
           "id": "",
-          "label": "프롬프트 · 방어",
-          "time": "14:00~15:00",
+          "label": "프롬프트 · 12/30 규칙 이식",
+          "time": "13:30~14:30",
           "startIdx": 16,
           "count": 3
         },
         {
           "id": "",
-          "label": "Structured Output",
-          "time": "15:00~16:00",
+          "label": "Structured Output · 승인 분기",
+          "time": "14:30~15:30",
           "startIdx": 19,
           "count": 3
         },
         {
           "id": "",
-          "label": "업무 챗봇 골격",
-          "time": "16:00~18:00",
+          "label": "업무 챗봇 · 노코드 공격 테스트",
+          "time": "15:30~17:30",
           "startIdx": 22,
           "count": 3
         },
         {
           "id": "",
           "label": "회고 · 트러블슈팅",
-          "time": "18:00~18:30",
+          "time": "17:30~18:30",
           "startIdx": 25,
           "count": 3
         }
