@@ -244,7 +244,6 @@
     const d = DAYS[did];
     const ready = d.status === "ready";
     const openable = canOpenDeck(did);
-    const deckMissing = instructorUnlocked && !ready && !DECK_EXISTS[did];
     const chipsHtml = (d.chips || []).map(([ic, nm]) =>
       `<span class="drawer-chip"><img src="${esc(ICONS[ic] || "")}" alt=""><span>${esc(nm)}</span></span>`
     ).join("");
@@ -257,7 +256,7 @@
     drawerCard.innerHTML = `
       <div class="drawer-head">
         <div>
-          <div class="drawer-kicker">${ready ? "학습 가능" : openable ? "강사 모드 · 열람 가능" : "준비 중"}</div>
+          ${ready || openable ? `<div class="drawer-kicker">${ready ? "학습 가능" : "강사 모드 · 열람 가능"}</div>` : ""}
           <h2 class="drawer-title">${esc(d.title)}</h2>
         </div>
         <button class="drawer-close" type="button" aria-label="닫기">×</button>
@@ -274,9 +273,7 @@
         <span style="font-size:13px;color:var(--ink-subtle)">산출물: ${esc(d.deliverable)}</span>
         ${openable
           ? `<button class="stripe-cta" type="button" data-drawer-launch="1">교안 열기${ARROW_SVG}</button>`
-          : deckMissing
-            ? `<span class="nav-pill">교안 파일 준비 중</span>`
-            : ""}
+          : ""}
       </div>
     `;
     drawerCard.querySelector(".drawer-close").addEventListener("click", closeDrawer);
