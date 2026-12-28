@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2026 스마트 캠퍼스 · 동네 생활 AI 해커톤 공고</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --indigo: #4F46E5;
+      --teal: #0D9488;
+      --amber: #D97706;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      background: #FFFFFF;
+      color: var(--ink-2);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      transform: scale(1.03);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.80) 55%, rgba(30, 58, 138, 0.65) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 58px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #DBEAFE;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 16px;
+      color: #CBD5E1;
+      max-width: 560px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 13px;
+      color: #F1F5F9;
+      font-weight: 500;
+    }
+    .meta-chip strong { color: #93C5FD; font-weight: 700; }
+
+    /* Hero right chat mockup */
+    .mockup-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(2, 6, 23, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .mockup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mockup-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mockup-dots { display: flex; gap: 5px; }
+    .mockup-dots span {
+      width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1;
+    }
+    .chat-q {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-left: 26px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .chat-a {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 13px 14px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+    .chat-a-title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .chat-tag.accent {
+      background: var(--primary-soft);
+      border-color: #BFDBFE;
+      color: var(--primary-dark);
+    }
+
+    /* Main layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    .section {
+      margin-bottom: 34px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .section h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .info-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Timeline */
+    .timeline-card {
+      margin-top: 16px;
+      padding: 22px 24px;
+    }
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+      margin-top: 12px;
+    }
+    .tl-step {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .tl-step.active {
+      background: var(--primary-soft);
+      border-color: #BFDBFE;
+    }
+    .tl-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tl-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+    .tl-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+    /* Illustration container */
+    .diagram-box {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Functional feature cards */
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-num {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .feat-card h3 { margin: 0 0 5px; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .feat-card p { margin: 0; font-size: 13.8px; color: var(--ink-2); }
+
+    /* Non-functional cards */
+    .nfr-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nfr-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+    .nfr-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
+    .nfr-card p { margin: 0; font-size: 13.8px; color: var(--ink-2); }
+
+    /* Scoring section */
+    .score-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .score-donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-row { margin-bottom: 18px; }
+    .score-row:last-child { margin-bottom: 0; }
+    .score-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .score-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .score-pts { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .score-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* Data & Prize cards */
+    .data-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .data-item:last-child { margin-bottom: 0; }
+    .file-badge {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .data-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0 0 2px; }
+    .data-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .prize-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .prize-table th, .prize-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .prize-table th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .prize-table tr:last-child td { border-bottom: none; }
+    .prize-amt { font-weight: 800; color: var(--primary-dark); text-align: right; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 42px 20px; }
+      .grid-4, .timeline-steps { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .score-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-4, .timeline-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>서울 청년 AI 혁신 네트워크</span>
+        <span class="sample-pill">오전 워밍업용 가상 공고 페이지</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnCopyNotice" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>공고문 텍스트 복사 (AI 입력용)</span>
+        </button>
+        <a class="btn btn-ghost" href="./index.html">← 12/29 교안으로 돌아가기</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="./images/bg_ms_indigo.webp" alt="">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">2026 SEOUL YOUTH AI HACKATHON · 참가팀 모집 공고</div>
+        <h1>2026 스마트 캠퍼스 ·<br>동네 생활 AI 해커톤</h1>
+        <p class="hero-lead">
+          생성형 AI를 활용해 대학 캠퍼스와 지역 주민의 반복적인 행정·생활 문의를 돕는
+          지능형 안내 서비스를 48시간 안에 기획하고 구현합니다.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip"><strong>주최</strong> 서울 청년 AI 혁신 네트워크 (가상)</span>
+          <span class="meta-chip"><strong>본선</strong> 무박 48시간 해커톤</span>
+          <span class="meta-chip"><strong>총상금</strong> 1,000만 원</span>
+          <span class="meta-chip"><strong>예선 마감</strong> 공고일로부터 2주 뒤</span>
+        </div>
+      </div>
+
+      <div class="mockup-card" aria-label="기대 서비스 예시 화면">
+        <div class="mockup-head">
+          <div class="mockup-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>캠퍼스 · 동네 생활 AI 안내 도우미 (예시)</span>
+          </div>
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="chat-q">
+          이번 학기 청년 주거비 지원 대상인지 확인하고, 예상 지원금이 얼마인지 알려줄래?
+        </div>
+        <div class="chat-a">
+          <div class="chat-a-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>관련 공지 · 지원제도 안내 초안</span>
+          </div>
+          소득 구간과 월세 조건을 충족하면 월 최대 20만 원까지 지원받을 수 있습니다.
+          세부 신청서와 예외 심사는 관할 주민센터 또는 학생지원처로 문의해 주세요.
+          <div class="chat-tags">
+            <span class="chat-tag accent">자격 · 지원금 계산</span>
+            <span class="chat-tag">2025 청년 지원사업 안내집 참고</span>
+            <span class="chat-tag">담당 부서 안내</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. 행사 개요 및 일정 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">01 · OVERVIEW &amp; SCHEDULE</div>
+          <h2>행사 개요 및 진행 일정</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="info-tile">
+          <div class="info-label">주최 · 주관</div>
+          <div class="info-value">서울 청년 AI 혁신 네트워크</div>
+          <div class="info-sub">지역 캠퍼스·커뮤니티 연계 (가상)</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-label">참가 대상</div>
+          <div class="info-value">대학생 · 청년 개발자 · 기획자</div>
+          <div class="info-sub">팀 단위 참가 (직군 혼합 권장)</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-label">핵심 주제</div>
+          <div class="info-value">행정 · 생활 문의 지능형 AI 안내</div>
+          <div class="info-sub">생성형 AI 기반 검색·계산·연계</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-label">최종 제출</div>
+          <div class="info-value">작동하는 웹 데모 + 발표 자료</div>
+          <div class="info-sub">본선 현장 5분 시연 및 질의응답</div>
+        </div>
+      </div>
+
+      <div class="card timeline-card">
+        <div class="info-label" style="margin-bottom:0">대회 진행 단계</div>
+        <div class="timeline-steps">
+          <div class="tl-step active">
+            <span class="tl-num">STEP 01</span>
+            <h3 class="tl-title">예선 기획서 제출</h3>
+            <p class="tl-desc">공고일 기준 2주 뒤 마감<br>문제 정의 및 서비스 구상안 제출</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-num">STEP 02</span>
+            <h3 class="tl-title">서류 심사 · 본선 선발</h3>
+            <p class="tl-desc">기획서 평가 후 본선 진출팀 선정<br>제공 데이터셋 일괄 배포</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-num">STEP 03</span>
+            <h3 class="tl-title">본선 48시간 해커톤</h3>
+            <p class="tl-desc">프로토타입 구현 및 멘토링<br>기능 완성도·정확성 집중 개발</p>
+          </div>
+          <div class="tl-step">
+            <span class="tl-num">STEP 04</span>
+            <h3 class="tl-title">최종 시연 및 심사</h3>
+            <p class="tl-desc">심사위원단 현장 데모 평가<br>총상금 1,000만 원 시상</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 참가팀이 만들 것 (기능 요구 + 시각 다이어그램) -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">02 · SERVICE ARCHITECTURE &amp; REQUIREMENTS</div>
+          <h2>참가팀이 만들 것 (기능 요구)</h2>
+          <p class="section-sub">캠퍼스 FAQ와 청년 지원 문서를 바탕으로 아래 네 가지 기능을 갖춘 안내 서비스를 구현합니다.</p>
+        </div>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 270" style="display:block;width:100%;height:auto" role="img" aria-label="제공 문서에서 AI 안내 서비스로 이어지는 개념 구조도">
+          <defs>
+            <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+            <linearGradient id="gSoft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EFF6FF"/>
+              <stop offset="100%" stop-color="#F8FAFC"/>
+            </linearGradient>
+            <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+            </filter>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+          </defs>
+
+          <!-- Column 1: Input Docs -->
+          <rect x="16" y="20" width="240" height="230" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="36" y="48" font-size="12" font-weight="700" fill="#2563EB">INPUT · 제공 문서 및 공지</text>
+
+          <rect x="32" y="64" width="208" height="50" rx="10" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh)"/>
+          <rect x="44" y="77" width="26" height="24" rx="6" fill="#DBEAFE"/>
+          <text x="57" y="93" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">PDF</text>
+          <text x="80" y="86" font-size="12.5" font-weight="700" fill="#0F172A">캠퍼스 생활 FAQ 50건</text>
+          <text x="80" y="102" font-size="11" fill="#64748B">학사 · 기숙사 · 시설 안내</text>
+
+          <rect x="32" y="126" width="208" height="50" rx="10" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh)"/>
+          <rect x="44" y="139" width="26" height="24" rx="6" fill="#FEF3C7"/>
+          <text x="57" y="155" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">2025</text>
+          <text x="80" y="148" font-size="12.5" font-weight="700" fill="#0F172A">청년 지원사업 안내집</text>
+          <text x="80" y="164" font-size="11" fill="#64748B">일부 구버전 문서 포함</text>
+
+          <rect x="32" y="188" width="208" height="46" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-dasharray="4 3"/>
+          <text x="48" y="210" font-size="12.5" font-weight="700" fill="#334155">+ 신규 공지사항 추가</text>
+          <text x="48" y="224" font-size="11" fill="#64748B">최신 변경 내용 반영 필요</text>
+
+          <!-- Arrow 1 -->
+          <line x1="258" y1="135" x2="306" y2="135" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Column 2: AI Engine -->
+          <rect x="314" y="20" width="332" height="230" rx="16" fill="url(#gSoft)" stroke="#93C5FD" stroke-width="1.5"/>
+          <rect x="330" y="34" width="300" height="32" rx="8" fill="url(#gBlue)"/>
+          <text x="480" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">참가팀 구현 · 지능형 AI 안내 서비스</text>
+
+          <rect x="330" y="80" width="144" height="72" rx="11" fill="#FFFFFF" stroke="#DBEAFE" filter="url(#sh)"/>
+          <text x="344" y="102" font-size="11" font-weight="800" fill="#2563EB">기능 01</text>
+          <text x="344" y="121" font-size="13" font-weight="700" fill="#0F172A">공지·규정 검색</text>
+          <text x="344" y="138" font-size="11" fill="#64748B">자연어 질의응답</text>
+
+          <rect x="486" y="80" width="144" height="72" rx="11" fill="#FFFFFF" stroke="#DBEAFE" filter="url(#sh)"/>
+          <text x="500" y="102" font-size="11" font-weight="800" fill="#2563EB">기능 02</text>
+          <text x="500" y="121" font-size="13" font-weight="700" fill="#0F172A">자격·지원금 계산</text>
+          <text x="500" y="138" font-size="11" fill="#64748B">장학·주거 자동 산출</text>
+
+          <rect x="330" y="164" width="144" height="72" rx="11" fill="#FFFFFF" stroke="#DBEAFE" filter="url(#sh)"/>
+          <text x="344" y="186" font-size="11" font-weight="800" fill="#4F46E5">기능 03</text>
+          <text x="344" y="205" font-size="13" font-weight="700" fill="#0F172A">담당 부서 안내</text>
+          <text x="344" y="222" font-size="11" fill="#64748B">어려운 민원 이관</text>
+
+          <rect x="486" y="164" width="144" height="72" rx="11" fill="#FFFFFF" stroke="#DBEAFE" filter="url(#sh)"/>
+          <text x="500" y="186" font-size="11" font-weight="800" fill="#0D9488">기능 04</text>
+          <text x="500" y="205" font-size="13" font-weight="700" fill="#0F172A">최신 공지 반영</text>
+          <text x="500" y="222" font-size="11" fill="#64748B">신규 문서 업데이트</text>
+
+          <!-- Arrow 2 -->
+          <line x1="648" y1="135" x2="696" y2="135" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Column 3: Output / Users -->
+          <rect x="704" y="20" width="240" height="230" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="724" y="48" font-size="12" font-weight="700" fill="#0D9488">OUTPUT · 이용자 경험</text>
+
+          <rect x="720" y="66" width="208" height="66" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh)"/>
+          <text x="736" y="90" font-size="13" font-weight="700" fill="#0F172A">대학생 · 지역 주민</text>
+          <text x="736" y="109" font-size="11.5" fill="#64748B">24시간 빠르고 친절한 안내</text>
+          <text x="736" y="123" font-size="11.5" fill="#64748B">정확한 지원금·규정 확인</text>
+
+          <rect x="720" y="146" width="208" height="88" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh)"/>
+          <text x="736" y="169" font-size="12.5" font-weight="700" fill="#0F172A">준수 및 품질 기대치</text>
+          <text x="736" y="189" font-size="11.5" fill="#475569">• 개인정보 안전 처리</text>
+          <text x="736" y="206" font-size="11.5" fill="#475569">• 생성형 AI 관련 법령 준수</text>
+          <text x="736" y="223" font-size="11.5" fill="#475569">• 외부 기관·부서 적절히 연계</text>
+        </svg>
+        <div class="diagram-caption">[그림 1] 스마트 캠퍼스 · 동네 생활 AI 안내 서비스 개념 흐름도</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="feat-card">
+          <div class="feat-num">1</div>
+          <div>
+            <h3>자연어 공지 · 규정 검색</h3>
+            <p>학생·주민이 자연어로 물어보면 관련 공지, 지원제도, 규정을 찾아 알기 쉽게 답변합니다.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-num">2</div>
+          <div>
+            <h3>장학금 · 주거지원 자격 및 지원금 자동 계산</h3>
+            <p>이용자의 조건에 따라 장학금·주거지원 자격 여부와 예상 지원금을 자동으로 계산해 안내합니다.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-num">3</div>
+          <div>
+            <h3>담당 부서 · 외부 기관 안내</h3>
+            <p>AI가 바로 해결하기 어려운 민원은 적절한 담당 부서나 외부 기관으로 안내합니다.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-num">4</div>
+          <div>
+            <h3>신규 공지 최신 반영</h3>
+            <p>새로운 공지가 올라오면 챗봇 답변에 최신 내용이 반영되어야 합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 비기능 요구 및 주의사항 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">03 · QUALITY &amp; COMPLIANCE</div>
+          <h2>비기능 요구 및 주의사항</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="nfr-card">
+          <div class="nfr-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>응답 속도 · 정확성 · 친절도</h3>
+          <p>모든 질문에 대해 답변이 빠르고 정확하며 친절해야 합니다.</p>
+        </div>
+        <div class="nfr-card">
+          <div class="nfr-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>개인정보 보호</h3>
+          <p>질의 과정과 자격 계산에서 입력되는 개인정보를 안전하게 처리해야 합니다.</p>
+        </div>
+        <div class="nfr-card">
+          <div class="nfr-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>생성형 AI 법령 준수</h3>
+          <p>생성형 AI를 서비스에 적용할 때 관련 법령을 반드시 준수해야 합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 심사 기준 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">04 · EVALUATION CRITERIA</div>
+          <h2>심사 기준 (100점 만점)</h2>
+        </div>
+      </div>
+
+      <div class="card score-grid">
+        <div class="score-donut-wrap">
+          <svg viewBox="0 0 200 200" width="184" height="184" role="img" aria-label="심사 배점 비율 도넛 차트: 기술 40%, 문제 정의 30%, UX 30%">
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#E2E8F0" stroke-width="22"/>
+            <!-- 40% blue: circumference = 452.39, 40% = 180.96 -->
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#2563EB" stroke-width="22"
+                    stroke-dasharray="180.96 452.39" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+            <!-- 30% indigo: 135.72 -->
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#4F46E5" stroke-width="22"
+                    stroke-dasharray="135.72 452.39" stroke-dashoffset="-180.96" transform="rotate(-90 100 100)"/>
+            <!-- 30% teal: 135.72 -->
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#0D9488" stroke-width="22"
+                    stroke-dasharray="135.72 452.39" stroke-dashoffset="-316.68" transform="rotate(-90 100 100)"/>
+            <text x="100" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">총점</text>
+            <text x="100" y="120" text-anchor="middle" font-size="26" font-weight="800" fill="#0F172A">100점</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="score-row">
+            <div class="score-top">
+              <span class="score-name">기술 완성도 및 AI 답변 정확성</span>
+              <span class="score-pts">40점</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:40%;background:#2563EB"></div></div>
+            <p class="score-desc">제공 문서 기반 검색 품질, 자격·지원금 계산 정확도, 최신 공지 반영 구조</p>
+          </div>
+          <div class="score-row">
+            <div class="score-top">
+              <span class="score-name">문제 정의 및 실현 가능성</span>
+              <span class="score-pts" style="color:#4F46E5">30점</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:30%;background:#4F46E5"></div></div>
+            <p class="score-desc">캠퍼스·지역 주민의 핵심 불편 파악 및 실제 현장 도입 가능성</p>
+          </div>
+          <div class="score-row">
+            <div class="score-top">
+              <span class="score-name">사용자 경험 및 데모 설득력</span>
+              <span class="score-pts" style="color:#0D9488">30점</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:30%;background:#0D9488"></div></div>
+            <p class="score-desc">직관적인 대화 인터페이스, 쉬운 안내 표현, 5분 현장 시연 완성도</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 제공 자료 및 시상 규모 -->
+    <section class="section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-eyebrow">05 · PROVIDED DATASETS</div>
+          <h2 style="margin-bottom:14px">제공 자료</h2>
+          <div class="data-item">
+            <span class="file-badge">PDF</span>
+            <div>
+              <p class="data-title">캠퍼스 생활 안내 FAQ 50건</p>
+              <p class="data-desc">학사 일정, 기숙사, 도서관, 시설 대관 등 자주 묻는 질문 모음</p>
+            </div>
+          </div>
+          <div class="data-item">
+            <span class="file-badge">PDF</span>
+            <div>
+              <p class="data-title">2025년 기준 청년 지원사업 안내집</p>
+              <p class="data-desc">장학금, 청년 월세·주거비, 생활지원 제도 수록 (일부 구버전 포함)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-eyebrow">06 · AWARDS</div>
+          <h2 style="margin-bottom:10px">시상 규모 (총 1,000만 원)</h2>
+          <table class="prize-table">
+            <thead>
+              <tr><th>구분</th><th>팀 수</th><th style="text-align:right">시상금</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>대상</strong></td><td>1팀</td><td class="prize-amt">500만 원</td></tr>
+              <tr><td><strong>최우수상</strong></td><td>1팀</td><td class="prize-amt">300만 원</td></tr>
+              <tr><td><strong>우수상</strong></td><td>2팀</td><td class="prize-amt">각 100만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>본 페이지는 Microsoft AI Engineer 과정 12/29 오전 워밍업 실습용 가상 공고 페이지입니다.</span>
+      <button class="btn btn-ghost" id="btnCopyNoticeBottom" type="button">공고문 텍스트 복사 (AI 입력용)</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">공고문 텍스트를 클립보드에 복사했습니다.</div>
+
+  <script>
+    const PLAIN_NOTICE = `[가상] 2026 스마트 캠퍼스 · 동네 생활 AI 해커톤 공고문
+
+1. 행사 개요
+- 주최: 서울 청년 AI 혁신 네트워크 (가상)
+- 참가 대상: 대학생 · 청년 예비 개발자 · 기획자 (팀 단위 참가)
+- 주제: 생성형 AI를 활용해 캠퍼스 · 지역 주민의 반복적인 행정·생활 문의를 돕는 지능형 안내 서비스
+- 일정: 예선 기획서 제출(공고일로부터 2주 뒤) -> 서류 심사 -> 본선 무박 48시간 해커톤 -> 최종 시연 및 심사
+- 시상 규모: 총상금 1,000만 원 (대상 1팀 500만 원, 최우수상 1팀 300만 원, 우수상 2팀 각 100만 원)
+
+2. 참가팀이 만들 것 (기능 요구)
+1) 학생·주민이 자연어로 물어보면 관련 공지·지원제도·규정을 찾아 알기 쉽게 답변합니다.
+2) 장학금·주거지원 자격 여부와 예상 지원금을 자동으로 계산해 안내합니다.
+3) 해결이 어려운 민원은 적절한 담당 부서나 외부 기관으로 안내합니다.
+4) 새 공지가 올라오면 답변에 최신 내용이 반영되어야 합니다.
+
+3. 비기능 요구 및 주의사항
+- 답변이 빠르고 정확하며 친절해야 합니다.
+- 개인정보를 안전하게 처리해야 합니다.
+- 생성형 AI 사용 시 관련 법령을 준수해야 합니다.
+
+4. 심사 기준 (100점 만점)
+- 문제 정의 및 실현 가능성 (30점)
+- 기술 완성도 및 AI 답변 정확성 (40점)
+- 사용자 경험 및 데모 설득력 (30점)
+
+5. 제공 자료
+- 캠퍼스 생활 안내 FAQ 50건 (PDF)
+- 2025년 기준 청년 지원사업 안내집 (일부 구버전 포함)`;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyNotice() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PLAIN_NOTICE)
+          .then(() => showToast('공고문 텍스트를 복사했습니다. AI 채팅에 바로 붙여 넣으세요.'))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const ta = document.createElement('textarea');
+      ta.value = PLAIN_NOTICE;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('공고문 텍스트를 복사했습니다. AI 채팅에 바로 붙여 넣으세요.');
+    }
+
+    document.getElementById('btnCopyNotice').addEventListener('click', copyNotice);
+    document.getElementById('btnCopyNoticeBottom').addEventListener('click', copyNotice);
+  </script>
+</body>
+</html>
