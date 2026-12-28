@@ -109,6 +109,7 @@
           <div class="story-center-emblem" aria-hidden="true">${markSvg}</div>
           <div class="story-lockup">
             <span class="story-brand">${esc(d.shortTitle)}</span>
+            <time class="story-date">${esc(d.shortDate)}</time>
           </div>
         </div>
         <div class="story-body">
