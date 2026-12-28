@@ -81,8 +81,8 @@
       "time": "09:30~18:30",
       "title": "요구사항 분석 및 평가 설계",
       "shortTitle": "요구사항 분석 · 평가 설계",
-      "tagline": "만들기 전에, 기준부터 잡는다",
-      "summary": "9일 뒤 완성할 기업용 AI 서비스와 핵심 기술 4개 원리를 큰 그림으로 본 뒤, 가상 해커톤 공고 챗봇 테스트로 워밍업하고 오후에는 구멍 찾기, 금지선 설계, AI 채점기 길들이기(5->10점)를 체험합니다.",
+      "tagline": "이 챗봇, 손님한테 내보내도 되나?",
+      "summary": "9일 전체 지도와 핵심 기술(LLM · DI · RAG · Agent/MCP · Evaluation Harness) 작동 원리를 본 뒤, 정책 문서로 만든 내 챗봇에 손님 3명을 먼저 받아 보고, 경계 설계·원문 검증·AI 채점·재시험을 거쳐 1페이지 출시 제안서로 답합니다.",
       "deliverable": "핵심 질의서 · 출처 기록표 · 요구사항 정의서 · 평가 질문 · AI 채점 기준 · 1페이지 제안서",
       "icon": "azure_app",
       "mark": "azure_cloud",
@@ -90,60 +90,60 @@
       "chips": [
         [
           "foundry",
-          "FDE · 기술 원리"
+          "LLM · RAG · Agent 원리"
         ],
         [
-          "branch",
-          "공고 · 브리프 해부"
+          "copilot",
+          "손님 3명 챗봇 체험"
         ],
         [
           "actions",
-          "요구사항 · 기준 뚫기"
+          "경계 딜레마 · 기준 뚫기"
         ],
         [
           "cpu",
-          "AI 채점 일치율"
+          "Evaluation Harness · 채점"
         ]
       ],
       "status": "ready",
       "url": "./sessions/1229/",
-      "slidesCount": 22,
-      "filesCount": 16,
+      "slidesCount": 30,
+      "filesCount": 15,
       "modules": [
         {
           "id": "00",
-          "label": "Act 0 · 큰 그림 (09:30)",
-          "time": "09:30 ~ 10:30",
+          "label": "Act 0 · 큰 그림과 기술 원리",
+          "time": "과정 지도 · 작동 원리",
           "startIdx": 0,
-          "count": 5
+          "count": 9
         },
         {
           "id": "01",
-          "label": "Act 1 · 워밍업 (10:40)",
-          "time": "10:40 ~ 12:30",
-          "startIdx": 5,
+          "label": "Act 1 · 아침 체험: 손님 3명 받기",
+          "time": "내 챗봇 만들기 · 경계 딜레마",
+          "startIdx": 9,
           "count": 5
         },
         {
           "id": "02",
-          "label": "Act 2 · 규칙 설계 (13:30)",
-          "time": "13:30 ~ 15:30",
-          "startIdx": 10,
-          "count": 5
+          "label": "Act 2 · 구멍·원문·경계 설계",
+          "time": "질의서 · 출처 · 합격 기준",
+          "startIdx": 14,
+          "count": 6
         },
         {
           "id": "03",
-          "label": "Act 3 · AI 채점기 (15:45)",
-          "time": "15:45 ~ 17:20",
-          "startIdx": 15,
-          "count": 4
+          "label": "Act 3 · AI 채점기와 재시험",
+          "time": "채점 일치율 · 아침 vs 오후",
+          "startIdx": 20,
+          "count": 6
         },
         {
           "id": "04",
-          "label": "Act 4 · 정리·연결 (17:30)",
-          "time": "17:30 ~ 18:30",
-          "startIdx": 19,
-          "count": 3
+          "label": "Act 4 · 최종 판정과 내일 연결",
+          "time": "1페이지 제안서 · 회고 · 12/30",
+          "startIdx": 26,
+          "count": 4
         }
       ],
       "metrics": [
