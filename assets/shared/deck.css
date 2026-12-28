@@ -1827,6 +1827,18 @@ img{max-width:100%;display:block}
   color: rgba(255, 255, 255, 0.78) !important;
 }
 
+/* dark-spotlight compact: opt-in (slide.compact) for 5-step checklists that must fit 16:9 without scrolling */
+.ly-dark-ed.dk-compact {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+  gap: 40px !important;
+  padding: 28px 48px !important;
+}
+.ly-dark-ed.dk-compact .dk-ed-right { gap: 8px !important; }
+.ly-dark-ed.dk-compact .dk-ed-item { padding: 11px 18px !important; }
+.ly-dark-ed.dk-compact .dk-ed-body { gap: 2px !important; }
+.ly-dark-ed.dk-compact .dk-ed-body h3 { font-size: 15.5px !important; }
+.ly-dark-ed.dk-compact .dk-ed-body p { font-size: 13.5px !important; line-height: 1.5 !important; }
+
 /* ===== GB QA FIXES: inline code, header navigation, mobile layout ===== */
 .inl-code {
   font-family: var(--mono);
