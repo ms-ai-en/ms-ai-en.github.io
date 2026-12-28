@@ -1869,6 +1869,55 @@ const IW_CODE_PRESETS = {
       }
     ]
   },
+  "1230-gh-setup": {
+    "fig": "TERMINAL · 12/30",
+    "note": "gh auth login에서 GitHub.com, HTTPS, 웹 브라우저 로그인을 고르고 Git 인증도 Yes로 둡니다. gh auth status에 내 계정이 보이면 완료입니다.",
+    "tabs": [
+      {
+        "label": "Windows",
+        "lang": "term",
+        "hi": [
+          2,
+          3,
+          5
+        ],
+        "code": "# Git이 이미 있으면 첫 줄은 건너뜁니다\nwinget install --id Git.Git -e\nwinget install --id GitHub.cli -e\n# 설치 후 VS Code를 다시 열고 터미널에서 로그인\ngh auth login\ngh auth status"
+      },
+      {
+        "label": "macOS",
+        "lang": "term",
+        "hi": [
+          2,
+          4
+        ],
+        "code": "# Git은 xcode-select --install 로 설치됩니다\nbrew install gh\n# 브라우저에서 GitHub 로그인 승인\ngh auth login\ngh auth status"
+      }
+    ]
+  },
+  "1230-agent-repo": {
+    "fig": "AGENT · 12/30",
+    "note": "Copilot이 명령을 실행하기 전마다 내용을 읽고 Allow로 승인합니다. 마지막에 안내된 저장소 URL을 열어 파일이 올라갔는지 확인합니다.",
+    "tabs": [
+      {
+        "label": "Agent 프롬프트",
+        "lang": "md",
+        "hi": [
+          1,
+          4,
+          5
+        ],
+        "code": "현재 폴더에 있는 harbor-starter-kit.zip의 압축을 풀어 줘.\n압축에 들어 있는 .gitignore는 그대로 두고, .env 같은 비밀 파일이 커밋되지 않는지 확인해 줘.\ngit 사용자 이름과 이메일이 설정되어 있지 않으면 내 GitHub 계정 정보로 설정해 줘.\n압축을 푼 harbor-starter-kit 폴더에서 git 저장소를 만들고, gh로 내 GitHub 계정에\nharbor-starter-kit 이름의 Private 저장소를 만든 뒤 모든 파일을 커밋해 main으로 푸시해 줘.\n끝나면 만든 저장소 URL을 알려 줘."
+      },
+      {
+        "label": "승인할 명령 예시",
+        "lang": "term",
+        "hi": [
+          4
+        ],
+        "code": "# Copilot이 실행 전에 묻는 명령 예시 (내용을 읽고 Allow)\nExpand-Archive harbor-starter-kit.zip -DestinationPath .   # macOS: unzip harbor-starter-kit.zip\ngit init -b main\ngh repo create harbor-starter-kit --private --source . --push"
+      }
+    ]
+  },
   "1230-ci-yml": {
     "fig": "CODE · 12/30",
     "note": "pr-gate.yml은 모든 PR에서 pytest 경계 테스트와 publish_gate를 자동 실행해 실패 시 머지를 차단합니다.",
