@@ -1,4 +1,9 @@
 {
+  "instructorAuth": {
+    "algorithm": "SHA-256",
+    "salt": "ms-ai-en-instructor-v1",
+    "passwordHash": "093fbeaaba71d92306db6428d06928982dac6ccb858d176e9a8d9ccc3619b3ea"
+  },
   "courseTitle": "Microsoft AI Engineer",
   "courseSubtitle": "프로젝트 집중형",
   "dayOrder": [
