@@ -3220,7 +3220,9 @@ function setFloatPanel(open) {
   const panel = document.getElementById("floatPanel");
   const tab = document.getElementById("btnFloatOpen");
   panel.classList.toggle("collapsed", !open);
-  tab.classList.toggle("hidden", open);
+  // 참고 자료 버튼은 패널이 열려 있어도 숨기지 않고, 다시 누르면 닫히도록 토글로 동작
+  tab.classList.remove("hidden");
+  tab.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 function openFileModal(fname) {
@@ -3263,7 +3265,7 @@ function closeModals() {
 
 
 
-document.getElementById("btnFloatOpen").addEventListener("click", () => setFloatPanel(true));
+document.getElementById("btnFloatOpen").addEventListener("click", () => setFloatPanel(document.getElementById("floatPanel").classList.contains("collapsed")));
 document.getElementById("btnFloatClose").addEventListener("click", () => setFloatPanel(false));
 document.querySelectorAll("[data-fp-toggle]").forEach(btn => {
   btn.addEventListener("click", () => {
