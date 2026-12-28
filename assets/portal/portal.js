@@ -276,7 +276,7 @@
           ? `<button class="stripe-cta" type="button" data-drawer-launch="1">교안 열기${ARROW_SVG}</button>`
           : deckMissing
             ? `<span class="nav-pill">교안 파일 준비 중</span>`
-            : `<span class="nav-pill">제작 준비 중</span>`}
+            : ""}
       </div>
     `;
     drawerCard.querySelector(".drawer-close").addEventListener("click", closeDrawer);
