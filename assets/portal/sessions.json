@@ -81,8 +81,8 @@
       "time": "09:30~18:30",
       "title": "요구사항 분석 및 평가 설계",
       "shortTitle": "요구사항 분석 · 평가 설계",
-      "tagline": "문제를 정의하고, 숫자로 검증한다",
-      "summary": "현업 AI 솔루션과 핵심 Azure 기술스택 작동 원리를 큰 그림으로 잡은 뒤, AI 해커톤 공고 분석으로 워밍업하고 오후 4라운드 미니 해커톤으로 요구사항, 출처 검증, AI 채점 기준, 1페이지 제안서를 완성합니다.",
+      "tagline": "만들기 전에, 기준부터 잡는다",
+      "summary": "9일 뒤 완성할 기업용 AI 서비스와 핵심 기술 4개 원리를 큰 그림으로 본 뒤, 가상 해커톤 공고 챗봇 테스트로 워밍업하고 오후에는 구멍 찾기, 금지선 설계, AI 채점기 길들이기(5->10점)를 체험합니다.",
       "deliverable": "핵심 질의서 · 출처 기록표 · 요구사항 정의서 · 평가 질문 · AI 채점 기준 · 1페이지 제안서",
       "icon": "azure_app",
       "mark": "azure_cloud",
@@ -107,64 +107,43 @@
       ],
       "status": "ready",
       "url": "./sessions/1229/",
-      "slidesCount": 35,
-      "filesCount": 15,
+      "slidesCount": 22,
+      "filesCount": 16,
       "modules": [
         {
           "id": "00",
-          "label": "시작하기",
-          "time": "09:30 ~ 09:50",
+          "label": "Act 0 · 큰 그림 (09:30)",
+          "time": "09:30 ~ 10:30",
           "startIdx": 0,
-          "count": 3
+          "count": 5
         },
         {
           "id": "01",
-          "label": "과정 안내와 FDE 현업 사례",
-          "time": "09:50 ~ 10:30",
-          "startIdx": 3,
-          "count": 4
+          "label": "Act 1 · 워밍업 (10:40)",
+          "time": "10:40 ~ 12:30",
+          "startIdx": 5,
+          "count": 5
         },
         {
           "id": "02",
-          "label": "핵심 기술스택 작동 원리 개관",
-          "time": "10:40 ~ 11:30",
-          "startIdx": 7,
+          "label": "Act 2 · 규칙 설계 (13:30)",
+          "time": "13:30 ~ 15:30",
+          "startIdx": 10,
           "count": 5
         },
         {
           "id": "03",
-          "label": "워밍업: AI 해커톤 공고 해부",
-          "time": "11:40 ~ 12:30",
-          "startIdx": 12,
+          "label": "Act 3 · AI 채점기 (15:45)",
+          "time": "15:45 ~ 17:20",
+          "startIdx": 15,
           "count": 4
         },
         {
           "id": "04",
-          "label": "해커톤 R1 · 브리프 구멍과 출처",
-          "time": "13:30 ~ 14:30",
-          "startIdx": 16,
-          "count": 5
-        },
-        {
-          "id": "05",
-          "label": "해커톤 R2 · 요구사항과 기준 뚫기",
-          "time": "14:40 ~ 15:40",
-          "startIdx": 21,
-          "count": 4
-        },
-        {
-          "id": "06",
-          "label": "해커톤 R3 · AI 채점기 일치율 대결",
-          "time": "15:50 ~ 17:20",
-          "startIdx": 25,
-          "count": 5
-        },
-        {
-          "id": "07",
-          "label": "해커톤 R4 · 1p 제안과 피칭",
+          "label": "Act 4 · 정리·연결 (17:30)",
           "time": "17:30 ~ 18:30",
-          "startIdx": 30,
-          "count": 5
+          "startIdx": 19,
+          "count": 3
         }
       ],
       "metrics": [
