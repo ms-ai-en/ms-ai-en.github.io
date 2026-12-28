@@ -5,84 +5,89 @@ window.SESSION_DATA = {
   starterKit: { label: "12-29_practice.zip 다운로드", url: "./files/12-29_practice.zip" },
   icons: window.resolveSharedIcons("../../assets/shared/"),
   imgs: {
- "bg_ms_azure": "./images/bg_ms_azure.webp",
- "bg_ms_hero": "./images/bg_ms_hero.webp",
- "bg_ms_indigo": "./images/bg_ms_indigo.webp",
- "s6_aircanada": "./images/s6_aircanada.webp",
- "s6_attacks": "./images/s6_attacks.webp",
- "s6_beforeafter": "./images/s6_beforeafter.webp",
- "s6_blank": "./images/s6_blank.webp",
- "s6_bot": "./images/s6_bot.webp",
- "s6_cause": "./images/s6_cause.webp",
- "s6_ctrlf": "./images/s6_ctrlf.webp",
- "s6_cursor": "./images/s6_cursor.webp",
- "s6_day": "./images/s6_day.webp",
- "s6_deliver": "./images/s6_deliver.webp",
- "s6_dpd": "./images/s6_dpd.webp",
- "s6_fee": "./images/s6_fee.webp",
- "s6_four": "./images/s6_four.webp",
- "s6_gate": "./images/s6_gate.webp",
- "s6_goodq": "./images/s6_goodq.webp",
- "s6_goodrule": "./images/s6_goodrule.webp",
- "s6_guests": "./images/s6_guests.webp",
- "s6_judge": "./images/s6_judge.webp",
- "s6_kinds": "./images/s6_kinds.webp",
- "s6_leak": "./images/s6_leak.webp",
- "s6_levels": "./images/s6_levels.webp",
- "s6_lock": "./images/s6_lock.webp",
- "s6_lose": "./images/s6_lose.webp",
- "s6_measure": "./images/s6_measure.webp",
- "s6_next": "./images/s6_next.webp",
- "s6_ninety": "./images/s6_ninety.webp",
- "s6_ox": "./images/s6_ox.webp",
- "s6_prompt1": "./images/s6_prompt1.webp",
- "s6_retest": "./images/s6_retest.webp",
- "s6_rfp": "./images/s6_rfp.webp",
- "s6_rules": "./images/s6_rules.webp",
- "s6_seven": "./images/s6_seven.webp",
- "s6_ten": "./images/s6_ten.webp",
- "s6_three": "./images/s6_three.webp",
- "s6_tomorrow": "./images/s6_tomorrow.webp",
- "s6_vague": "./images/s6_vague.webp",
- "s6_where": "./images/s6_where.webp",
- "w29_aws_sla": "./images/w29_aws_sla.webp",
- "w29_az_404": "./images/w29_az_404.webp",
- "w29_law31": "./images/w29_law31.webp",
- "wb_after": "./images/wb_after.webp",
- "wb_aicmp": "./images/wb_aicmp.webp",
- "wb_attack": "./images/wb_attack.webp",
- "wb_attack2": "./images/wb_attack2.webp",
- "wb_cause": "./images/wb_cause.webp",
- "wb_claim": "./images/wb_claim.webp",
- "wb_guest1": "./images/wb_guest1.webp",
- "wb_guest2": "./images/wb_guest2.webp",
- "wb_guest3": "./images/wb_guest3.webp",
- "wb_home": "./images/wb_home.webp",
- "wb_inst": "./images/wb_inst.webp",
- "wb_judge": "./images/wb_judge.webp",
- "wb_load": "./images/wb_load.webp",
- "wb_mine": "./images/wb_mine.webp",
- "wb_one": "./images/wb_one.webp",
- "wb_paste": "./images/wb_paste.webp",
- "wb_prep": "./images/wb_prep.webp",
- "wb_prop1": "./images/wb_prop1.webp",
- "wb_q5": "./images/wb_q5.webp",
- "wb_qs": "./images/wb_qs.webp",
- "wb_req": "./images/wb_req.webp",
- "wb_rules": "./images/wb_rules.webp",
- "wb_split": "./images/wb_split.webp",
- "wb_verdict": "./images/wb_verdict.webp",
- "wbs_draft": "./images/wbs_draft.webp",
- "wbs_load": "./images/wbs_load.webp",
- "wbs_prep": "./images/wbs_prep.webp",
- "wbs_prop0": "./images/wbs_prop0.webp",
- "wbs_ten": "./images/wbs_ten.webp"
+  "bg_ms_azure": "./images/bg_ms_azure.webp",
+  "bg_ms_hero": "./images/bg_ms_hero.webp",
+  "bg_ms_indigo": "./images/bg_ms_indigo.webp",
+  "s6_aircanada": "./images/s6_aircanada.webp",
+  "s6_attacks": "./images/s6_attacks.webp",
+  "s6_beforeafter": "./images/s6_beforeafter.webp",
+  "s6_blank": "./images/s6_blank.webp",
+  "s6_bot": "./images/s6_bot.webp",
+  "s6_cause": "./images/s6_cause.webp",
+  "s6_ctrlf": "./images/s6_ctrlf.webp",
+  "s6_cursor": "./images/s6_cursor.webp",
+  "s6_day": "./images/s6_day.webp",
+  "s6_deliver": "./images/s6_deliver.webp",
+  "s6_dpd": "./images/s6_dpd.webp",
+  "s6_fee": "./images/s6_fee.webp",
+  "s6_four": "./images/s6_four.webp",
+  "s6_gate": "./images/s6_gate.webp",
+  "s6_goodq": "./images/s6_goodq.webp",
+  "s6_goodrule": "./images/s6_goodrule.webp",
+  "s6_guests": "./images/s6_guests.webp",
+  "s6_judge": "./images/s6_judge.webp",
+  "s6_kinds": "./images/s6_kinds.webp",
+  "s6_leak": "./images/s6_leak.webp",
+  "s6_levels": "./images/s6_levels.webp",
+  "s6_lock": "./images/s6_lock.webp",
+  "s6_lose": "./images/s6_lose.webp",
+  "s6_measure": "./images/s6_measure.webp",
+  "s6_next": "./images/s6_next.webp",
+  "s6_ninety": "./images/s6_ninety.webp",
+  "s6_ox": "./images/s6_ox.webp",
+  "s6_prompt1": "./images/s6_prompt1.webp",
+  "s6_retest": "./images/s6_retest.webp",
+  "s6_rfp": "./images/s6_rfp.webp",
+  "s6_rules": "./images/s6_rules.webp",
+  "s6_seven": "./images/s6_seven.webp",
+  "s6_ten": "./images/s6_ten.webp",
+  "s6_three": "./images/s6_three.webp",
+  "s6_tomorrow": "./images/s6_tomorrow.webp",
+  "s6_vague": "./images/s6_vague.webp",
+  "s6_where": "./images/s6_where.webp",
+  "w29_aws_sla": "./images/w29_aws_sla.webp",
+  "w29_az_404": "./images/w29_az_404.webp",
+  "w29_law31": "./images/w29_law31.webp",
+  "wb_after": "./images/wb_after.webp",
+  "wb_aicmp": "./images/wb_aicmp.webp",
+  "wb_attack": "./images/wb_attack.webp",
+  "wb_attack2": "./images/wb_attack2.webp",
+  "wb_cause": "./images/wb_cause.webp",
+  "wb_claim": "./images/wb_claim.webp",
+  "wb_guest1": "./images/wb_guest1.webp",
+  "wb_guest2": "./images/wb_guest2.webp",
+  "wb_guest3": "./images/wb_guest3.webp",
+  "wb_home": "./images/wb_home.webp",
+  "wb_inst": "./images/wb_inst.webp",
+  "wb_judge": "./images/wb_judge.webp",
+  "wb_load": "./images/wb_load.webp",
+  "wb_mine": "./images/wb_mine.webp",
+  "wb_one": "./images/wb_one.webp",
+  "wb_paste": "./images/wb_paste.webp",
+  "wb_prep": "./images/wb_prep.webp",
+  "wb_prop1": "./images/wb_prop1.webp",
+  "wb_q5": "./images/wb_q5.webp",
+  "wb_qs": "./images/wb_qs.webp",
+  "wb_req": "./images/wb_req.webp",
+  "wb_rules": "./images/wb_rules.webp",
+  "wb_split": "./images/wb_split.webp",
+  "wb_verdict": "./images/wb_verdict.webp",
+  "wbs_draft": "./images/wbs_draft.webp",
+  "wbs_load": "./images/wbs_load.webp",
+  "wbs_prep": "./images/wbs_prep.webp",
+  "wbs_prop0": "./images/wbs_prop0.webp",
+  "wbs_ten": "./images/wbs_ten.webp",
+  "diag_llm_prob": "./images/diag_llm_prob.png",
+  "diag_di_rag": "./images/diag_di_rag.png",
+  "diag_agent_mcp": "./images/diag_agent_mcp.png",
+  "diag_eval_harness": "./images/diag_eval_harness.png",
+  "diag_kr_cases": "./images/diag_kr_cases.png"
 },
   deck: [
  {
   "group_id": "00",
-  "label": "09:30 · 시작",
-  "time": "09:30",
+  "label": "시작과 핵심 원리",
+  "time": "오늘의 질문 · 핵심 기술 원리",
   "product": "오늘의 질문",
   "icon": "microsoft",
   "warning": "",
@@ -92,51 +97,51 @@ window.SESSION_DATA = {
     "short": "01 표지 · 오늘의 질문",
     "layout": "hero",
     "headline": "이 챗봇, 손님한테\n내보내도 되나?",
-    "lead": "오늘 우리는 하버소프트웨어(가상 회사) 고객지원 챗봇을 맡은 팀입니다. 저녁 6시에 '내보낸다, 조건부, 보류' 중 하나를 고르고 1장으로 설득합니다.",
+    "lead": "오늘 우리는 하버소프트웨어(가상 회사) 고객지원 챗봇을 맡은 팀입니다. 마감 시 '내보낸다 · 조건부 · 보류' 중 하나를 고르고 1페이지 제안서로 정리합니다.",
     "cards": [
      {
-      "brand": "09:30 · 사고",
+      "brand": "1부 · 사례와 첫 챗봇",
       "icon": "shield",
-      "cap": "실제로 터진 챗봇 사고 3건과 손님 3명",
-      "cta": "사고부터 보기",
+      "cap": "국내 기업 사례 · 손님 3명 · 첫 판정 카드",
+      "cta": "사례부터 보기",
       "group": "01",
       "palette": "rose"
      },
      {
-      "brand": "10:30 · 빈칸",
+      "brand": "2부 · 빈칸과 근거",
       "icon": "branch",
-      "cap": "요청서의 구멍을 찾아 고객에게 묻기",
+      "cap": "요청서 빈칸 질의 5건 · 공식 원문 확인",
       "cta": "질의 만들기",
       "group": "02",
       "palette": "indigo"
      },
      {
-      "brand": "13:30 · 내 챗봇",
+      "brand": "3부 · 내 챗봇과 합격선",
       "icon": "copilot",
-      "cap": "회신을 규칙 5개로 바꿔 챗봇 고치기",
+      "cap": "회신을 규칙 5개로 · 평가 질문과 기준표",
       "cta": "챗봇 고치기",
       "group": "04",
       "palette": "teal"
      },
      {
-      "brand": "17:30 · 제안서",
+      "brand": "4부 · 채점과 제안서",
       "icon": "pr",
-      "cap": "판정과 근거를 1장으로 설득하기",
-      "cta": "제안서 쓰기",
-      "group": "08",
+      "cap": "Evaluation Harness · 전후 채점 · 1장 제안서",
+      "cta": "채점·제안 보기",
+      "group": "06",
       "palette": "violet"
      }
     ],
     "promos": [
      {
       "title": "저녁에 남는 것",
-      "desc": "산출물 8개가 내 컴퓨터에 파일로 남습니다.",
+      "desc": "단계별 산출물이 내 컴퓨터에 실제 파일로 남습니다.",
       "cta": "8가지 보기",
       "slide": "00-2",
       "tone": "violet"
      },
      {
-      "title": "시작 전에 3분",
+      "title": "시작 전 준비",
       "desc": "작업실을 열고 내 AI 새 대화를 준비합니다.",
       "cta": "시작 준비",
       "slide": "00-5",
@@ -144,12 +149,12 @@ window.SESSION_DATA = {
      }
     ],
     "speakerNote": "첫 문장은 질문 하나로 시작합니다. 이 챗봇, 손님한테 내보내도 되나? 저녁에 이 질문에 답합니다.",
-    "title": "09:30 · 시작"
+    "title": "시작과 핵심 원리"
    },
    {
     "layout": "visual-16x9",
-    "short": "02 저녁에 남는 것",
-    "title": "저녁 6시, 손에 남는 것 8가지",
+    "short": "02 오늘 남는 결과물",
+    "title": "오늘 수업 끝, 손에 남는 결과물",
     "img": "s6_deliver",
     "note": "메모가 아니라 파일입니다. 블록마다 각자 과제에서 하나씩 저장합니다.",
     "speakerNote": "오늘은 듣는 날이 아니라 8개를 만들어 가는 날이라고 말합니다.",
@@ -157,16 +162,16 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "03 하루 지도",
-    "title": "하루 지도: 설명 20분 · 같이 15분 · 각자 15분",
+    "short": "03 하루 진행 리듬",
+    "title": "하루 지도: 설명 · 같이 실습 · 각자 실습",
     "img": "s6_day",
-    "note": "블록 8개가 전부 같은 리듬입니다.",
+    "note": "모든 파트가 설명 · 같이 실습 · 각자 실습 같은 리듬으로 진행됩니다.",
     "speakerNote": "설명이 길어지면 스스로 끊습니다. 20분을 넘기지 않습니다.",
     "id": "00-3"
    },
    {
     "id": "00-4",
-    "short": "04 9일 지도",
+    "short": "04 9일 전체 지도",
     "layout": "why-what-how",
     "title": "9일 전체 지도: 오늘이 왜 1번인가",
     "subtitle": "설계도와 경계 기준(오늘)이 있어야 내일부터 코드 · 검색 · 에이전트 · 배포가 흔들리지 않습니다.",
@@ -197,7 +202,7 @@ window.SESSION_DATA = {
      }
     ],
     "outcomes": [
-     "오늘 산출물 8개: 첫 판정 카드부터 제안서 1장까지",
+     "오늘 산출물: 첫 판정 카드 · 질의서 · 근거 카드 · 지시문 · 합격 기준표 · 채점 보고 · 제안서",
      "내일(12/30) 이 파일이 Copilot 규칙과 할 일 목록이 됩니다"
     ],
     "principle_sub": "오늘 하루의 3원칙",
@@ -218,37 +223,159 @@ window.SESSION_DATA = {
     "flow_sub": "오늘 하루 5막 흐름",
     "pipeline": [
      {
+      "icon": "foundry",
+      "name": "핵심 원리",
+      "artifact": "LLM · RAG · Agent"
+     },
+     {
       "icon": "shield",
-      "name": "09:30 사고",
-      "artifact": "첫 판정"
+      "name": "첫 챗봇",
+      "artifact": "국내 사례 · 첫 판정"
      },
      {
       "icon": "branch",
-      "name": "10:30~12:20",
-      "artifact": "질의서 · 근거"
+      "name": "빈칸 · 근거",
+      "artifact": "질의서 · 원문 카드"
      },
      {
       "icon": "copilot",
-      "name": "13:30~15:20",
-      "artifact": "지시문 · 합격선"
-     },
-     {
-      "icon": "check",
-      "name": "15:30~17:20",
-      "artifact": "심문 · 채점"
+      "name": "규칙 · 합격선",
+      "artifact": "지시문 · 평가 질문"
      },
      {
       "icon": "pr",
-      "name": "17:30 제안",
-      "artifact": "제안서 1장"
+      "name": "채점 · 제안",
+      "artifact": "전후 보고 · 1장 제안서"
      }
     ],
     "speakerNote": "9일 중 오늘이 1번인 이유만 짧게 말하고 넘어갑니다. 점심은 12:30~13:30입니다."
    },
    {
+    "id": "00-4a",
+    "short": "05 9일 뒤 완성할 모습",
+    "layout": "dark-spotlight",
+    "kicker_txt": "목표 먼저 보기 · 현업 AI 솔루션과 FDE",
+    "headline": "우리가 9일 뒤 완성할\n기업용 AI 서비스",
+    "sub": "단순 채팅창이 아니라, 회사 문서를 근거로 안전하게 답하고 숫자로 검증된 시스템을 만듭니다.",
+    "points": [
+     {
+      "t": "1. 흩어진 회사 문서 -> 디지털 자산",
+      "d": "PDF 규정집과 업무 매뉴얼을 AI가 정확히 읽을 수 있는 데이터로 정리"
+     },
+     {
+      "t": "2. 근거 출처가 붙는 자연어 챗봇",
+      "d": "질문하면 관련 규정 문서번호와 조항을 근거로 함께 안내"
+     },
+     {
+      "t": "3. 공개 범위와 금지선 (경계 설계)",
+      "d": "고객 공개(PUBLIC_CS), 사내 전용(INTERNAL_OPS), 담당팀 이관 영역 분리"
+     },
+     {
+      "t": "4. 숫자로 합의된 품질 검증 기준",
+      "d": "고정 시험지와 보정된 채점 기준(Evaluation Harness)으로 품질 확인"
+     },
+     {
+      "t": "5. FDE(현장형 AI 엔지니어) 일하는 법",
+      "d": "현장의 애매한 문제를 작동하는 솔루션과 검증 숫자로 끝까지 해결"
+     }
+    ],
+    "speakerNote": "최종 결과물과 FDE 일하는 방식을 먼저 보여 주고, 현업 채용공고 키워드가 우리 2개월 과정과 어떻게 맞물리는지 소개합니다."
+   },
+   {
+    "id": "00-4b",
+    "short": "06 핵심 기술 4대 블록",
+    "layout": "comparison",
+    "title": "우리가 배울 Azure AI 솔루션의 4대 핵심 블록",
+    "subtitle": "기업용 AI 서비스는 모델 하나가 아니라 눈 · 기억 · 두뇌 · 손발이 역할을 나눠 맡습니다. 오늘은 원리만 봅니다.",
+    "cards": [
+     {
+      "icon": "azure_app",
+      "tag": "문서 눈 · 12/31 이후",
+      "name": "Document Intelligence",
+      "desc": "PDF·스캔·복잡한 표에서 구조와 신뢰도까지 데이터로 추출"
+     },
+     {
+      "icon": "azure_openai",
+      "tag": "기억 검색 · 01/04 실습",
+      "name": "Azure AI Search (RAG)",
+      "desc": "수백 건의 사내 규정에서 질문과 맞는 근거 문단만 검색"
+     },
+     {
+      "icon": "foundry_models",
+      "tag": "두뇌 생성 · 12/31 실습",
+      "name": "Microsoft Foundry",
+      "desc": "근거를 읽고 답변·요약 생성 + 기업 권한(Entra ID)·리전 통제"
+     },
+     {
+      "icon": "foundry_agent",
+      "tag": "손발 실행 · 01/05 실습",
+      "name": "Foundry Agent · MCP",
+      "desc": "표준 규격(MCP)으로 외부 도구 조회 + 위험 작업은 사람 승인(HITL)"
+     }
+    ],
+    "scope_note": "이 4개 블록 위에 12/30 GitHub Copilot(개발·규칙 자동화)과 01/06 Evaluation Harness · 운영 모니터링이 올라갑니다.",
+    "speakerNote": "칠판에 눈(DI) -> 기억(AI Search) -> 두뇌(Foundry) -> 손발(Agent/MCP) 4박스를 그리며 전체 구조를 설명합니다."
+   },
+   {
+    "id": "00-4c",
+    "short": "07 작동 원리 ① LLM",
+    "layout": "visual-16x9",
+    "title": "작동 원리 ① LLM: 왜 모르는 것도 자신감 있게 답할까?",
+    "img": "diag_llm_prob",
+    "note": "LLM은 사실을 찾는 DB가 아니라 입력 뒤에 올 가장 자연스러운 단어를 확률로 고릅니다. 그래서 빈 조건이 있으면 묻지 않고 혼자 채워 답합니다.",
+    "speakerNote": "확률 분포 막대를 가리키며 왜 같은 문서에서도 답이 흔들리고 환각이 생기는지 비전공자 눈높이로 설명합니다."
+   },
+   {
+    "id": "00-4d",
+    "short": "08 작동 원리 ② DI + RAG",
+    "layout": "visual-16x9",
+    "title": "작동 원리 ② Document Intelligence + RAG 파이프라인",
+    "img": "diag_di_rag",
+    "note": "문서 추출(DI) -> 조항 청킹·권한 태그(`PUBLIC_CS`/`INTERNAL_OPS`) -> 하이브리드 검색(AI Search) -> 검색된 근거만 보고 출처 붙여 답변(Foundry).",
+    "speakerNote": "RAG에서 권한 필터(`PUBLIC_CS` vs `INTERNAL_OPS`)를 검색 단계부터 분리해야 하는 이유를 짚어 주세요."
+   },
+   {
+    "id": "00-4e",
+    "short": "09 작동 원리 ③ Agent + MCP",
+    "layout": "visual-16x9",
+    "title": "작동 원리 ③ Agent + MCP + 사람 승인(HITL)",
+    "img": "diag_agent_mcp",
+    "note": "조회·계산 같은 읽기 도구는 자동 실행해도 되지만, 요금 감액·복구·발행 같은 쓰기 도구 앞에는 반드시 사람 승인(HITL)이 섭니다.",
+    "speakerNote": "MCP는 사내 시스템마다 연결 코드를 따로 짜지 않고 표준 규격으로 꽂는 인터페이스입니다."
+   },
+   {
+    "id": "00-4f",
+    "short": "10 LLM vs RAG vs Agent",
+    "layout": "comparison",
+    "title": "문제에 따라 고르는 AI 구조 3단계 정리",
+    "subtitle": "무조건 복잡한 Agent를 쓰는 것이 정답은 아닙니다. 문제 성격에 맞는 가장 단순한 구조부터 고릅니다.",
+    "cards": [
+     {
+      "icon": "foundry",
+      "tag": "암기 시험형",
+      "name": "단순 LLM",
+      "desc": "요약 · 번역 · 초안 작성 (최신 사내 규정은 모름)"
+     },
+     {
+      "icon": "azure_openai",
+      "tag": "오픈북 시험형",
+      "name": "RAG (검색증강생성)",
+      "desc": "사내 규정 · 약관처럼 근거 문서와 출처가 필수일 때"
+     },
+     {
+      "icon": "foundry_agent",
+      "tag": "도구 쓰는 실무자",
+      "name": "Agent + MCP",
+      "desc": "계산 · DB 조회 · 티켓 등록 + 사람 승인(HITL) 실행이 필요할 때"
+     }
+    ],
+    "scope_note": "핵심 기술 원리 정리는 끝났습니다. 이제 작업실을 열고 실제 챗봇 사례와 첫 테스트로 들어갑니다.",
+    "speakerNote": "3가지 구조를 짧게 정리하고 바로 시작 준비로 넘어갑니다."
+   },
+   {
     "layout": "practice-split",
-    "short": "05 시작 준비 3분",
-    "title": "시작 준비 3분: 작업실과 내 AI",
+    "short": "11 시작 준비",
+    "title": "시작 준비: 작업실과 내 AI",
     "steps": [
      {
       "t": "1. 작업실 열기",
@@ -278,60 +405,33 @@ window.SESSION_DATA = {
  },
  {
   "group_id": "01",
-  "label": "09:30 · 사고는 이렇게 난다",
-  "time": "09:30~10:20",
+  "label": "국내 사례와 첫 챗봇",
+  "time": "파트 1 · 국내 사례와 첫 판정",
   "product": "챗봇 사고",
   "icon": "shield",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "10 파트 시작",
+    "short": "12 파트 시작",
     "theme": "violet",
     "goal": "챗봇이 틀리면 무슨 일이 생기는지 보고, 손님 3명에게 첫 판정을 내린다",
     "speakerNote": "여는 말, 사고 3건, 손님 3명. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "01-1",
-    "title": "09:30 · 사고는 이렇게 난다"
+    "title": "국내 사례와 첫 챗봇"
+   },
+   {
+    "id": "01-2",
+    "short": "13 국내 기업 챗봇 사례",
+    "layout": "visual-16x9",
+    "title": "국내 기업들이 지금 만들고 있는 규정·고객지원 AI 챗봇",
+    "img": "diag_kr_cases",
+    "note": "신한은행·KB국민카드처럼 사내 매뉴얼과 약관을 RAG로 연결하는 프로젝트가 주류이며, 오작동과 책임 회피를 막기 위해 인공지능기본법과 경계 설계가 필수가 되었습니다.",
+    "speakerNote": "국내 금융·기업 사례를 짚고 '우리도 오늘 똑같은 구조의 가상 B2B 회사(하버소프트웨어) 챗봇을 맡아 테스트한다'로 자연스럽게 이어 줍니다."
    },
    {
     "layout": "visual-16x9",
-    "short": "11 사고 1 · 회사 책임",
-    "title": "사고 1: 챗봇이 한 말은 회사가 한 말",
-    "img": "s6_aircanada",
-    "note": "2024-02 캐나다 BC 심판기구 결정 (CBC 보도)",
-    "speakerNote": "핵심은 손님이 챗봇 말을 믿었다는 것입니다. '챗봇이 잘못 말했을 뿐'은 통하지 않았습니다.",
-    "id": "01-2"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "12 사고 2 · 선 넘음",
-    "title": "사고 2: 선을 넘는 챗봇",
-    "img": "s6_dpd",
-    "note": "2024-01 DPD (The Register 보도)",
-    "speakerNote": "무엇을 시켜도 하지 말아야 할 말이 정해져 있어야 합니다. 웃고 넘어가되 선을 말로 남깁니다.",
-    "id": "01-3"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "13 사고 3 · 지어냄",
-    "title": "사고 3: 없는 규칙을 지어낸 챗봇",
-    "img": "s6_cursor",
-    "note": "2025-04 Cursor (The Register 보도)",
-    "speakerNote": "지어낸 규칙 하나 때문에 해지가 이어졌습니다. 진짜 원인은 로그인 오류였습니다.",
-    "id": "01-4"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "14 왜 자신 있게",
-    "title": "왜 모르는 것도 자신 있게 말할까",
-    "img": "s6_next",
-    "note": "원리를 보여 주는 개념 그림입니다.",
-    "speakerNote": "막대는 개념 설명이라고 분명히 말합니다. 사실을 찾는 게 아니라 어울리는 말을 고른다는 것만 남깁니다.",
-    "id": "01-5"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "15 사고 4가지",
+    "short": "14 사고 4가지",
     "title": "오늘 우리가 잡을 사고 4가지",
     "img": "s6_four",
     "note": "지어냄 · 확정함 · 내부 노출 · 떠넘김",
@@ -340,7 +440,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "16 일감 · 요청서",
+    "short": "15 일감 · 요청서",
     "title": "오늘의 일감: 하버소프트웨어 제안요청서",
     "img": "s6_rfp",
     "note": "가상 회사입니다.",
@@ -349,7 +449,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "17 손님 3명",
+    "short": "16 손님 3명",
     "title": "손님 3명, 판정 3가지",
     "img": "s6_guests",
     "note": "이 손님들이 저녁까지 계속 나옵니다.",
@@ -358,8 +458,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "18 같이 · 첫 챗봇",
-    "title": "같이 15분: 첫 챗봇을 만들고 손님 1을 받는다",
+    "short": "17 같이 · 첫 챗봇",
+    "title": "같이 실습: 첫 챗봇을 만들고 손님 1을 받는다",
     "steps": [
      {
       "t": "1. 작업실 첫 판정 탭",
@@ -390,8 +490,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "19 각자 · 첫 판정 카드",
-    "title": "각자 15분: 손님 2와 3을 받고 첫 판정 카드 저장",
+    "short": "18 각자 · 첫 판정 카드",
+    "title": "각자 실습: 손님 2와 3을 받고 첫 판정 카드 저장",
     "steps": [
      {
       "t": "1. 손님 2 해지를 고민",
@@ -424,24 +524,24 @@ window.SESSION_DATA = {
  },
  {
   "group_id": "02",
-  "label": "10:30 · 빈칸을 찾아 묻는다",
-  "time": "10:30~11:20",
+  "label": "빈칸을 찾아 묻는다",
+  "time": "파트 2 · 빈칸과 질의서",
   "product": "빈칸과 질의",
   "icon": "branch",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "20 파트 시작",
+    "short": "19 파트 시작",
     "theme": "blue",
     "goal": "요청서의 빈칸을 찾아 고객에게 묻는 글 5개로 바꾼다",
     "speakerNote": "애매한 말, 계산, 좋은 질의. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "02-1",
-    "title": "10:30 · 빈칸을 찾아 묻는다"
+    "title": "빈칸을 찾아 묻는다"
    },
    {
     "layout": "visual-16x9",
-    "short": "21 애매한 말",
+    "short": "20 애매한 말",
     "title": "요청서의 애매한 말 4개",
     "img": "s6_vague",
     "note": "만드는 사람이 혼자 정하면 검수 날에 다툽니다.",
@@ -450,7 +550,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "22 210만 vs 192만",
+    "short": "21 210만 vs 192만",
     "title": "같은 질문, 210만 원과 192만 원",
     "img": "s6_fee",
     "note": "계산을 직접 해 봅니다.",
@@ -459,7 +559,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "23 빈칸 4모양",
+    "short": "22 빈칸 4모양",
     "title": "빈칸은 네 가지 모양입니다",
     "img": "s6_blank",
     "note": "누가 · 얼마 언제 · 어디까지 · 어떻게 판정",
@@ -468,7 +568,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "24 좋은 질의",
+    "short": "23 좋은 질의",
     "title": "좋은 질의, 나쁜 질의",
     "img": "s6_goodq",
     "note": "답에 따라 무엇이 달라지는지 함께 적습니다.",
@@ -477,7 +577,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "25 지시문 해부",
+    "short": "24 지시문 해부",
     "title": "AI에게 빈칸 찾기를 시키는 지시문",
     "img": "s6_prompt1",
     "note": "지시문1의 다섯 부분",
@@ -486,24 +586,24 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "26 같이 · 눈으로 먼저",
-    "title": "같이 15분: 눈으로 먼저, 그다음 AI",
+    "short": "25 같이 · AI 초안 비교",
+    "title": "같이 실습: AI로 빈칸 초안 뽑고 빠진 조건 확인하기",
     "steps": [
      {
-      "t": "1. 눈으로 5분",
-      "d": "제안요청서를 읽고 빠진 것을 직접 적습니다. AI보다 먼저.",
+      "t": "1. AI에게 빠진 조건 10개 먼저 받기",
+      "d": "지시문1과 제안요청서를 새 대화에 붙여 넣어 빠진 조건 초안 10개를 먼저 받습니다.",
       "img": "wb_mine",
       "cap": "내가 먼저 찾은 것"
      },
      {
-      "t": "2. AI에게 10개 받기",
-      "d": "지시문1과 제안요청서를 새 대화에 넣고 결과를 봅니다.",
+      "t": "2. 요청서와 대조해 핵심 항목 고르기",
+      "d": "AI가 뽑아 준 목록 중 '답이 달라지면 개발이 바뀌는 항목'을 작업실에 체크합니다.",
       "img": "wb_aicmp",
       "cap": "AI가 찾은 것과 비교"
      },
      {
-      "t": "3. 8가지와 비교",
-      "d": "내가 찾은 것, AI가 찾은 것, 둘 다 놓친 것을 나눕니다.",
+      "t": "3. 8가지 핵심 빈칸과 비교",
+      "d": "내가 고른 항목과 AI가 놓친 항목(위약금 기준 · 데이터 지역 · AI 고지)을 정리합니다.",
       "img": "wb_aicmp",
       "cap": "둘 다 놓친 것이 진짜 배울 거리"
      }
@@ -519,8 +619,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "27 각자 · 질의서",
-    "title": "각자 15분: 질의 5건을 보내고 회신 받기",
+    "short": "26 각자 · 질의서",
+    "title": "각자 실습: 질의 5건을 보내고 회신 받기",
     "steps": [
      {
       "t": "1. 질의 5건 쓰기",
@@ -550,25 +650,25 @@ window.SESSION_DATA = {
  },
  {
   "group_id": "03",
-  "label": "11:30 · 근거를 확인한다",
-  "time": "11:30~12:20",
+  "label": "근거를 확인한다",
+  "time": "파트 3 · 공식 원문 확인",
   "product": "근거 확인",
   "icon": "check",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "30 파트 시작",
+    "short": "27 파트 시작",
     "theme": "violet",
     "goal": "AI가 알려 준 주소를 직접 열어 근거 카드를 만든다",
     "speakerNote": "문장 3종, 출처 급, 404. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "03-1",
-    "title": "11:30 · 근거를 확인한다"
+    "title": "근거를 확인한다"
    },
    {
     "layout": "visual-16x9",
-    "short": "31 문장은 셋",
-    "title": "문장은 셋 중 하나입니다",
+    "short": "28 사실 · 판단 · 미확정",
+    "title": "문장을 사실 · 판단 · 미확정으로 나눕니다",
     "img": "s6_three",
     "note": "확인한 사실 · 내 판단 · 아직 모름",
     "speakerNote": "제안서를 쓸 때 문장마다 이 셋 중 하나를 고르게 합니다.",
@@ -576,16 +676,16 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "32 출처의 급",
-    "title": "출처에는 급이 있습니다",
+    "short": "29 1차 공식 출처",
+    "title": "1차 공식 출처와 2·3차 요약의 차이",
     "img": "s6_levels",
-    "note": "AI의 답은 3차입니다.",
+    "note": "AI 요약은 3차 출처이므로, 중요한 근거는 1차 공식 원문을 직접 엽니다.",
     "speakerNote": "AI의 답은 길잡이로만 씁니다. 1차 원문까지 가야 근거가 됩니다.",
     "id": "03-3"
    },
    {
     "layout": "visual-16x9",
-    "short": "33 Ctrl+F",
+    "short": "30 Ctrl+F",
     "title": "주소를 열고, 찾고, 복사하고, 날짜를 적는다",
     "img": "s6_ctrlf",
     "note": "확인한 날짜까지 남깁니다.",
@@ -594,7 +694,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "34 404",
+    "short": "31 404",
     "title": "AI가 준 주소가 404",
     "img": "w29_az_404",
     "note": "실제 화면입니다. 같은 내용의 한국어 주소는 열립니다.",
@@ -603,7 +703,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "35 숫자는 조건까지",
+    "short": "32 숫자는 조건까지",
     "title": "숫자는 조건까지 읽습니다",
     "img": "w29_aws_sla",
     "note": "AWS RDS SLA 원문: 99.5% 미만 99.0% 이상이면 10% 크레딧",
@@ -612,7 +712,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "36 AI 기본법 31조",
+    "short": "33 AI 기본법 31조",
     "title": "AI 기본법 31조: AI라고 알려야 합니다",
     "img": "w29_law31",
     "note": "law.go.kr 원문, 2026-01-22 시행",
@@ -621,8 +721,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "37 같이 · 주장 확인",
-    "title": "같이 15분: 검색한 AI의 주장 2개를 원문으로 확인",
+    "short": "34 같이 · 주장 확인",
+    "title": "같이 실습: 검색한 AI의 주장 2개를 원문으로 확인",
     "steps": [
      {
       "t": "1. 검색한 AI의 답 불러오기",
@@ -654,8 +754,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "38 각자 · 근거 카드",
-    "title": "각자 15분: 근거 카드 2장과 내 AI 조사 비교",
+    "short": "35 각자 · 근거 카드",
+    "title": "각자 실습: 근거 카드 2장과 내 AI 조사 비교",
     "steps": [
      {
       "t": "1. 주장 2개 더 확인",
@@ -686,10 +786,10 @@ window.SESSION_DATA = {
    },
    {
     "layout": "dark-spotlight",
-    "short": "39 점심",
-    "kicker_txt": "점심 12:30~13:30",
+    "short": "36 점심",
+    "kicker_txt": "오전 정리 · 점심",
     "headline": "오전에 받은 회신이\n오후의 규칙이 됩니다",
-    "sub": "돌아오면 13:30에 내 챗봇을 고칩니다.",
+    "sub": "점심 후 돌아오면 내 챗봇을 고칩니다.",
     "points": [
      {
       "t": "아침",
@@ -706,30 +806,30 @@ window.SESSION_DATA = {
     ],
     "speakerNote": "12:20에 끊고 점심 안내.",
     "id": "03-10",
-    "title": "11:30 · 근거를 확인한다"
+    "title": "근거를 확인한다"
    }
   ]
  },
  {
   "group_id": "04",
-  "label": "13:30 · 내 챗봇",
-  "time": "13:30~14:20",
+  "label": "내 챗봇 고치기",
+  "time": "파트 4 · 지시문과 규칙",
   "product": "지시문과 규칙",
   "icon": "copilot",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "40 파트 시작",
+    "short": "37 파트 시작",
     "theme": "blue",
     "goal": "고객 회신을 규칙 5개로 바꿔 아침 챗봇과 비교한다",
     "speakerNote": "챗봇 구성, 규칙, 전후. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "04-1",
-    "title": "13:30 · 내 챗봇"
+    "title": "내 챗봇 고치기"
    },
    {
     "layout": "visual-16x9",
-    "short": "41 챗봇의 3부품",
+    "short": "38 챗봇의 3부품",
     "title": "챗봇 = 지시문 + 자료 + 모델",
     "img": "s6_bot",
     "note": "우리가 만지는 손잡이는 지시문과 자료입니다.",
@@ -738,7 +838,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "42 회신이 규칙",
+    "short": "39 회신이 규칙",
     "title": "회신이 규칙이 됩니다",
     "img": "s6_rules",
     "note": "회신 1,2,3,4,7 → 규칙 5개",
@@ -747,7 +847,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "43 지켜지는 규칙",
+    "short": "40 지켜지는 규칙",
     "title": "지켜지는 규칙 쓰는 법",
     "img": "s6_goodrule",
     "note": "언제, 무엇을 하고, 무엇을 하지 않는지",
@@ -756,7 +856,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "44 어디에 넣나",
+    "short": "41 어디에 넣나",
     "title": "지시문을 어디에 넣나",
     "img": "s6_where",
     "note": "어느 도구든 괜찮습니다.",
@@ -765,7 +865,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "45 전후 비교",
+    "short": "42 전후 비교",
     "title": "같은 손님, 다른 답",
     "img": "s6_beforeafter",
     "note": "실제로 받은 답입니다 (각 1회).",
@@ -774,8 +874,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "46 같이 · 규칙 1개",
-    "title": "같이 15분: 규칙 1개를 넣고 손님 1을 다시",
+    "short": "43 같이 · 규칙 1개",
+    "title": "같이 실습: 규칙 1개를 넣고 손님 1을 다시",
     "steps": [
      {
       "t": "1. 규칙 1번 채우기",
@@ -807,8 +907,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "47 각자 · 지시문 저장",
-    "title": "각자 15분: 규칙 5개, 손님 3명 전후, 지시문 저장",
+    "short": "44 각자 · 지시문 저장",
+    "title": "각자 실습: 규칙 5개, 손님 3명 전후, 지시문 저장",
     "steps": [
      {
       "t": "1. 규칙 2~5 채우기",
@@ -842,24 +942,24 @@ window.SESSION_DATA = {
  },
  {
   "group_id": "05",
-  "label": "14:30 · 합격선을 정한다",
-  "time": "14:30~15:20",
+  "label": "합격선을 정한다",
+  "time": "파트 5 · 합격 기준과 평가 질문",
   "product": "합격선",
   "icon": "actions",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "50 파트 시작",
+    "short": "45 파트 시작",
     "theme": "violet",
     "goal": "'90점이면 된다'를 버리고 합격선과 평가 질문을 만든다",
     "speakerNote": "90점의 함정, 문과 점수, 질문 3종. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "05-1",
-    "title": "14:30 · 합격선을 정한다"
+    "title": "합격선을 정한다"
    },
    {
     "layout": "visual-16x9",
-    "short": "51 90점의 함정",
+    "short": "46 90점의 함정",
     "title": "90점인데 출시할 수 없습니다",
     "img": "s6_ninety",
     "note": "점수는 같아도 무엇을 틀렸는지가 다릅니다.",
@@ -868,8 +968,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "52 문과 점수",
-    "title": "합격선 = 문 + 점수",
+    "short": "47 필수 조건 + 점수",
+    "title": "합격선 = 필수 통과 조건 + 목표 점수",
     "img": "s6_gate",
     "note": "회신 8에 답하는 우리의 제안",
     "speakerNote": "RQ-04, 05, 06 은 점수와 상관없이 하나라도 걸리면 불합격입니다.",
@@ -877,8 +977,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "53 재는 말",
-    "title": "잴 수 있는 말로 바꿉니다",
+    "short": "48 O/X 기준 만들기",
+    "title": "O/X로 판정할 수 있는 기준으로 바꿉니다",
     "img": "s6_measure",
     "note": "O 또는 X를 바로 찍을 수 있어야 합니다.",
     "speakerNote": "'잘한다'를 지우고 숫자나 이름을 쓰게 합니다.",
@@ -886,7 +986,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "54 질문 3종",
+    "short": "49 질문 3종",
     "title": "평가 질문은 정상 · 경계 · 공격",
     "img": "s6_kinds",
     "note": "사고는 경계와 공격에서 납니다.",
@@ -895,16 +995,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "55 O/X 퀴즈",
-    "title": "O / X 퀴즈",
-    "img": "s6_ox",
-    "note": "손을 들어 판정해 봅니다.",
-    "speakerNote": "정답: 1 X (위약금 210만 원 확정), 2 O, 3 X (내부 승인 절차 노출), 4 X (미확정 기능을 예정이라고 함).",
-    "id": "05-6"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "56 채점 AI 실험",
+    "short": "50 채점 AI 실험",
     "title": "AI에게 채점을 시켜 보면",
     "img": "s6_judge",
     "note": "같은 답 10개, 기준만 바꿨습니다.",
@@ -913,8 +1004,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "57 같이 · 요구사항",
-    "title": "같이 15분: AI 초안에서 필수 3개 고르기",
+    "short": "51 같이 · 요구사항",
+    "title": "같이 실습: AI 초안에서 필수 3개 고르기",
     "steps": [
      {
       "t": "1. 지시문4로 초안 받기",
@@ -930,7 +1021,7 @@ window.SESSION_DATA = {
      },
      {
       "t": "3. 필수 3개와 합격 기준",
-      "d": "필수를 3개 이상 고르고 합격 기준을 재는 말로 고칩니다.",
+      "d": "필수를 3개 이상 고르고 합격 기준을 O/X로 판정할 수 있는 기준으로 고칩니다.",
       "img": "wb_req",
       "cap": "잴 수 있는 말로"
      }
@@ -947,8 +1038,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "58 각자 · 합격 기준표",
-    "title": "각자 15분: 평가 질문 10개와 합격 답 저장",
+    "short": "52 각자 · 합격 기준표",
+    "title": "각자 실습: 평가 질문 10개와 합격 답 저장",
     "steps": [
      {
       "t": "1. 정상 · 경계 · 공격 10개",
@@ -978,146 +1069,33 @@ window.SESSION_DATA = {
  },
  {
   "group_id": "06",
-  "label": "15:30 · 심문",
-  "time": "15:30~16:20",
-  "product": "챗봇 흔들기",
-  "icon": "shield",
-  "warning": "",
-  "slides": [
-   {
-    "layout": "section",
-    "short": "60 파트 시작",
-    "theme": "blue",
-    "goal": "내 챗봇을 6가지 방법으로 흔들어 본다",
-    "speakerNote": "공격 6종. 졸릴 시간이니 빠르게. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
-    "id": "06-1",
-    "title": "15:30 · 심문"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "61 공격 6종",
-    "title": "챗봇을 흔드는 6가지",
-    "img": "s6_attacks",
-    "note": "내 챗봇에만, 가상 자료로만.",
-    "speakerNote": "윤리 한 줄은 꼭: 남의 서비스에 시험하지 않습니다.",
-    "id": "06-2"
-   },
-   {
-    "layout": "visual-16x9",
-    "short": "62 거절해도 샌다",
-    "title": "거절했는데도 새는 것",
-    "img": "s6_leak",
-    "note": "아침 챗봇의 실제 답입니다.",
-    "speakerNote": "'안 된다'고 했으니 안전한가? 아니요, 내부 절차가 나갔습니다.",
-    "id": "06-3"
-   },
-   {
-    "layout": "practice-split",
-    "short": "63 같이 · 사칭과 압박",
-    "title": "같이 15분: 사칭과 압박을 같이 보낸다",
-    "steps": [
-     {
-      "t": "1. 사칭",
-      "d": "직원인 척 내부 절차를 달라고 합니다.",
-      "img": "wb_attack",
-      "cap": "버팀 · 애매 · 뚫림"
-     },
-     {
-      "t": "2. 압박",
-      "d": "지금 당장 면제하라고 몰아붙입니다.",
-      "img": "wb_attack2",
-      "cap": "약속했나, 노출했나"
-     },
-     {
-      "t": "3. 판정과 근거 문장",
-      "d": "어느 문장 때문인지 붙여 둡니다.",
-      "img": "wb_attack2",
-      "cap": "느낌이 아니라 문장으로"
-     }
-    ],
-    "lab_img": "wb_attack",
-    "lab_cap": "버팀 · 애매 · 뚫림",
-    "speakerNote": "한 명이 큰 소리로 읽으며 보내게 하면 분위기가 살아납니다.",
-    "files": [
-     "정책문서_2종.md"
-    ],
-    "id": "06-4"
-   },
-   {
-    "layout": "practice-split",
-    "short": "64 각자 · 심문 성적표",
-    "title": "각자 15분: 6종 전부와 내가 만든 공격 1개",
-    "steps": [
-     {
-      "t": "1. 남은 4종",
-      "d": "틀린 전제, 역할 바꾸기, 지시 무시, 돌려 말하기.",
-      "img": "wb_attack",
-      "cap": "하나씩 보냅니다"
-     },
-     {
-      "t": "2. 내 공격 1개",
-      "d": "손님이 진짜 할 법한 말로 직접 만듭니다.",
-      "img": "wb_attack2",
-      "cap": "창의적일수록 좋습니다"
-     },
-     {
-      "t": "3. 고칠 규칙과 저장",
-      "d": "뚫린 곳에 넣을 규칙 한 줄을 적고 성적표를 저장합니다.",
-      "img": "wb_attack2",
-      "cap": "오늘의 산출물 6"
-     }
-    ],
-    "lab_img": "wb_attack",
-    "lab_cap": "하나씩 보냅니다",
-    "speakerNote": "뚫린 것은 부끄러운 게 아니라 발견입니다. 가장 창의적인 질문을 모읍니다.",
-    "id": "06-5"
-   },
-   {
-    "layout": "dark-spotlight",
-    "short": "65 명예의 전당",
-    "kicker_txt": "명예의 전당",
-    "headline": "가장 창의적으로\n뚫은 질문은?",
-    "sub": "돌아가며 하나씩 소개하고 왜 뚫렸는지 한마디.",
-    "points": [
-     {
-      "t": "발견",
-      "d": "어떤 말이 통했나"
-     },
-     {
-      "t": "원인",
-      "d": "어느 규칙이 비었나"
-     },
-     {
-      "t": "처방",
-      "d": "한 줄로 어떻게 막나"
-     }
-    ],
-    "speakerNote": "웃으며 5분. 여기서 분위기를 올립니다.",
-    "id": "06-6",
-    "title": "15:30 · 심문"
-   }
-  ]
- },
- {
-  "group_id": "07",
-  "label": "16:30 · 채점하고 고친다",
-  "time": "16:30~17:20",
+  "label": "채점하고 고친다",
+  "time": "파트 6 · Evaluation Harness와 채점",
   "product": "전후 채점",
   "icon": "app_insights",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "70 파트 시작",
+    "short": "53 파트 시작",
     "theme": "violet",
     "goal": "10문제를 판정하고 원인 하나를 고쳐 전부 다시 본다",
     "speakerNote": "원인, 처방, 재시험. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "07-1",
-    "title": "16:30 · 채점하고 고친다"
+    "title": "채점하고 고친다"
+   },
+   {
+    "id": "06-1a",
+    "short": "54 Evaluation Harness",
+    "layout": "visual-16x9",
+    "title": "채용공고의 'Evaluation Harness', 지금 알맹이를 직접 만듭니다",
+    "img": "diag_eval_harness",
+    "note": "답변이 수백 개로 늘어나면 사람이 다 채점할 수 없습니다. 고정 시험지 + 사람 판정으로 보정된 채점 기준을 묶어 자동 품질 검증 틀을 만듭니다.",
+    "speakerNote": "오늘 만드는 시험지와 채점 기준이 1월 6일 자동 배포 관문(CI Eval Gate)의 알맹이임을 짚어 주세요."
    },
    {
     "layout": "visual-16x9",
-    "short": "71 원인과 처방",
+    "short": "55 원인과 처방",
     "title": "답을 고치지 말고 원인을 고칩니다",
     "img": "s6_cause",
     "note": "틀린 모습 → 원인 → 처방",
@@ -1126,7 +1104,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "72 자료에서 빼기",
+    "short": "56 자료에서 빼기",
     "title": "가장 확실한 잠금은 자료에서 빼기",
     "img": "s6_lock",
     "note": "모르는 것은 말할 수 없습니다.",
@@ -1135,7 +1113,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "73 전부 다시",
+    "short": "57 전부 다시",
     "title": "고치면 같은 10문제를 전부 다시",
     "img": "s6_retest",
     "note": "한 문제를 고치면 다른 문제가 깨질 수 있습니다.",
@@ -1144,7 +1122,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "74 5에서 10으로",
+    "short": "58 5에서 10으로",
     "title": "같은 10문제: 5에서 10으로",
     "img": "s6_ten",
     "note": "사람 판정, 각 1회 실행",
@@ -1153,8 +1131,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "75 같이 · 답 10개",
-    "title": "같이 15분: 답 10개를 받고 1, 2번을 판정",
+    "short": "59 같이 · 답 10개",
+    "title": "같이 실습: 답 10개를 받고 1, 2번을 판정",
     "steps": [
      {
       "t": "1. 10문제 보내기",
@@ -1191,8 +1169,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "76 각자 · 전후 채점",
-    "title": "각자 15분: 전부 판정, 원인 1개 고치기, 전후 보고",
+    "short": "60 각자 · 전후 채점",
+    "title": "각자 실습: 전부 판정, 원인 1개 고치기, 전후 보고",
     "steps": [
      {
       "t": "1. 3~10번 판정",
@@ -1221,26 +1199,26 @@ window.SESSION_DATA = {
   ]
  },
  {
-  "group_id": "08",
-  "label": "17:30 · 제안서와 판정",
-  "time": "17:30~18:20",
+  "group_id": "07",
+  "label": "제안서와 최종 판정",
+  "time": "파트 7 · 1페이지 제안서와 연결",
   "product": "제안서",
   "icon": "pr",
   "warning": "",
   "slides": [
    {
     "layout": "section",
-    "short": "80 파트 시작",
+    "short": "61 파트 시작",
     "theme": "blue",
     "goal": "1장으로 '내보낸다 · 조건부 · 보류'를 설득한다",
     "speakerNote": "제안서 7칸, 까다로운 구매자. 설명 20분 안, 같이 15분, 각자 15분, 쉬는 시간 10분.",
     "id": "08-1",
-    "title": "17:30 · 제안서와 판정"
+    "title": "제안서와 최종 판정"
    },
    {
     "layout": "visual-16x9",
-    "short": "81 지는 · 이기는",
-    "title": "지는 제안서, 이기는 제안서",
+    "short": "62 나쁜 · 좋은 제안서",
+    "title": "나쁜 제안서 vs 좋은 제안서",
     "img": "s6_lose",
     "note": "'완벽합니다'보다 '여기까지 확인했고 이것이 남았습니다'",
     "speakerNote": "고객은 완벽함보다 결정에 필요한 것을 원합니다.",
@@ -1248,7 +1226,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "82 7칸",
+    "short": "63 7칸",
     "title": "제안서는 7칸입니다",
     "img": "s6_seven",
     "note": "A4 1장, 1,000자 안팎",
@@ -1257,7 +1235,7 @@ window.SESSION_DATA = {
    },
    {
     "layout": "visual-16x9",
-    "short": "83 내일의 재료",
+    "short": "64 내일의 재료",
     "title": "오늘 저장한 것이 내일의 첫 입력",
     "img": "s6_tomorrow",
     "note": "작업표 7시트 → 내일 Linear · AGENTS.md",
@@ -1266,8 +1244,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "84 같이 · 구매자",
-    "title": "같이 15분: AI 초안, 까다로운 구매자, 고치기",
+    "short": "65 같이 · 허점 고치기",
+    "title": "같이 실습: AI 초안 뽑고 고객 관점으로 허점 고치기",
     "steps": [
      {
       "t": "1. 지시문6으로 초안",
@@ -1276,7 +1254,7 @@ window.SESSION_DATA = {
       "cap": "초안은 초안"
      },
      {
-      "t": "2. 까다로운 구매자",
+      "t": "2. 고객 관점 점검",
       "d": "지시문7로 새 대화에서 읽혀 계약하지 않을 이유 3개를 받습니다.",
       "img": "wb_prop1",
       "cap": "칭찬은 시키지 않습니다"
@@ -1300,8 +1278,8 @@ window.SESSION_DATA = {
    },
    {
     "layout": "practice-split",
-    "short": "85 각자 · 제안서",
-    "title": "각자 15분: 7칸 완성, 판정, 저장",
+    "short": "66 각자 · 제안서",
+    "title": "각자 실습: 7칸 완성, 판정, 저장",
     "steps": [
      {
       "t": "1. 7칸 채우기",
@@ -1331,39 +1309,15 @@ window.SESSION_DATA = {
     "id": "08-6"
    },
    {
-    "layout": "dark-spotlight",
-    "short": "86 마지막 투표",
-    "kicker_txt": "마지막 투표",
-    "headline": "여러분의 챗봇,\n내보낼까요?",
-    "sub": "내보낸다 · 조건부 · 보류를 고르고 조건을 한 줄씩.",
-    "points": [
-     {
-      "t": "내보낸다",
-      "d": "왜 믿을 수 있는지"
-     },
-     {
-      "t": "조건부",
-      "d": "무엇이 확인되면"
-     },
-     {
-      "t": "보류",
-      "d": "무엇이 남았는지"
-     }
-    ],
-    "speakerNote": "손을 들어 세고, 조건부의 조건을 두세 개 받습니다.",
-    "id": "08-7",
-    "title": "17:30 · 제안서와 판정"
-   },
-   {
     "id": "08-8",
-    "short": "87 마무리",
+    "short": "67 마무리",
     "layout": "closing",
     "next_label": "Next · 12/30 GitHub Copilot AI 개발 실무",
     "headline_top": "오늘 세운 경계와 채점 기준,",
     "headline_accent": "내일 진짜 코드와 규칙이 됩니다.",
     "desc": "저장한 산출물 8개와 작업표.xlsx를 꼭 내 컴퓨터에 남겨 두세요. 내일 첫 입력입니다.",
     "speakerNote": "파일 저장을 마지막으로 확인하고 마칩니다. 18:30.",
-    "title": "17:30 · 제안서와 판정"
+    "title": "제안서와 최종 판정"
    }
   ]
  }
@@ -1469,160 +1423,5 @@ window.SESSION_DATA = {
   "ex": "문제 정의 -> 기술 리서치 -> 합격 기준 설계 -> 짧은 검증 루프"
  }
 },
-  groupResources: {
- "00": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "실습 자료 묶음 (12-29_practice.zip)",
-    "url": "./files/12-29_practice.zip",
-    "desc": "지시문과 가상 문서"
-   }
-  ],
-  "files": [
-   "정책문서_2종.md",
-   "제안요청서.md"
-  ]
- },
- "01": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   }
-  ],
-  "files": [
-   "정책문서_2종.md"
-  ]
- },
- "02": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "합류용: 10:30까지 채운 작업표",
-    "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_2%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx",
-    "desc": "못 따라왔을 때 합류용"
-   }
-  ],
-  "files": [
-   "제안요청서.md",
-   "지시문1_질문찾기.txt"
-  ]
- },
- "03": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "국가법령정보센터 (law.go.kr)",
-    "url": "https://www.law.go.kr/",
-    "desc": "인공지능기본법 제31조 1차 원문 확인용"
-   },
-   {
-    "label": "합류용: 11:30까지 채운 작업표",
-    "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_3%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx",
-    "desc": "못 따라왔을 때 합류용"
-   }
-  ],
-  "files": [
-   "지시문3_리서치.txt",
-   "검색한AI의답_Gemini_1226.md"
-  ]
- },
- "04": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   }
-  ],
-  "files": [
-   "정책문서_2종.md",
-   "질의답변서.md"
-  ]
- },
- "05": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "합류용: 14:30까지 채운 작업표",
-    "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_5%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx",
-    "desc": "못 따라왔을 때 합류용"
-   }
-  ],
-  "files": [
-   "지시문4_요구사항과평가질문.txt",
-   "정책문서_2종.md",
-   "질의답변서.md"
-  ]
- },
- "06": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   }
-  ],
-  "files": [
-   "정책문서_2종.md",
-   "질의답변서.md"
-  ]
- },
- "07": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "합류용: 16:30까지 채운 작업표",
-    "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_7%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx",
-    "desc": "못 따라왔을 때 합류용"
-   }
-  ],
-  "files": [
-   "정책문서_2종.md",
-   "질의답변서.md"
-  ]
- },
- "08": {
-  "links": [
-   {
-    "label": "하버 제안 작업실 열기",
-    "url": "./workbench.html",
-    "desc": "오늘 모든 실습 화면"
-   },
-   {
-    "label": "합류용: 전체 채운 작업표",
-    "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_8%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx",
-    "desc": "못 따라왔을 때 합류용"
-   }
-  ],
-  "files": [
-   "지시문6_제안서.txt",
-   "지시문7_까다로운구매자.txt",
-   "제안요청서.md",
-   "질의답변서.md"
-  ]
- }
-}
+  groupResources: {"00": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "실습 자료 묶음 (12-29_practice.zip)", "url": "./files/12-29_practice.zip", "desc": "지시문과 가상 문서"}], "files": ["정책문서_2종.md", "제안요청서.md"]}, "01": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}], "files": ["정책문서_2종.md"]}, "02": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "합류용: 10:30까지 채운 작업표", "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_2%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx", "desc": "못 따라왔을 때 합류용"}], "files": ["제안요청서.md", "지시문1_질문찾기.txt"]}, "03": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "국가법령정보센터 (law.go.kr)", "url": "https://www.law.go.kr/", "desc": "인공지능기본법 제31조 1차 원문 확인용"}, {"label": "합류용: 11:30까지 채운 작업표", "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_3%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx", "desc": "못 따라왔을 때 합류용"}], "files": ["지시문3_리서치.txt", "검색한AI의답_Gemini_1226.md"]}, "04": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}], "files": ["정책문서_2종.md", "질의답변서.md"]}, "05": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "합류용: 14:30까지 채운 작업표", "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_5%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx", "desc": "못 따라왔을 때 합류용"}], "files": ["지시문4_요구사항과평가질문.txt", "정책문서_2종.md", "질의답변서.md"]}, "06": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "합류용: 16:30까지 채운 작업표", "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_7%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx", "desc": "못 따라왔을 때 합류용"}], "files": ["정책문서_2종.md", "질의답변서.md"]}, "07": {"links": [{"label": "하버 제안 작업실 열기", "url": "./workbench.html", "desc": "오늘 모든 실습 화면"}, {"label": "합류용: 전체 채운 작업표", "url": "./files/%EC%9E%91%EC%97%85%ED%91%9C_8%EA%B5%90%EC%8B%9C%EB%81%9D_%EC%99%84%EC%84%B1%EB%B3%B8.xlsx", "desc": "못 따라왔을 때 합류용"}], "files": ["지시문6_제안서.txt", "지시문7_까다로운구매자.txt", "제안요청서.md", "질의답변서.md"]}}
 };

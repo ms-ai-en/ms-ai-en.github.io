@@ -78,11 +78,11 @@
       "num": "01.",
       "shortDate": "12.29",
       "fullDate": "2026.12.29 (화)",
-      "time": "09:30~18:30",
+      "time": "정규 교과 · 1일차",
       "title": "요구사항 분석 및 평가 설계",
       "shortTitle": "요구사항 분석 · 평가 설계",
       "tagline": "이 챗봇, 손님한테 내보내도 되나?",
-      "summary": "하버소프트웨어(가상) 고객지원 챗봇을 맡은 팀이 되어, 사고 사례와 손님 3명으로 시작해 빈칸 질의, 원문 확인, 규칙을 넣은 챗봇, 합격선, 심문, 전후 채점을 거쳐 1장짜리 출시 제안서로 답합니다. 블록마다 설명 20분, 같이 15분, 각자 15분입니다.",
+      "summary": "9일 전체 지도와 핵심 기술(LLM · DI · RAG · Agent/MCP · Evaluation Harness) 원리, 국내 기업 챗봇 사례를 본 뒤 하버 제안 작업실로 첫 판정 · 질의서 · 원문 근거 · 규칙 · 합격선 · 전후 채점 · 1페이지 제안서까지 파일로 완성합니다.",
       "deliverable": "첫 판정 카드 · 질의서 · 근거 카드 · 챗봇 지시문 · 합격 기준표 · 심문 성적표 · 전후 채점 보고 · 제안서 1장",
       "icon": "azure_app",
       "mark": "azure_cloud",
@@ -107,71 +107,64 @@
       ],
       "status": "ready",
       "url": "./sessions/1229/",
-      "slidesCount": 71,
+      "slidesCount": 67,
       "filesCount": 9,
       "modules": [
         {
           "id": "00",
-          "label": "시작하기",
-          "time": "09:30",
+          "label": "시작과 핵심 원리",
+          "time": "오늘의 질문 · 핵심 기술 원리",
           "startIdx": 0,
-          "count": 5
+          "count": 11
         },
         {
           "id": "01",
-          "label": "사고는 이렇게 난다",
-          "time": "09:30~10:20",
-          "startIdx": 5,
-          "count": 10
+          "label": "국내 사례와 첫 챗봇",
+          "time": "파트 1 · 국내 사례와 첫 판정",
+          "startIdx": 11,
+          "count": 7
         },
         {
           "id": "02",
           "label": "빈칸을 찾아 묻는다",
-          "time": "10:30~11:20",
-          "startIdx": 15,
+          "time": "파트 2 · 빈칸과 질의서",
+          "startIdx": 18,
           "count": 8
         },
         {
           "id": "03",
           "label": "근거를 확인한다",
-          "time": "11:30~12:20",
-          "startIdx": 23,
+          "time": "파트 3 · 공식 원문 확인",
+          "startIdx": 26,
           "count": 10
         },
         {
           "id": "04",
-          "label": "내 챗봇",
-          "time": "13:30~14:20",
-          "startIdx": 33,
+          "label": "내 챗봇 고치기",
+          "time": "파트 4 · 지시문과 규칙",
+          "startIdx": 36,
           "count": 8
         },
         {
           "id": "05",
           "label": "합격선을 정한다",
-          "time": "14:30~15:20",
-          "startIdx": 41,
-          "count": 9
+          "time": "파트 5 · 합격 기준과 평가 질문",
+          "startIdx": 44,
+          "count": 8
         },
         {
           "id": "06",
-          "label": "심문",
-          "time": "15:30~16:20",
-          "startIdx": 50,
-          "count": 6
+          "label": "채점하고 고친다",
+          "time": "파트 6 · Evaluation Harness와 채점",
+          "startIdx": 52,
+          "count": 8
         },
         {
           "id": "07",
-          "label": "채점하고 고친다",
-          "time": "16:30~17:20",
-          "startIdx": 56,
+          "label": "제안서와 최종 판정",
+          "time": "파트 7 · 1페이지 제안서와 연결",
+          "startIdx": 60,
           "count": 7
-        },
-        {
-          "id": "08",
-          "label": "제안서와 판정",
-          "time": "17:30~18:20",
-          "startIdx": 63,
-          "count": 8
         }
       ],
       "metrics": [
