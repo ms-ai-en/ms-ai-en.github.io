@@ -848,7 +848,7 @@ function renderSlideHtml(entry) {
     const hlHtml = esc(s.headline || s.title || "").split(String.fromCharCode(10)).join("<br>");
     const pts = s.points || s.items || [];
     return `
-      <div class="slide ly-dark ly-dark-ed${s.compact ? " dk-compact" : ""}">
+      <div class="slide ly-dark ly-dark-ed">
         <div class="dk-ed-left">
           <div class="dk-kicker">${esc(s.kicker_txt || s.short || "핵심 원칙")}</div>
           <h1>${hlHtml}</h1>
