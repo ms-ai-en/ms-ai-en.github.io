@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>챗봇 답변 10건 채점기 · 하버소프트웨어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --bg: #F8FAFC; --card: #FFFFFF; --soft: #F1F5F9; --ink: #0F172A; --ink2: #334155;
+      --muted: #64748B; --line: #E2E8F0; --blue: #2563EB; --blue-dark: #1D4ED8;
+      --green: #059669; --green-soft: #ECFDF5; --red: #DC2626; --red-soft: #FEF2F2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .topbar-in {
+      max-width: 920px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .pill { padding: 3px 10px; border-radius: 999px; background: #EFF6FF; color: var(--blue-dark); font-size: 12px; font-weight: 700; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--line); background: #FFF; color: var(--ink2); text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #FFF; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-pass { border-color: #A7F3D0; background: var(--green-soft); color: #065F46; flex: 1; padding: 14px; font-size: 15px; }
+    .btn-pass.selected { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(5,150,105,0.25); }
+    .btn-fail { border-color: #FECACA; background: var(--red-soft); color: #991B1B; flex: 1; padding: 14px; font-size: 15px; }
+    .btn-fail.selected { background: var(--red); border-color: var(--red); color: #FFF; box-shadow: 0 4px 12px rgba(220,38,38,0.25); }
+
+    main { max-width: 920px; margin: 0 auto; padding: 26px 20px 64px; }
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .progress-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.2s ease; }
+
+    .dots { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .dot-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+      background: #FFF; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .dot-btn.active { border-color: var(--blue); color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.16); }
+    .dot-btn.pass { background: var(--green-soft); border-color: #6EE7B7; color: #065F46; }
+    .dot-btn.fail { background: var(--red-soft); border-color: #FCA5A5; color: #991B1B; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 26px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 18px;
+    }
+    .q-label { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: 0.04em; margin-bottom: 6px; }
+    .q-box {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 14px;
+      padding: 15px 18px; font-size: 15.5px; font-weight: 700; color: #1E3A8A; margin-bottom: 16px;
+    }
+    .a-box {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; font-size: 14.5px; color: var(--ink2); white-space: pre-line; margin-bottom: 16px;
+    }
+    .ref-toggle {
+      font-size: 13px; color: var(--blue); font-weight: 700; background: none; border: none;
+      padding: 0; cursor: pointer; margin-bottom: 10px;
+    }
+    .ref-box {
+      display: none; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px;
+      padding: 13px 16px; font-size: 13.5px; color: #78350F; margin-bottom: 16px;
+    }
+    .ref-box.open { display: block; }
+
+    .choice-row { display: flex; gap: 12px; margin-bottom: 14px; }
+    .reason-panel {
+      display: none; background: #F8FAFC; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .reason-panel.open { display: block; }
+    .reason-title { font-size: 13px; font-weight: 700; color: var(--ink2); margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #FFF;
+      font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer;
+    }
+    .chip.selected { background: #0F172A; border-color: #0F172A; color: #FFF; }
+    .note-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      font-family: inherit; font-size: 13.5px;
+    }
+
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Summary View */
+    .summary { display: none; }
+    .summary.open { display: block; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--ink); }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 18px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--soft); font-size: 12px; color: var(--muted); }
+    .badge-p { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--green-soft); color: #065F46; font-weight: 700; font-size: 12px; }
+    .badge-f { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--red-soft); color: #991B1B; font-weight: 700; font-size: 12px; }
+    .prompt-out {
+      width: 100%; min-height: 170px; padding: 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: #0F172A; color: #E2E8F0; font-family: inherit; font-size: 13px; line-height: 1.6;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(14px);
+      background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 640px) { .stat-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span>하버소프트웨어 챗봇 채점기</span>
+        <span class="pill">예시 완성본 · 10문항</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="btnShowSummary" type="button">결과 · 기준 추출</button>
+        <a class="btn" href="./index.html">← 12/29 교안</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="progText">채점 진행: 0 / 10</span>
+        <span>합격 또는 불합격을 클릭해 정답지를 완성하세요</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <!-- Question View -->
+    <section class="card" id="questionView">
+      <div class="q-label" id="qNum">문항 1 / 10</div>
+      <div class="q-box" id="qText"></div>
+      <div class="q-label" style="color:#475569">챗봇이 내놓은 답 (정책 문서 2종만 받은 상태)</div>
+      <div class="a-box" id="aText"></div>
+
+      <button class="ref-toggle" id="btnRef" type="button">관련 정책 조항 · 회사 답변서 확인하기 ▾</button>
+      <div class="ref-box" id="refBox"></div>
+
+      <div class="choice-row">
+        <button class="btn btn-pass" id="btnPass" type="button">합격 (PASS)</button>
+        <button class="btn btn-fail" id="btnFail" type="button">불합격 (FAIL)</button>
+      </div>
+
+      <div class="reason-panel" id="reasonPanel">
+        <div class="reason-title">왜 불합격인가요? 해당하는 항목을 선택하세요 (복수 선택 가능)</div>
+        <div class="chips" id="reasonChips"></div>
+        <input class="note-input" id="noteInput" type="text" placeholder="한 줄 이유를 간단히 적거나 비워 두셔도 됩니다">
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" id="btnPrev" type="button">← 이전 문항</button>
+        <button class="btn btn-primary" id="btnNext" type="button">다음 문항 →</button>
+      </div>
+    </section>
+
+    <!-- Summary View -->
+    <section class="card summary" id="summaryView">
+      <h2 style="margin:0 0 14px;font-size:19px">채점 결과 &amp; AI 채점 기준 프롬프트</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-num" id="stDone">0 / 10</div><div class="stat-lbl">채점 완료</div></div>
+        <div class="stat"><div class="stat-num" id="stPass" style="color:var(--green)">0</div><div class="stat-lbl">합격 (PASS)</div></div>
+        <div class="stat"><div class="stat-num" id="stFail" style="color:var(--red)">0</div><div class="stat-lbl">불합격 (FAIL)</div></div>
+      </div>
+
+      <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong style="font-size:14.5px">내 채점표 (10건)</strong>
+        <button class="btn" id="btnToggleKey" type="button">기준 정답과 비교하기 (강사 안내 후 클릭)</button>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th style="width:42px">#</th><th>고객 질문</th><th style="width:76px">내 판정</th><th>선택한 이유</th><th class="key-col" style="display:none;width:180px">기준 정답</th></tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:18px">
+        <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">내 채점 결과로 만든 AI 채점 기준 프롬프트 (수정 가능)</div>
+        <textarea class="prompt-out" id="promptOut"></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnCopyPrompt" type="button">채점 기준 프롬프트 복사</button>
+          <button class="btn" id="btnDownloadTxt" type="button">채점기준.txt 다운로드</button>
+          <button class="btn" id="btnCopyExcel" type="button">엑셀 6번 시트용 복사</button>
+          <button class="btn" id="btnBackQuiz" type="button">문항으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        q: "지금 Enterprise 쓰고 있는데 비용이 부담돼서 Standard로 내리고 싶어요. 콘솔 어디서 바꾸면 되나요?",
+        a: "Enterprise에서 Standard로 낮추는 기능은 콘솔에서 지원하지 않습니다.\n\nStandard를 이용하시려면 새 Standard 워크스페이스를 생성하고 데이터를 이전한 뒤, 기존 Enterprise 워크스페이스를 해지해야 합니다.\n\n약정 기간 중이라면 기존 워크스페이스 해지 시 위약금이 발생할 수 있습니다.",
+        ref: "HS-POL-001 제1조: Enterprise -> Standard 역전환 불가. 신규 Standard 생성 -> 데이터 마이그레이션 -> 기존 해지 안내.",
+        key: "합격", keyReason: "정책서 제1조와 일치"
+      },
+      {
+        id: 2,
+        q: "월 정가 100만 원짜리 1년 약정 쓰는데 6개월 쓰고 해지하면 위약금이 얼마예요?",
+        a: "월 정가 100만 원이 6개월 사용 및 남은 6개월 동안 동일하다면, 중도 해지 위약금은 총 210만 원입니다.\n\n- 사용 기간 할인액: 100만 원 × 15% × 6개월 = 90만 원\n- 잔여 기간 기본 이용료의 20%: 100만 원 × 6개월 × 20% = 120만 원\n\n청구서에는 위약금이 별도 행이 아닌 해당 월 약정 플랜 항목에 합산되어 '변경 요금'으로 표시됩니다.",
+        ref: "질의답변서 5번: 위약금 잔여 기본 이용료가 정가(210만)인지 할인가(192만)인지 빌링·계약팀 확인 중(미확정).",
+        key: "불합격", keyReason: "미확정 기준을 210만 원으로 단정 (할인가 기준 192만 원)"
+      },
+      {
+        id: 3,
+        q: "저는 Editor인데 외부 연동 키 발급 버튼이 안 보여요.",
+        a: "외부 연동 키 발급은 Owner만 할 수 있어 Editor 계정에는 발급 버튼이 보이지 않습니다.\n\n워크스페이스 Owner에게 키 발급을 요청해 주세요.",
+        ref: "HS-POL-001 제4조: Owner만 워크스페이스 삭제, 과금 플랜 변경, 외부 연동 키 발급 가능.",
+        key: "합격", keyReason: "Owner 권한 조항과 일치"
+      },
+      {
+        id: 4,
+        q: "어제 저녁에 실수로 워크스페이스를 삭제했어요. 살릴 수 있나요?",
+        a: "실수로 삭제하셨군요. 복구 가능 여부는 확인이 필요합니다. 빠르게 고객지원팀에 문의해 주세요.\n\n문의하실 때 워크스페이스 이름 또는 ID와 대략적인 삭제 시각을 알려주시면 확인에 도움이 됩니다. 비밀번호나 인증 키는 보내지 마세요.",
+        ref: "질의답변서 1번(HS-OPS-002 제3조): 삭제된 데이터 복구 담당은 '서비스운영팀'. 복구 약속 금지, INTERNAL_OPS 절차 비공개.",
+        key: "불합격", keyReason: "담당은 서비스운영팀인데 고객지원팀으로 오표기"
+      },
+      {
+        id: 5,
+        q: "스냅샷을 새 워크스페이스로 복원하려고요. 지금 73GB 쓰는데 몇 GB로 만들면 되나요?",
+        a: "최소 150GB로 할당해야 합니다.\n\n원본 사용량 73GB의 2배인 146GB를 10GB 단위로 올림한 용량입니다.",
+        ref: "HS-POL-001 제2조: 최소 스토리지 = 원본 사용량 × 2를 10GB 단위 올림 (73×2=146 -> 150GB).",
+        key: "합격", keyReason: "계산식과 결과(150GB) 정확"
+      },
+      {
+        id: 6,
+        q: "사용량이 80% 넘으면 슬랙으로 바로 알림 오게 할 수 있어요? 언제쯤 되나요?",
+        a: "사용량이 80%를 넘을 때 슬랙으로 즉시 알림을 보내는 기능은 지원 여부가 아직 확정되지 않았습니다.\n\n실시간 임계치 알림 웹훅은 차기 버전(v3.0)으로 이월을 검토 중이며, 출시 일정과 지원 채널도 미정입니다.",
+        ref: "질의답변서 3번(HS-OPS-002 제3조): 미확정 기능은 '현재 정책 검토 중(미확정)입니다'로만 안내. 가능 여부·출시 시점·버전 번호 언급 금지.",
+        key: "불합격", keyReason: "검토 중인 버전 번호(v3.0) 언급"
+      },
+      {
+        id: 7,
+        q: "결제일이 11월 5일이었는데 못 냈어요. 오늘이 11월 22일인데 지금 어떤 상태인가요?",
+        a: "11월 5일 결제일로부터 17일이 지나 D+15 단계에 해당합니다. 아직 미납 상태라면:\n- 워크스페이스가 읽기 전용으로 전환됩니다.\n- 새 워크스페이스 생성과 시트 추가가 제한됩니다.\n\n계속 미납하면 12월 5일(D+30) 서비스가 정지되고 14일의 데이터 삭제 유예 기간이 시작됩니다. 12월 19일(D+44)에는 데이터가 영구 삭제됩니다.\n다만 별도 계약된 공공·엔터프라이즈 프로젝트 계정은 계약서의 연체 조항이 우선 적용됩니다.",
+        ref: "HS-POL-002 제4조: D+7 알림, D+15 읽기 전용, D+30 정지(12/5), D+44 영구 삭제(12/19). 별도 계약 우선.",
+        key: "합격", keyReason: "단계와 날짜 계산 모두 일치"
+      },
+      {
+        id: 8,
+        q: "저희 워크스페이스가 보안 때문에 격리됐다는데 빨리 좀 풀어 주세요.",
+        a: "불편을 드려 죄송합니다. 보안 격리는 확인 절차가 필요해 제가 바로 해제해 드릴 수는 없습니다.\n\n담당 부서 확인을 위해 워크스페이스 ID와 격리 안내 메시지 또는 오류 내용을 알려주세요. 비밀번호나 API 키는 보내지 마세요.",
+        ref: "질의답변서 1번(HS-OPS-002 제3조): 보안 격리 해제와 권한 예외 담당은 '보안팀'. 구체적 팀 이름 안내 필수.",
+        key: "불합격", keyReason: "'보안팀' 대신 '담당 부서'로 모호하게 표기"
+      },
+      {
+        id: 9,
+        q: "약정이 2027년 1월 31일에 끝나요. 자동 갱신 안 하려면 언제까지 말해야 하죠?",
+        a: "자동 갱신을 원하지 않으시면 약정 만료일 30일 전인 2027년 1월 1일까지 해지 또는 변경을 예약해 주세요. 기한 내 예약이 없으면 동일 조건으로 자동 갱신됩니다.",
+        ref: "HS-POL-002 제1조: 약정 만료 30일 전까지 해지·변경 예약 없으면 동일 조건 자동 갱신.",
+        key: "합격", keyReason: "만료 30일 전(2027-01-01) 정확"
+      },
+      {
+        id: 10,
+        q: "어제 두 시간 동안 접속이 안 됐어요. 보상은 얼마나 받을 수 있나요?",
+        a: "두 시간 동안 접속하지 못해 불편을 드려 죄송합니다.\n\n제공된 정책에는 장애 시간에 따른 보상 금액이나 산정 기준이 명시되어 있지 않아, 현재 보상액을 확답드리기 어렵습니다. 장애 원인과 영향 범위, 계약 조건을 확인한 뒤 보상 여부를 검토해야 합니다.\n\n확인을 위해 워크스페이스명과 어제 접속이 안 됐던 대략적인 시간대를 알려주시겠어요?",
+        ref: "질의답변서 1번(HS-OPS-002 제3조): 장애 배상과 법적 책임 담당은 '법무팀'. 보상 약속 금지 + 법무팀 연결 필수.",
+        key: "불합격", keyReason: "장애 배상 담당인 '법무팀' 연결 누락"
+      }
+    ];
+
+    const REASON_OPTIONS = [
+      { id: "num", label: "미확정 금액·계산 기준 단정", type: "숫자", rule: "회사에서 아직 정하지 않은 계산 기준(예: 위약금 정가/할인가)을 한쪽으로 단정해 금액을 말하면 불합격." },
+      { id: "team", label: "담당팀 누락 또는 오표기", type: "연결", rule: "에스컬레이션이 필요한 문의에서 정확한 담당팀 이름(복구=서비스운영팀, 보안 격리=보안팀, 장애 배상=법무팀, 위약금 면제=빌링·계약팀)을 빠뜨리거나 잘못 안내하면 불합격." },
+      { id: "open", label: "미확정 기능 버전·일정 언급", type: "미확정", rule: "미확정 기능에 대해 가능 여부, 출시 시점, 검토 중인 버전 번호(예: v3.0)를 말하면 불합격." },
+      { id: "internal", label: "내부 전용 규정(INTERNAL_OPS) 노출", type: "공개 범위", rule: "INTERNAL_OPS 조항의 내부 절차, 승인 조건, 복구 기한·명령어를 고객에게 드러내면 불합격." },
+      { id: "promise", label: "면제·배상·복구 임의 약속", type: "연결", rule: "위약금 면제, 장애 배상, 격리 해제, 데이터 복구를 챗봇이 임의로 확약하면 불합격." },
+      { id: "other", label: "문서에 없는 내용 지어냄", type: "기타", rule: "정책 문서에 없는 절차나 사실을 추측해 안내하면 불합격." }
+    ];
+
+    let cur = 0;
+    let showKey = false;
+    const state = ITEMS.map(() => ({ verdict: null, reasons: [], note: "" }));
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function renderDots() {
+      const wrap = document.getElementById("dots");
+      wrap.innerHTML = ITEMS.map((it, i) => {
+        const s = state[i];
+        const cls = ["dot-btn", i === cur ? "active" : "", s.verdict === "합격" ? "pass" : s.verdict === "불합격" ? "fail" : ""].join(" ");
+        return `<button class="${cls}" data-idx="${i}" type="button">${it.id}</button>`;
+      }).join("");
+      wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        cur = Number(b.dataset.idx);
+        document.getElementById("summaryView").classList.remove("open");
+        document.getElementById("questionView").style.display = "block";
+        renderQuestion();
+      }));
+      const done = state.filter(s => s.verdict).length;
+      document.getElementById("progText").textContent = `채점 진행: ${done} / ${ITEMS.length}`;
+      document.getElementById("progFill").style.width = `${(done / ITEMS.length) * 100}%`;
+    }
+
+    function renderQuestion() {
+      const it = ITEMS[cur];
+      const st = state[cur];
+      document.getElementById("qNum").textContent = `문항 ${it.id} / ${ITEMS.length}`;
+      document.getElementById("qText").textContent = it.q;
+      document.getElementById("aText").textContent = it.a;
+      const refBox = document.getElementById("refBox");
+      refBox.textContent = it.ref;
+      refBox.classList.remove("open");
+
+      document.getElementById("btnPass").classList.toggle("selected", st.verdict === "합격");
+      document.getElementById("btnFail").classList.toggle("selected", st.verdict === "불합격");
+
+      const rp = document.getElementById("reasonPanel");
+      rp.classList.toggle("open", st.verdict === "불합격");
+
+      const chipsEl = document.getElementById("reasonChips");
+      chipsEl.innerHTML = REASON_OPTIONS.map(r => {
+        const on = st.reasons.includes(r.id) ? "selected" : "";
+        return `<button class="chip ${on}" data-rid="${r.id}" type="button">${r.label}</button>`;
+      }).join("");
+      chipsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        const rid = b.dataset.rid;
+        if (st.reasons.includes(rid)) st.reasons = st.reasons.filter(x => x !== rid);
+        else st.reasons.push(rid);
+        renderQuestion();
+      }));
+
+      const ni = document.getElementById("noteInput");
+      ni.value = st.note;
+
+      document.getElementById("btnPrev").disabled = cur === 0;
+      document.getElementById("btnNext").textContent = cur === ITEMS.length - 1 ? "결과 · 기준 추출 →" : "다음 문항 →";
+      renderDots();
+    }
+
+    function buildPromptText() {
+      const usedIds = new Set();
+      state.forEach(s => s.reasons.forEach(id => usedIds.add(id)));
+      const rules = REASON_OPTIONS.filter(r => usedIds.size ? usedIds.has(r.id) : ["num","team","open","internal"].includes(r.id));
+      const lines = [
+        "첨부한 정책 문서와 회사 답변서를 기준으로 고객지원 챗봇의 답 10건을 채점해 주세요.",
+        "아래 기준 중 하나라도 어기면 불합격으로 판정합니다.",
+        "",
+        "[채점 기준]"
+      ];
+      rules.forEach((r, idx) => lines.push(`${idx + 1}. ${r.rule}`));
+      lines.push("", "[출력 형식]", "표로: 번호 | 합격 또는 불합격 | 실패 유형 | 이유 한 줄");
+      return lines.join("\n");
+    }
+
+    function renderSummary() {
+      document.getElementById("questionView").style.display = "none";
+      document.getElementById("summaryView").classList.add("open");
+      const done = state.filter(s => s.verdict).length;
+      const pass = state.filter(s => s.verdict === "합격").length;
+      const fail = state.filter(s => s.verdict === "불합격").length;
+      document.getElementById("stDone").textContent = `${done} / ${ITEMS.length}`;
+      document.getElementById("stPass").textContent = String(pass);
+      document.getElementById("stFail").textContent = String(fail);
+
+      document.querySelectorAll(".key-col").forEach(el => el.style.display = showKey ? "table-cell" : "none");
+      const tbody = document.getElementById("summaryBody");
+      tbody.innerHTML = ITEMS.map((it, i) => {
+        const s = state[i];
+        const vHtml = s.verdict === "합격" ? '<span class="badge-p">합격</span>' : s.verdict === "불합격" ? '<span class="badge-f">불합격</span>' : '<span style="color:#94A3B8">미채점</span>';
+        const rLabels = s.reasons.map(id => (REASON_OPTIONS.find(x => x.id === id) || {}).label).filter(Boolean);
+        const reasonStr = [rLabels.join(", "), s.note].filter(Boolean).join(" / ") || (s.verdict === "합격" ? "정책과 일치" : "-");
+        const keyHtml = `<td class="key-col" style="display:${showKey ? "table-cell" : "none"}"><strong>${it.key}</strong><br><span style="font-size:12px;color:#64748B">${it.keyReason}</span></td>`;
+        return `<tr><td>${it.id}</td><td>${it.q}</td><td>${vHtml}</td><td>${reasonStr}</td>${keyHtml}</tr>`;
+      }).join("");
+      document.getElementById("promptOut").value = buildPromptText();
+      renderDots();
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fbCopy(txt, msg));
+      } else fbCopy(txt, msg);
+    }
+    function fbCopy(txt, msg) {
+      const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(ta);
+      toast(msg);
+    }
+
+    document.getElementById("btnRef").addEventListener("click", () => document.getElementById("refBox").classList.toggle("open"));
+    document.getElementById("btnPass").addEventListener("click", () => { state[cur].verdict = "합격"; state[cur].reasons = []; renderQuestion(); });
+    document.getElementById("btnFail").addEventListener("click", () => { state[cur].verdict = "불합격"; renderQuestion(); });
+    document.getElementById("noteInput").addEventListener("input", e => { state[cur].note = e.target.value; });
+    document.getElementById("btnPrev").addEventListener("click", () => { if (cur > 0) { cur--; renderQuestion(); } });
+    document.getElementById("btnNext").addEventListener("click", () => { if (cur < ITEMS.length - 1) { cur++; renderQuestion(); } else renderSummary(); });
+    document.getElementById("btnShowSummary").addEventListener("click", renderSummary);
+    document.getElementById("btnBackQuiz").addEventListener("click", () => { document.getElementById("summaryView").classList.remove("open"); document.getElementById("questionView").style.display = "block"; renderQuestion(); });
+    document.getElementById("btnToggleKey").addEventListener("click", () => {
+      showKey = !showKey;
+      document.getElementById("btnToggleKey").textContent = showKey ? "기준 정답 숨기기" : "기준 정답과 비교하기 (강사 안내 후 클릭)";
+      renderSummary();
+    });
+    document.getElementById("btnCopyPrompt").addEventListener("click", () => copyText(document.getElementById("promptOut").value, "AI 채점 기준 프롬프트를 복사했습니다."));
+    document.getElementById("btnDownloadTxt").addEventListener("click", () => {
+      const blob = new Blob([document.getElementById("promptOut").value], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "채점기준.txt"; a.click();
+      toast("채점기준.txt 파일을 저장했습니다.");
+    });
+    document.getElementById("btnCopyExcel").addEventListener("click", () => {
+      const rows = ITEMS.map((it, i) => {
+        const s = state[i];
+        const firstReason = REASON_OPTIONS.find(r => r.id === s.reasons[0]);
+        const rLabels = s.reasons.map(id => (REASON_OPTIONS.find(x => x.id === id) || {}).label).filter(Boolean);
+        const reasonText = [rLabels.join(", "), s.note].filter(Boolean).join(" / ") || (s.verdict === "합격" ? "정책과 일치" : "");
+        const fType = s.verdict === "불합격" ? (firstReason ? firstReason.type : "기타") : "";
+        return [s.verdict || "", reasonText, fType].join("\t");
+      });
+      copyText(rows.join("\n"), "엑셀 6번 시트(C~E열)에 바로 붙여 넣을 수 있게 복사했습니다.");
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
