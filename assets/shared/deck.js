@@ -3266,6 +3266,7 @@ function closeModals() {
 
 
 document.getElementById("btnFloatOpen").addEventListener("click", () => setFloatPanel(document.getElementById("floatPanel").classList.contains("collapsed")));
+document.getElementById("btnFloatOpen").setAttribute("aria-expanded", document.getElementById("floatPanel").classList.contains("collapsed") ? "false" : "true");
 document.getElementById("btnFloatClose").addEventListener("click", () => setFloatPanel(false));
 document.querySelectorAll("[data-fp-toggle]").forEach(btn => {
   btn.addEventListener("click", () => {
