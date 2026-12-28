@@ -633,7 +633,7 @@
           "sub": "allowed_tools 최소 노출 + require_approval"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0105/",
       "slidesCount": 28,
       "filesCount": 9,
@@ -768,7 +768,7 @@
           "sub": "ACA Revision 분할 배포 · SLO 이탈 시 롤백"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0106/",
       "slidesCount": 28,
       "filesCount": 3,
@@ -973,7 +973,7 @@
           "sub": "RACI · PRD · ADR · OpenAPI · PR 위생 · 데모 안전망"
         }
       ],
-      "status": "ready",
+      "status": "planned",
       "url": "./sessions/0108/",
       "slidesCount": 27,
       "filesCount": 3,
