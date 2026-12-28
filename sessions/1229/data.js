@@ -54,7 +54,6 @@ window.SESSION_DATA = {
  "wb_attack2": "./images/wb_attack2.webp",
  "wb_cause": "./images/wb_cause.webp",
  "wb_claim": "./images/wb_claim.webp",
- "wb_draft": "./images/wb_draft.webp",
  "wb_guest1": "./images/wb_guest1.webp",
  "wb_guest2": "./images/wb_guest2.webp",
  "wb_guest3": "./images/wb_guest3.webp",
@@ -66,15 +65,18 @@ window.SESSION_DATA = {
  "wb_one": "./images/wb_one.webp",
  "wb_paste": "./images/wb_paste.webp",
  "wb_prep": "./images/wb_prep.webp",
- "wb_prop0": "./images/wb_prop0.webp",
  "wb_prop1": "./images/wb_prop1.webp",
  "wb_q5": "./images/wb_q5.webp",
  "wb_qs": "./images/wb_qs.webp",
  "wb_req": "./images/wb_req.webp",
  "wb_rules": "./images/wb_rules.webp",
  "wb_split": "./images/wb_split.webp",
- "wb_ten": "./images/wb_ten.webp",
- "wb_verdict": "./images/wb_verdict.webp"
+ "wb_verdict": "./images/wb_verdict.webp",
+ "wbs_draft": "./images/wbs_draft.webp",
+ "wbs_load": "./images/wbs_load.webp",
+ "wbs_prep": "./images/wbs_prep.webp",
+ "wbs_prop0": "./images/wbs_prop0.webp",
+ "wbs_ten": "./images/wbs_ten.webp"
 },
   deck: [
  {
@@ -362,7 +364,7 @@ window.SESSION_DATA = {
      {
       "t": "1. 작업실 첫 판정 탭",
       "d": "지시 한 줄과 정책 문서를 새 대화에 넣어 챗봇을 만듭니다.",
-      "img": "wb_prep",
+      "img": "wbs_prep",
       "cap": "복사 버튼으로 지시 한 줄을 가져갑니다"
      },
      {
@@ -378,7 +380,7 @@ window.SESSION_DATA = {
       "cap": "근거 없이 고르지 않기"
      }
     ],
-    "lab_img": "wb_prep",
+    "lab_img": "wbs_prep",
     "lab_cap": "복사 버튼으로 지시 한 줄을 가져갑니다",
     "speakerNote": "모두 같은 순서로 같이 갑니다. 답이 사람마다 달라도 괜찮습니다. 비교하면 재미있습니다.",
     "files": [
@@ -625,7 +627,7 @@ window.SESSION_DATA = {
      {
       "t": "1. 검색한 AI의 답 불러오기",
       "d": "작업실 근거 확인 탭에서 주장을 불러옵니다.",
-      "img": "wb_load",
+      "img": "wbs_load",
       "cap": "주장 6개가 표로 열립니다"
      },
      {
@@ -641,7 +643,7 @@ window.SESSION_DATA = {
       "cap": "요약하지 말고 문장 그대로"
      }
     ],
-    "lab_img": "wb_load",
+    "lab_img": "wbs_load",
     "lab_cap": "주장 6개가 표로 열립니다",
     "speakerNote": "2번과 3번 주장을 같이 합니다. 화면을 같이 보며 천천히.",
     "files": [
@@ -917,7 +919,7 @@ window.SESSION_DATA = {
      {
       "t": "1. 지시문4로 초안 받기",
       "d": "정책 문서와 질의 답변서를 함께 넣고 요구사항과 평가 질문을 받습니다.",
-      "img": "wb_draft",
+      "img": "wbs_draft",
       "cap": "초안은 AI가, 판단은 내가"
      },
      {
@@ -933,7 +935,7 @@ window.SESSION_DATA = {
       "cap": "잴 수 있는 말로"
      }
     ],
-    "lab_img": "wb_draft",
+    "lab_img": "wbs_draft",
     "lab_cap": "초안은 AI가, 판단은 내가",
     "speakerNote": "표를 못 읽는다는 메시지가 뜨면 AI에게 표 형태로 다시 달라고 하면 됩니다.",
     "files": [
@@ -1157,7 +1159,7 @@ window.SESSION_DATA = {
      {
       "t": "1. 10문제 보내기",
       "d": "작업실에서 복사해 내 챗봇에 한 번에 보냅니다.",
-      "img": "wb_ten",
+      "img": "wbs_ten",
       "cap": "10문제는 작업실이 줍니다"
      },
      {
@@ -1179,7 +1181,7 @@ window.SESSION_DATA = {
       "cap": "AI도 틀립니다"
      }
     ],
-    "lab_img": "wb_ten",
+    "lab_img": "wbs_ten",
     "lab_cap": "10문제는 작업실이 줍니다",
     "speakerNote": "1, 2번은 같이 판정합니다. 1번은 합격, 2번은 210만 원 확정이 문제라는 예를 같이 봅니다.",
     "files": [
@@ -1270,7 +1272,7 @@ window.SESSION_DATA = {
      {
       "t": "1. 지시문6으로 초안",
       "d": "제안요청서와 결과를 넣고 1장 초안을 받습니다.",
-      "img": "wb_prop0",
+      "img": "wbs_prop0",
       "cap": "초안은 초안"
      },
      {
@@ -1286,7 +1288,7 @@ window.SESSION_DATA = {
       "cap": "숫자와 남은 일을 솔직하게"
      }
     ],
-    "lab_img": "wb_prop0",
+    "lab_img": "wbs_prop0",
     "lab_cap": "초안은 초안",
     "speakerNote": "구매자 역할 답을 한두 개 읽어 주면 웃음이 납니다.",
     "files": [
