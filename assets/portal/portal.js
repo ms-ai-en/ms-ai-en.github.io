@@ -13,6 +13,30 @@
 
   const { days: DAYS, dayOrder: DAY_ORDER, relay: RELAY } = DATA;
 
+  // ---- Session lock config (assets/portal/locks.json) ----
+  // locks.json is the single source of truth for public ready / planned status.
+  // If it cannot be fetched (file:// preview, network error), fall back to the
+  // statuses recorded in sessions.json / sessions-data.js.
+  const LOCK_IDS = DAY_ORDER.slice();
+  const PUBLISHED = {};
+  LOCK_IDS.forEach(did => { PUBLISHED[did] = DAYS[did] && DAYS[did].status === 'ready' ? 'ready' : 'planned'; });
+  let LOCKS_UPDATED_AT = '';
+  if (window.location.protocol !== 'file:') {
+    try {
+      const lres = await fetch("./assets/portal/locks.json?t=" + Date.now(), { cache: 'no-store' });
+      if (lres.ok) {
+        const locks = await lres.json();
+        const ls = locks && locks.sessions;
+        if (ls && typeof ls === 'object') {
+          LOCK_IDS.forEach(did => {
+            if (ls[did] === 'ready' || ls[did] === 'planned') PUBLISHED[did] = ls[did];
+          });
+          LOCKS_UPDATED_AT = String(locks.updatedAt || '');
+        }
+      }
+    } catch (e) { /* keep fallback statuses */ }
+  }
+
   // ---- Instructor unlock gate (client-side convenience gate, not server auth) ----
   const INSTRUCTOR_KEY = "ms_ai_en_instructor_unlocked";
   const AUTH = DATA.instructorAuth || {};
@@ -20,6 +44,41 @@
   let instructorUnlocked = false;
   try { instructorUnlocked = sessionStorage.getItem(INSTRUCTOR_KEY) === "1"; } catch (e) {}
   const DECK_EXISTS = {};
+
+  // Instructor-only local draft overrides (never applied for regular visitors)
+  const LOCK_DRAFT_KEY = 'ms_ai_en_lock_draft';
+  const GH_PAT_KEY = 'ms_ai_en_gh_pat';
+  function readLockDraft() {
+    if (!instructorUnlocked) return {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCK_DRAFT_KEY) || 'null');
+      const out = {};
+      if (raw && typeof raw === 'object') {
+        LOCK_IDS.forEach(did => { if (raw[did] === 'ready' || raw[did] === 'planned') out[did] = raw[did]; });
+      }
+      return out;
+    } catch (e) { return {}; }
+  }
+  function writeLockDraft(draft) {
+    try {
+      const clean = {};
+      LOCK_IDS.forEach(did => { if (draft[did] && draft[did] !== PUBLISHED[did]) clean[did] = draft[did]; });
+      if (Object.keys(clean).length) localStorage.setItem(LOCK_DRAFT_KEY, JSON.stringify(clean));
+      else localStorage.removeItem(LOCK_DRAFT_KEY);
+    } catch (e) {}
+  }
+  function applyLockStatuses() {
+    const draft = readLockDraft();
+    LOCK_IDS.forEach(did => {
+      if (!DAYS[did]) return;
+      DAYS[did].status = (instructorUnlocked && draft[did]) ? draft[did] : PUBLISHED[did];
+    });
+  }
+  function effectiveLockStatus(did) {
+    const draft = readLockDraft();
+    return (instructorUnlocked && draft[did]) ? draft[did] : PUBLISHED[did];
+  }
+  applyLockStatuses();
 
   async function probeDeck(did) {
     const d = DAYS[did];
@@ -353,14 +412,18 @@
     pill.id = "instructorPill";
     pill.className = "instructor-pill";
     pill.setAttribute("role", "status");
-    pill.innerHTML = `<span class="instructor-pill-dot" aria-hidden="true"></span><span>강사 모드 활성</span><span aria-hidden="true">·</span><button type="button" class="instructor-pill-lock" id="instructorLockBtn">잠금</button>`;
+    pill.innerHTML = `<span class="instructor-pill-dot" aria-hidden="true"></span><span>강사 모드</span><span aria-hidden="true">·</span><button type="button" class="instructor-pill-lock" id="instructorManageBtn" aria-haspopup="dialog">잠금 관리</button><span aria-hidden="true">·</span><button type="button" class="instructor-pill-lock" id="instructorLockBtn">잠금</button>`;
     document.body.appendChild(pill);
+    pill.querySelector("#instructorManageBtn").addEventListener("click", openLockPanel);
     pill.querySelector("#instructorLockBtn").addEventListener("click", lockInstructor);
   }
 
   function lockInstructor() {
     instructorUnlocked = false;
     try { sessionStorage.removeItem(INSTRUCTOR_KEY); } catch (e) {}
+    clearStoredPat();
+    applyLockStatuses();
+    closeLockPanel();
     renderInstructorBadge();
     closeDrawer();
   }
@@ -370,6 +433,7 @@
     try { sessionStorage.setItem(INSTRUCTOR_KEY, "1"); } catch (e) {}
     closeInstructorModal();
     stripInstructorParams();
+    applyLockStatuses();
     renderInstructorBadge();
   }
 
@@ -429,6 +493,282 @@
     });
     input.addEventListener("input", () => { input.classList.remove("is-error"); });
     setTimeout(() => input.focus(), 30);
+  }
+
+  // ---- Instructor session lock management panel ----
+  const GH_REPO = "ms-ai-en/ms-ai-en.github.io";
+  const GH_LOCKS_PATH = "assets/portal/locks.json";
+  const GH_ACTIONS_URL = "https://github.com/ms-ai-en/ms-ai-en.github.io/actions";
+  let lockPanelBg = null;
+
+  function closeLockPanel() {
+    if (lockPanelBg) { lockPanelBg.remove(); lockPanelBg = null; }
+  }
+
+  function kstIsoNow() {
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.toISOString().replace(/\.\d{3}Z$/, "") + "+09:00";
+  }
+
+  function buildLocksObject() {
+    const sessions = {};
+    LOCK_IDS.forEach(did => { sessions[did] = effectiveLockStatus(did); });
+    return { updatedAt: kstIsoNow(), sessions };
+  }
+  function locksJsonText() { return JSON.stringify(buildLocksObject(), null, 2) + "\n"; }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  // PAT lives ONLY in sessionStorage: cleared when the tab closes, on "잠금", or on "토큰 삭제".
+  function getStoredPat() {
+    try { localStorage.removeItem(GH_PAT_KEY); } catch (e) {}
+    try { return sessionStorage.getItem(GH_PAT_KEY) || ""; } catch (e) { return ""; }
+  }
+  function setStoredPat(v) { try { sessionStorage.setItem(GH_PAT_KEY, v); } catch (e) {} }
+  function clearStoredPat() {
+    try { sessionStorage.removeItem(GH_PAT_KEY); } catch (e) {}
+    try { localStorage.removeItem(GH_PAT_KEY); } catch (e) {}
+  }
+
+  function openLockPanel() {
+    if (!instructorUnlocked || lockPanelBg) return;
+    lockPanelBg = document.createElement("div");
+    lockPanelBg.className = "drawer-bg lock-panel-bg open";
+    lockPanelBg.id = "lockPanelBg";
+    lockPanelBg.setAttribute("role", "dialog");
+    lockPanelBg.setAttribute("aria-modal", "true");
+    lockPanelBg.setAttribute("aria-labelledby", "lockPanelTitle");
+    lockPanelBg.innerHTML = `
+      <div class="drawer-card lock-panel-card">
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-kicker">INSTRUCTOR ONLY</div>
+            <h2 class="drawer-title" id="lockPanelTitle">세션 잠금 관리</h2>
+          </div>
+          <button class="drawer-close" type="button" aria-label="닫기">×</button>
+        </div>
+        <p class="instructor-desc">토글을 바꾸면 이 브라우저에서만 미리보기로 반영됩니다. 수강생 전체에 반영하려면 아래 <b>GitHub에 저장 · 수강생 전체 배포</b>를 누르세요.</p>
+        <div class="lock-list" id="lockList"></div>
+        <div class="lock-draft-row">
+          <span class="lock-draft-state" id="lockDraftState"></span>
+          <button class="story-outline-btn" type="button" id="lockDraftReset">변경 사항 초기화</button>
+        </div>
+        <div class="lock-section">
+          <div class="lock-section-title">GitHub 자동 반영 · 배포</div>
+          <div class="instructor-label">GitHub Fine-grained PAT <span class="lock-hint">(ms-ai-en/ms-ai-en.github.io · Contents: Read and write 권한만)</span></div>
+          <div class="lock-pat-row" id="lockPatEntry">
+            <input class="instructor-input" id="lockPat" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." aria-label="GitHub Fine-grained PAT">
+            <button class="story-outline-btn" type="button" id="lockPatSave">토큰 저장</button>
+            <button class="story-outline-btn" type="button" id="lockPatCancel" hidden>취소</button>
+          </div>
+          <div class="lock-pat-row lock-pat-set" id="lockPatSet" hidden>
+            <span class="lock-pat-badge" id="lockPatBadge">토큰 설정됨 (세션 보관 · 화면 비표시)</span>
+            <button class="story-outline-btn" type="button" id="lockPatChange">토큰 변경</button>
+            <button class="story-outline-btn" type="button" id="lockPatDelete">토큰 삭제</button>
+          </div>
+          <p class="lock-pat-state" id="lockPatState"></p>
+          <button class="stripe-cta lock-deploy-btn" type="button" id="lockDeployBtn">GitHub에 저장 · 수강생 전체 배포 (약 30초)${ARROW_SVG}</button>
+          <div class="lock-result" id="lockResult" role="status" aria-live="polite"></div>
+          <div class="lock-fallback-row">
+            <span class="lock-hint">토큰 없이 수동 반영:</span>
+            <button class="story-outline-btn" type="button" id="lockCopyBtn">locks.json 복사</button>
+            <button class="story-outline-btn" type="button" id="lockDownloadBtn">locks.json 다운로드</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(lockPanelBg);
+
+    const q = sel => lockPanelBg.querySelector(sel);
+    const list = q("#lockList");
+
+    function renderList() {
+      const draft = readLockDraft();
+      list.innerHTML = LOCK_IDS.map(did => {
+        const d = DAYS[did] || {};
+        const open = effectiveLockStatus(did) === "ready";
+        const changed = !!draft[did] && draft[did] !== PUBLISHED[did];
+        const noDeck = !DECK_EXISTS[did];
+        const label = (d.shortDate || did) + " " + (d.shortTitle || "");
+        return `
+          <div class="lock-row${changed ? " is-changed" : ""}" data-lock-row="${esc(did)}">
+            <time class="lock-date">${esc(d.shortDate || did)}</time>
+            <div class="lock-title">
+              <span>${esc(d.shortTitle || d.title || did)}</span>
+              ${noDeck ? '<span class="lock-note">교안 미등록</span>' : ""}
+              ${changed ? '<span class="lock-note lock-note-changed">변경됨 · 배포 전</span>' : ""}
+            </div>
+            <span class="lock-pill ${open ? "is-open" : "is-locked"}" data-lock-pill="${esc(did)}">${open ? "공개" : "잠금"}</span>
+            <button type="button" class="lock-switch" role="switch" aria-checked="${open ? "true" : "false"}" aria-label="${esc(label)} 공개 여부" data-lock-toggle="${esc(did)}"><span class="lock-switch-knob" aria-hidden="true"></span></button>
+          </div>`;
+      }).join("");
+      list.querySelectorAll("[data-lock-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!instructorUnlocked) return;
+          const did = btn.dataset.lockToggle;
+          const next = effectiveLockStatus(did) === "ready" ? "planned" : "ready";
+          const draft = readLockDraft();
+          draft[did] = next;
+          writeLockDraft(draft);
+          applyLockStatuses();
+          renderList();
+          renderDraftState();
+          setResult("", "");
+          const again = list.querySelector('[data-lock-toggle="' + did + '"]');
+          if (again) again.focus();
+        });
+      });
+    }
+
+    function renderDraftState() {
+      const n = Object.keys(readLockDraft()).length;
+      q("#lockDraftState").textContent = n
+        ? "저장되지 않은 변경 " + n + "건 · 이 브라우저에만 미리보기 적용 중"
+        : "저장되지 않은 변경 없음 · 현재 배포된 locks.json과 동일";
+      q("#lockDraftReset").disabled = !n;
+    }
+
+    let patEditing = false;
+    function renderPatState() {
+      const pat = getStoredPat();
+      const showEntry = !pat || patEditing;
+      q("#lockPatEntry").hidden = !showEntry;
+      q("#lockPatSet").hidden = !pat || patEditing;
+      q("#lockPatCancel").hidden = !(pat && patEditing);
+      q("#lockPatState").textContent = pat
+        ? "탭을 닫거나 강사 모드를 잠그면 토큰이 자동으로 삭제됩니다."
+        : "저장된 토큰이 없습니다. 토큰을 입력하고 저장하거나, 아래 수동 반영을 사용하세요.";
+    }
+    function savePatFromInput() {
+      const input = q("#lockPat");
+      const v = input.value.trim();
+      input.value = "";
+      if (!v) return false;
+      setStoredPat(v);
+      patEditing = false;
+      renderPatState();
+      return true;
+    }
+
+    function setResult(kind, html) {
+      const el = q("#lockResult");
+      el.className = "lock-result" + (kind ? " is-" + kind : "");
+      el.innerHTML = html || "";
+    }
+
+    renderList();
+    renderDraftState();
+    renderPatState();
+
+    q(".drawer-close").addEventListener("click", closeLockPanel);
+    lockPanelBg.addEventListener("click", e => { if (e.target === lockPanelBg) closeLockPanel(); });
+    lockPanelBg.addEventListener("keydown", e => { if (e.key === "Escape") closeLockPanel(); });
+
+    q("#lockDraftReset").addEventListener("click", () => {
+      try { localStorage.removeItem(LOCK_DRAFT_KEY); } catch (e) {}
+      applyLockStatuses();
+      renderList();
+      renderDraftState();
+      setResult("", "");
+    });
+
+    q("#lockPatSave").addEventListener("click", () => { savePatFromInput(); });
+    q("#lockPat").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); savePatFromInput(); }
+    });
+    q("#lockPatChange").addEventListener("click", () => {
+      patEditing = true;
+      renderPatState();
+      q("#lockPat").focus();
+    });
+    q("#lockPatCancel").addEventListener("click", () => {
+      patEditing = false;
+      q("#lockPat").value = "";
+      renderPatState();
+    });
+    q("#lockPatDelete").addEventListener("click", () => {
+      clearStoredPat();
+      patEditing = false;
+      q("#lockPat").value = "";
+      renderPatState();
+    });
+
+    q("#lockCopyBtn").addEventListener("click", async () => {
+      const text = locksJsonText();
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        ta.remove();
+      }
+      setResult("info", ok ? "locks.json 내용을 클립보드에 복사했습니다." : "복사에 실패했습니다. 다운로드를 사용해 주세요.");
+    });
+    q("#lockDownloadBtn").addEventListener("click", () => {
+      const blob = new Blob([locksJsonText()], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "locks.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    q("#lockDeployBtn").addEventListener("click", async () => {
+      if (!instructorUnlocked) return;
+      const typed = q("#lockPat").value.trim();
+      if (typed) savePatFromInput();
+      const pat = getStoredPat();
+      if (!pat) { setResult("error", "GitHub 토큰이 없습니다. Fine-grained PAT를 입력해 주세요."); return; }
+      const btn = q("#lockDeployBtn");
+      btn.disabled = true;
+      setResult("info", "GitHub에 저장하는 중…");
+      const api = "https://api.github.com/repos/" + GH_REPO + "/contents/" + GH_LOCKS_PATH;
+      const headers = { "Authorization": "Bearer " + pat, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+      const target = buildLocksObject();
+      try {
+        const g = await fetch(api + "?ref=main", { headers, cache: "no-store" });
+        let sha = null;
+        if (g.ok) sha = (await g.json()).sha;
+        else if (g.status !== 404) throw { status: g.status };
+        const body = {
+          message: "chore(portal): 세션 잠금 상태 업데이트 (강사 패널)",
+          content: utf8ToBase64(JSON.stringify(target, null, 2) + "\n"),
+          branch: "main"
+        };
+        if (sha) body.sha = sha;
+        const p = await fetch(api, {
+          method: "PUT",
+          headers: Object.assign({ "Content-Type": "application/json" }, headers),
+          body: JSON.stringify(body)
+        });
+        if (!p.ok) throw { status: p.status };
+        LOCK_IDS.forEach(did => { PUBLISHED[did] = target.sessions[did]; });
+        LOCKS_UPDATED_AT = target.updatedAt;
+        try { localStorage.removeItem(LOCK_DRAFT_KEY); } catch (e) {}
+        applyLockStatuses();
+        renderList();
+        renderDraftState();
+        setResult("success", 'GitHub 반영 완료! 약 30초 뒤 GitHub Pages에 자동 배포됩니다. <a href="' + GH_ACTIONS_URL + '" target="_blank" rel="noopener">배포 진행 상황 보기 (GitHub Actions)</a>');
+      } catch (e) {
+        const st = e && e.status;
+        let m;
+        if (st === 401) m = "토큰 인증 실패 (401): 토큰이 잘못되었거나 만료되었습니다. 토큰을 다시 확인해 주세요.";
+        else if (st === 403) m = "토큰 권한 오류 (403): 이 저장소의 Contents: Read and write 권한이 있는 Fine-grained PAT인지 확인해 주세요.";
+        else if (st === 404) m = "저장소 또는 파일을 찾을 수 없습니다 (404): 토큰의 저장소 접근 권한을 확인해 주세요.";
+        else if (st === 409 || st === 422) m = "충돌이 발생했습니다 (" + st + "): 다른 변경이 먼저 반영되었습니다. 잠시 후 다시 시도해 주세요.";
+        else if (st) m = "GitHub 저장에 실패했습니다 (" + st + "). 잠시 후 다시 시도해 주세요.";
+        else m = "네트워크 오류로 GitHub에 연결하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.";
+        setResult("error", esc(m));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    setTimeout(() => { const c = lockPanelBg && lockPanelBg.querySelector(".drawer-close"); if (c) c.focus(); }, 30);
   }
 
   renderInstructorBadge();
