@@ -278,7 +278,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 48,
+      "slidesCount": 45,
       "filesCount": 18,
       "modules": [
         {
@@ -328,20 +328,20 @@
           "label": "이중 리뷰 · 권한 위반 판정",
           "time": "15:30~16:30",
           "startIdx": 34,
-          "count": 6
+          "count": 3
         },
         {
           "id": "",
           "label": "Git · PR · CI · Azure OIDC 직접 실행",
           "time": "16:30~17:30",
-          "startIdx": 40,
+          "startIdx": 37,
           "count": 5
         },
         {
           "id": "",
           "label": "규칙 쇼케이스 · Linear 마감",
           "time": "17:30~18:30",
-          "startIdx": 45,
+          "startIdx": 42,
           "count": 3
         }
       ],

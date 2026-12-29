@@ -1560,6 +1560,13 @@ const IW_PITFALLS = [
   { tab: "자유 문자열 분류", title: "라우팅 · 우선순위 필드에 일반 str 사용", file: "schemas.py", bad: "intent: str", good: "intent: IntentEnum", tip: "Constrained Decoding이 Enum/Literal 집합 밖의 토큰 생성을 차단합니다." }
 ];
 
+const IW_DUAL_REVIEW = [
+  { tab: "비밀키 노출", title: "비밀키가 코드에 그대로 적혀 있고 사내 문서가 걸러지지 않음", verdict: "수용", reason: "비밀키 금지와 PUBLIC_CS 전용 규칙 위반이라 바로 고쳐야 합니다." },
+  { tab: "빈 입력", title: "빈 입력일 때 처리가 없음", verdict: "수정 후 수용", reason: "오류로 멈추는 대신 안전하게 거절하고 안내하게 보완합니다." },
+  { tab: "항목명 변경", title: "고정 한글 항목명을 영어로 바꾸라는 제안", verdict: "반박", reason: "정책서 출력 양식이 고정 한글이라 바꾸면 양식이 깨집니다." }
+];
+const IW_DUAL_VERDICTS = ["수용", "수정 후 수용", "반박"];
+
 function iwIcon(key, alt) {
   const src = ICONS[key] || ICONS.foundry || "";
   return src ? '<img class="iw-ico" src="' + src + '" alt="' + esc(alt || "") + '">' : "";
@@ -3202,6 +3209,37 @@ function renderInteractiveWidget(widgetId, compact) {
       + '</div></div></div>';
   }
 
+  if (widgetId === "dual-review-flow") {
+    const f = IW_DUAL_REVIEW[0];
+    const pipeLink = label => '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>' + label + '</small></div>';
+    return '<div class="' + cls + '" data-iw-id="dual-review-flow">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 06", "DUAL REVIEW · 판정 연습", '<span class="iw-meta" data-iw-el="drcount">판정 0/3</span>')
+      + '<div class="iw-split iw-split-so">'
+      + '<div class="iw-stage"><div class="iw-pipe">'
+      + '<div class="iw-pipe-node">' + iwIcon("copilot", "AI 1차 리뷰") + '<span class="iw-pipe-txt"><b>AI 1차 리뷰</b><small>결함 샘플에서 지적 추리기</small></span><em>01</em></div>'
+      + pipeLink("지적 목록")
+      + '<div class="iw-pipe-node is-focus">' + iwIcon("check", "사람 판정") + '<span class="iw-pipe-txt"><b>사람 판정</b><small>수용 · 수정 후 수용 · 반박 고르기</small></span><em>02</em></div>'
+      + pipeLink("판정 + 이유 한 줄")
+      + '<div class="iw-pipe-node">' + iwIcon("linear", "기록과 규칙") + '<span class="iw-pipe-txt"><b>기록과 규칙</b><small>MSA-2 코멘트 + 규칙 한 줄 환류</small></span><em>03</em></div>'
+      + '</div></div>'
+      + '<aside class="iw-dark">'
+      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file">판정 연습 · 하위 티켓 MSA-2</span>'
+      + '<button type="button" class="iw-copy" data-iw-action="drcopy" aria-label="판정 공식 복사">' + IW_COPY_SVG + '<span data-iw-el="copylbl">공식 복사</span></button></div>'
+      + '<div class="iw-pit-tabs iw-dr-tabs" role="tablist" aria-label="AI 지적 3건">'
+      + IW_DUAL_REVIEW.map((d, i) => '<button type="button" class="iw-pit-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="drfind" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '</div>'
+      + '<div class="iw-dark-body">'
+      + '<div class="iw-dark-title iw-dark-title-sm"><small data-iw-field="drkicker">지적 1/3 · 판정을 골라 보세요</small><b data-iw-field="drtitle">' + esc(f.title) + '</b></div>'
+      + '<div class="iw-dr-verdicts" role="group" aria-label="판정 고르기">'
+      + IW_DUAL_VERDICTS.map(v => '<button type="button" class="iw-dr-btn" aria-pressed="false" data-iw-action="drverdict" data-iw-val="' + esc(v) + '">' + esc(v) + '</button>').join("")
+      + '</div>'
+      + '<div class="iw-dr-feedback" data-iw-el="drfeedback" aria-live="polite">AI 지적을 그대로 믿지 말고, 내 규칙 기준으로 판정을 골라 보세요.</div>'
+      + '<div class="iw-dark-tip">판정 공식: [수용 / 수정 후 수용 / 반박] + 이유 한 줄. 실습에서는 AI가 초안을 만들고 사람은 판정만 고릅니다.</div>'
+      + '</div></aside>'
+      + '</div></div></div>';
+  }
+
   if (widgetId === "structured-output-flow") {
     const f = IW_PITFALLS[0];
     return '<div class="' + cls + '" data-iw-id="structured-output-flow">'
@@ -3358,6 +3396,57 @@ function bindInteractiveWidgets(scope) {
           replay(widget);
         });
       });
+
+    } else if (id === "dual-review-flow") {
+      let cur = 0;
+      const picked = [null, null, null];
+      const tabs = Array.from(widget.querySelectorAll('[data-iw-action="drfind"]'));
+      const btns = Array.from(widget.querySelectorAll('[data-iw-action="drverdict"]'));
+      const feedback = widget.querySelector('[data-iw-el="drfeedback"]');
+      const counter = widget.querySelector('[data-iw-el="drcount"]');
+      const renderDr = () => {
+        const d = IW_DUAL_REVIEW[cur];
+        setF(widget, "drkicker", "지적 " + (cur + 1) + "/3 · 판정을 골라 보세요");
+        setF(widget, "drtitle", d.title);
+        btns.forEach(b => {
+          const on = picked[cur] === b.dataset.iwVal;
+          b.classList.toggle("is-picked", on);
+          b.classList.toggle("is-correct", on && b.dataset.iwVal === d.verdict);
+          b.classList.toggle("is-wrong", on && b.dataset.iwVal !== d.verdict);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        tabs.forEach((t, i) => t.classList.toggle("is-done", picked[i] !== null));
+        if (counter) counter.textContent = "판정 " + picked.filter(Boolean).length + "/3";
+        if (feedback) {
+          feedback.textContent = picked[cur] === null
+            ? "AI 지적을 그대로 믿지 말고, 내 규칙 기준으로 판정을 골라 보세요."
+            : (picked[cur] === d.verdict
+              ? "맞는 판정입니다. 이유: " + d.reason
+              : "다시 생각해 보세요. 이 지적은 '" + d.verdict + "'이 맞습니다. 이유: " + d.reason);
+        }
+      };
+      tabs.forEach((btn, i) => {
+        btn.addEventListener("click", () => { cur = i; selectIn(widget, "drfind", btn); renderDr(); replay(widget); });
+        btn.addEventListener("keydown", ev => {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault();
+          const next = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[next].focus(); tabs[next].click();
+        });
+      });
+      btns.forEach(btn => btn.addEventListener("click", () => { picked[cur] = btn.dataset.iwVal; renderDr(); }));
+      widget.querySelectorAll('[data-iw-action="drcopy"]').forEach(btn => {
+        btn.addEventListener("click", async () => {
+          let ok = false;
+          try { await navigator.clipboard.writeText("[수용 / 수정 후 수용 / 반박] + 이유 한 줄"); ok = true; } catch (e) { ok = false; }
+          const lbl = btn.querySelector('[data-iw-el="copylbl"]');
+          if (lbl) lbl.textContent = ok ? "복사됨" : "복사 실패";
+          btn.classList.toggle("is-done", ok);
+          clearTimeout(btn._iwT);
+          btn._iwT = setTimeout(() => { if (lbl) lbl.textContent = "공식 복사"; btn.classList.remove("is-done"); }, 1600);
+        });
+      });
+      renderDr();
     } else if (id === "structured-output-flow") {
       widget.querySelectorAll('[data-iw-action="pitfall"]').forEach(btn => {
         btn.addEventListener("click", () => {
