@@ -421,7 +421,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1231/",
-      "slidesCount": 28,
+      "slidesCount": 25,
       "filesCount": 9,
       "modules": [
         {
@@ -429,56 +429,56 @@
           "label": "시작하기",
           "time": "09:30",
           "startIdx": 0,
-          "count": 4
+          "count": 3
         },
         {
           "id": "",
-          "label": "Foundry 아키텍처",
+          "label": "프로젝트 만들기",
           "time": "09:30~10:30",
-          "startIdx": 4,
-          "count": 4
+          "startIdx": 3,
+          "count": 3
         },
         {
           "id": "",
-          "label": "모델 배포 · 쿼터",
+          "label": "모델 배포하기",
           "time": "10:30~11:30",
-          "startIdx": 8,
-          "count": 4
+          "startIdx": 6,
+          "count": 3
         },
         {
           "id": "",
-          "label": "SDK 2.x · 인증",
+          "label": "에이전트 만들기",
           "time": "11:30~12:30",
-          "startIdx": 12,
-          "count": 4
+          "startIdx": 9,
+          "count": 3
         },
         {
           "id": "",
-          "label": "프롬프트 · 12/30 규칙 이식",
+          "label": "시험하고 공격하기",
           "time": "13:30~14:30",
-          "startIdx": 16,
+          "startIdx": 12,
           "count": 3
         },
         {
           "id": "",
-          "label": "Structured Output · 승인 분기",
+          "label": "다듬기",
           "time": "14:30~15:30",
-          "startIdx": 19,
+          "startIdx": 15,
           "count": 3
         },
         {
           "id": "",
-          "label": "업무 챗봇 · 노코드 공격 테스트",
-          "time": "15:30~17:30",
-          "startIdx": 22,
+          "label": "로컬에서 호출하기",
+          "time": "15:30~16:30",
+          "startIdx": 18,
           "count": 3
         },
         {
           "id": "",
-          "label": "회고 · 트러블슈팅",
-          "time": "17:30~18:30",
-          "startIdx": 25,
-          "count": 3
+          "label": "마무리",
+          "time": "16:30~17:30",
+          "startIdx": 21,
+          "count": 4
         }
       ]
     },
