@@ -3806,3 +3806,33 @@ button.circ-node:not(.is-active){opacity:.45}
 .circ-bottom{left:50%;bottom:14.7%;transform:translate(-50%,50%);flex-direction:column;gap:10px}
 .circ-right{right:14.7%;top:50%;transform:translate(50%,-50%)}
 .circ-left-node{left:14.7%;top:50%;transform:translate(-50%,-50%);flex-direction:row-reverse}
+
+/* cicd-gate: sankey flow, achromatic */
+.ci-stage{gap:20px}
+.ci-flow{display:flex;align-items:center;gap:10px}
+.ci-src{display:flex;flex-direction:column;justify-content:space-around;align-self:stretch;min-width:170px;padding:18px 0}
+.ci-src b{display:block;font-size:24px;font-weight:800;color:#262A34}
+.ci-src small{font-size:13px;color:#525866}
+.ci-sankey{flex:1.4;height:230px;min-width:140px}
+.ci-exit{flex:0.8;height:230px;min-width:80px}
+.ci-gate{display:flex;flex-direction:column;align-items:center;gap:8px;background:#262A34;color:#FFFFFF;border-radius:12px;padding:40px 28px;font-size:20px;text-align:center;flex:none}
+.ci-gate small{font-size:13px;color:#E4E4E7}
+.ci-logo{width:64px;height:64px}
+.ci-gate .ci-logo{background:#FFFFFF;border-radius:12px;padding:8px;box-sizing:border-box}
+.ci-dest{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;flex:none;min-width:150px}
+.ci-dest b{font-size:20px;color:#262A34}
+.ci-dest small{font-size:13px;color:#525866}
+.ci-main{font-family:ui-monospace,monospace;font-size:26px;font-weight:800;color:#262A34}
+.ci-bottom{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:stretch}
+.ci-cards{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.ci-card{display:flex;align-items:center;gap:16px;text-align:left;background:#F4F4F5;border:0;border-radius:12px;padding:16px 20px;cursor:pointer;font:inherit;color:#262A34}
+.ci-card:hover{background:#E4E4E7}
+.ci-card.is-active{background:#262A34;color:#FFFFFF}
+.ci-card:focus-visible{outline:3px solid #262A34;outline-offset:2px}
+.ci-card-k{font-size:28px;font-weight:800;letter-spacing:-0.02em}
+.ci-card-t{font-size:18px;font-weight:700}
+.ci-detail{display:flex;flex-direction:column;justify-content:center;gap:6px;background:#F4F4F5;border-radius:12px;padding:18px 22px;font-size:15px;line-height:1.55;color:#3F4451}
+.ci-detail b{font-size:18px;color:#262A34}
+.ci-tip{font-size:13px;color:#525866}
+
+.ci-dest .ci-logo{width:84px;height:84px}

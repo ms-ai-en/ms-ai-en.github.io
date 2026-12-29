@@ -3346,25 +3346,29 @@ function renderInteractiveWidget(widgetId, compact) {
 
   if (widgetId === "cicd-gate") {
     const f = IW_CICD[0];
+    const bands = [[6,26],[42,58],[74,88],[104,118],[134,150],[164,182]].map((b,i) => {
+      const y1=b[0], y2=b[1], g1=84+i*4, g2=88+i*4;
+      return '<path d="M0 ' + y1 + ' C 120 ' + y1 + ', 170 ' + g1 + ', 300 ' + g1 + ' L300 ' + g2 + ' C 170 ' + g2 + ', 120 ' + y2 + ', 0 ' + y2 + ' Z" fill="url(#ci-sankey)" opacity="' + (0.55+i*0.07) + '"/>';
+    }).join("");
+    const exit = '<path d="M0 86 C 60 84, 110 62, 180 52 L180 138 C 110 128, 60 106, 0 104 Z" fill="url(#ci-sankey)"/>';
     return '<div class="' + cls + '" data-iw-id="cicd-gate">'
       + '<div class="iw-window wf-window">'
       + iwHead("FIG 08", "CI/CD · 검사 게이트와 자동 배포", '<span class="iw-meta" data-iw-el="cicount">CI</span>')
-      + '<div class="wf-stage">'
+      + '<div class="wf-stage ci-stage">'
       + '<div class="wf-big">CI와 CD</div>'
-      + '<div class="wf-funnel">'
-      + '<div class="wf-src"><b>PR 변경</b><small>자동 검사 1차</small><b>머지된 변경</b><small>배포 전 검사 2차</small></div>'
-      + '<svg class="wf-funnel-svg" viewBox="0 0 260 180" preserveAspectRatio="none" aria-hidden="true">'
-      + [8, 28, 48, 68, 88, 112, 132, 152, 172].map((y,i) => '<path d="M0 ' + y + ' C 110 ' + y + ', 150 90, 260 90" fill="none" stroke="' + (i%2 ? '#3F4451' : '#262A34') + '" stroke-width="2.4" opacity="0.75"/>').join("")
-      + [30,70,110,150].map((x,i) => '<circle cx="' + x + '" cy="' + (38+i*34) + '" r="5" fill="#262A34"/>').join("")
-      + '</svg>'
-      + '<div class="wf-gate"><img class="wf-logo" src="./images/logo_githubactions.svg" alt="GitHub Actions 로고"><b>검사 게이트</b><small>실패하면 차단</small></div>'
-      + '<div class="wf-dots" aria-hidden="true">' + '<i></i>'.repeat(7) + '</div>'
-      + '<div class="wf-dest"><span class="wf-main">main</span><img class="wf-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고"><b>앱 배포</b><small>/health 200 확인</small></div>'
+      + '<div class="ci-flow">'
+      + '<div class="ci-src"><div><b>PR 변경</b><small>자동 검사 1차</small></div><div><b>머지된 변경</b><small>배포 전 검사 2차</small></div></div>'
+      + '<svg class="ci-sankey" viewBox="0 0 300 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ci-sankey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D7DAE1"/><stop offset="0.6" stop-color="#9BA1AF"/><stop offset="1" stop-color="#525866"/></linearGradient></defs>' + bands + '</svg>'
+      + '<div class="ci-gate"><img class="ci-logo" src="./images/logo_githubactions.svg" alt="GitHub Actions 로고"><b>검사 게이트</b><small>실패하면 차단</small></div>'
+      + '<svg class="ci-exit" viewBox="0 0 180 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ci-sankey2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#525866"/><stop offset="1" stop-color="#C9CDD6"/></linearGradient></defs>' + exit.replace('ci-sankey','ci-sankey2') + '</svg>'
+      + '<div class="ci-dest"><span class="ci-main">main</span><img class="ci-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고"><b>앱 배포</b><small>/health 200 확인</small></div>'
       + '</div>'
-      + '<div class="iw-pit-tabs wf-tabs" role="tablist" aria-label="CI와 CD">'
-      + IW_CICD.map((d, i) => '<button type="button" class="iw-pit-tab wf-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="citab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '<div class="ci-bottom">'
+      + '<div class="ci-cards" role="tablist" aria-label="CI와 CD">'
+      + IW_CICD.map((d, i) => '<button type="button" class="ci-card' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="citab" data-iw-val="' + i + '"><span class="ci-card-k">' + (i === 0 ? "CI" : "CD") + '</span><span class="ci-card-t">' + esc(d.tab.split("· ")[1] || d.tab) + '</span></button>').join("")
       + '</div>'
-      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="cititle">' + esc(f.title) + '</b><span data-iw-field="cibody">' + esc(f.body) + '</span><span class="wf-tip" data-iw-field="citip">' + esc(f.tip) + '</span></div>'
+      + '<div class="ci-detail" aria-live="polite"><b data-iw-field="cititle">' + esc(f.title) + '</b><span data-iw-field="cibody">' + esc(f.body) + '</span><span class="ci-tip" data-iw-field="citip">' + esc(f.tip) + '</span></div>'
+      + '</div>'
       + '</div></div></div>';
   }
 
