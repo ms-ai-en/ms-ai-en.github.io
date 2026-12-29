@@ -588,6 +588,43 @@ function renderSlideHtml(entry) {
     `;
   }
 
+  if (s.layout === "ticket-decompose") {
+    const main = s.main || {};
+    const subs = s.subs || [];
+    const principles = s.principles || [];
+    const subHtml = subs.map(sub => `
+      <div class="tkd-sub" tabindex="0">
+        <div class="tkd-sub-head" data-tkd-part="scope">
+          <span class="tkd-id">${esc(sub.id)} · ${esc(sub.status)}</span>
+          <strong>${esc(sub.title)}</strong>
+        </div>
+        ${(sub.rows || []).map(r => `
+        <div class="tkd-row" data-tkd-part="${esc(r.key)}">
+          <span class="tkd-row-label">${esc(r.label)}</span>
+          <span class="tkd-row-text">${enrich(r.text)}</span>
+        </div>`).join("")}
+      </div>`).join("");
+    const principleHtml = principles.map(pr => `
+      <div class="tkd-principle" data-tkd-target="${esc(pr.target)}" tabindex="0">
+        <div class="tkd-principle-tag">${esc(pr.tag)}</div>
+        <strong>${esc(pr.title)}</strong>
+        <div class="tkd-bad">${enrich(pr.bad)}</div>
+        <div class="tkd-good">${enrich(pr.good)}</div>
+      </div>`).join("");
+    return `
+      <div class="slide ly-tkd">
+        <div class="ly-tkd-head"><h1>${esc(s.title)}</h1><p>${esc(s.subtitle)}</p></div>
+        <div class="tkd-main">
+          <span class="tkd-id">${esc(main.id)} · ${esc(main.status)}</span>
+          <strong>${esc(main.title)}</strong>
+          <span class="tkd-main-meta">${esc(main.meta)}</span>
+        </div>
+        <svg class="tkd-split" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0 C500 18,250 16,250 34 L750 34 C750 16,500 18,500 0Z" fill="#2563EB" opacity="0.28"/></svg>
+        <div class="tkd-subs">${subHtml}</div>
+        <div class="tkd-principles">${principleHtml}</div>
+      </div>`;
+  }
+
   if (s.layout === "ticket-spotlight") {
     const isMd = s.mode === "markdown";
     const steps = s.principles || [];
