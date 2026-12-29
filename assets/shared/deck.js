@@ -518,6 +518,7 @@ function renderSlideHtml(entry) {
         <div class="sw-tag">${esc(c.tag || "")}</div>
         <div class="sw-t">${esc(c.t || "")}</div>
         <div class="sw-d">${enrich(c.d || "")}</div>
+        ${(c.rows || []).map(r => `<div class="sc-row"><span class="sc-row-k">${esc(r[0] || "")}</span><span class="sc-row-v">${enrich(r[1] || "")}</span></div>`).join("")}
         ${c.example ? `<div class="sc-example">${esc(c.example)}</div>` : ""}
       </div>`).join("");
     return `
@@ -528,6 +529,63 @@ function renderSlideHtml(entry) {
         </div>
         <div class="sc-grid">${cards}</div>
         ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "호출 테스트")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>`;
+  }
+
+  if (s.layout === "exec-loop") {
+    const nodes = s.loop_nodes || [];
+    const nodeHtml = nodes.map((n, i) => `
+      ${i > 0 ? `<span class="loop-arrow" aria-hidden="true">→</span>` : ""}
+      <button type="button" class="loop-node${i === 0 ? " active" : ""}" data-loop-idx="${i}" aria-pressed="${i === 0 ? "true" : "false"}">
+        <span class="loop-node-tag">${esc(n.tag || "")}</span>
+        <span class="loop-node-t">${esc(n.t || "")}</span>
+        ${(n.chips || []).length ? `<span class="loop-chips">${n.chips.map(ch => `<span class="loop-chip">${esc(ch)}</span>`).join("")}</span>` : ""}
+      </button>`).join("");
+    const first = nodes[0] || {};
+    return `
+      <div class="slide ly-sw ly-loop">
+        <div class="ly-sw-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="loop-flow" role="group" aria-label="${esc(s.title)}">${nodeHtml}</div>
+        <div class="loop-detail" aria-live="polite">
+          <div class="loop-detail-main">
+            <div class="loop-detail-tag" data-loop-el="tag">${esc(first.tag || "")}</div>
+            <div class="loop-detail-t" data-loop-el="t">${esc(first.t || "")}</div>
+            <p class="loop-detail-d" data-loop-el="d">${enrich(first.d || "")}</p>
+          </div>
+          <div class="loop-detail-side">
+            <div class="loop-kv"><span>사람의 역할</span><strong data-loop-el="role">${esc(first.role || "")}</strong></div>
+            <div class="loop-kv"><span>산출물</span><strong data-loop-el="output">${esc(first.output || "")}</strong></div>
+          </div>
+        </div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "실행 루프")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>`;
+  }
+
+  if (s.layout === "check-cards") {
+    const cards = (s.checks_list || []).map((c, i) => `
+      <div class="chk-card${c.dark ? " is-dark" : ""}" tabindex="0">
+        <div class="chk-top"><span class="chk-num">0${i + 1}</span><span class="sw-tag">${esc(c.tag || "")}</span></div>
+        <div class="chk-t">${esc(c.t || "")}</div>
+        <div class="chk-d">${enrich(c.d || "")}</div>
+        ${c.bad ? `<div class="chk-row is-bad"><span>놓치기 쉬운 실수</span><strong>${enrich(c.bad)}</strong></div>` : ""}
+        ${c.good ? `<div class="chk-row is-good"><span>확인 기준</span><strong>${enrich(c.good)}</strong></div>` : ""}
+      </div>`).join("");
+    const pb = s.prompt_box;
+    return `
+      <div class="slide ly-sw ly-check">
+        <div class="ly-sw-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="chk-grid" style="grid-template-columns:repeat(${s.cols || 2},1fr)">${cards}</div>
+        ${pb ? `<div class="chk-prompt">
+          <div class="chk-prompt-head"><span>${esc(pb.label || "프롬프트")}</span><button class="pr-copy-btn" type="button" data-copy-prompt="${esc(pb.text || "")}">복사하기</button></div>
+          <div class="chk-prompt-txt">${esc(pb.text || "")}</div>
+        </div>` : ""}
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "기준")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
       </div>`;
   }
 
@@ -1372,6 +1430,7 @@ function renderSlideHtml(entry) {
       return {
         t: item.t || "",
         d: item.d || "",
+        time: item.time || "",
         prompt: item.prompt || "",
         prompt_label: item.prompt_label || "프롬프트",
         prompts: Array.isArray(item.prompts) ? item.prompts : null,
@@ -1381,6 +1440,12 @@ function renderSlideHtml(entry) {
       };
     });
     const hasMultiScreens = normSteps.some(st => (st.img && st.img !== normSteps[0].img) || (st.widget !== normSteps[0].widget));
+    const noStageImage = !s.lab_img && normSteps.every(st => !st.img && !st.widget);
+    const overviewHtml = noStageImage ? `<div class="pr-overview">
+              <div class="pr-overview-t">${esc(s.overview_title || "실습 단계 한눈에")}</div>
+              ${normSteps.map((stp, i) => `<div class="pr-ov-row${i === 0 ? " active" : ""}" data-ov-idx="${i}"><span class="pr-ov-num">0${i + 1}</span><span class="pr-ov-t">${esc(stp.t)}</span>${stp.time ? `<span class="pr-ov-time">${esc(stp.time)}</span>` : ""}</div>`).join("")}
+              ${s.done_criteria ? `<div class="pr-ov-done"><span>완료 기준</span><strong>${enrich(s.done_criteria)}</strong></div>` : ""}
+            </div>` : "";
     const first = normSteps[0] || { t: s.title, d: "", img: s.lab_img, widget: s.lab_widget || "", cap: s.lab_cap || "" };
     const totalSt = normSteps.length || 1;
     return `
@@ -1443,8 +1508,8 @@ function renderSlideHtml(entry) {
               </div>
               ${is1230Session() ? "" : `<span class="pr-stage-hint" id="prStageHint">${first.widget ? (first.widget.startsWith("code:") ? "탭 전환 · 코드 복사 가능" : "항목 클릭 시 상태 전환") : "이미지 클릭 시 확대"}</span>`}
             </div>
-            <div class="pr-img-wrap${first.widget ? " is-widget" : ""}" id="prStageWrap">
-              ${first.widget ? renderInteractiveWidget(first.widget, true) : `<img id="prMainImg" loading="lazy" src="${IMGS[first.img] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`}
+            <div class="pr-img-wrap${first.widget || noStageImage ? " is-widget" : ""}" id="prStageWrap">
+              ${noStageImage ? overviewHtml : (first.widget ? renderInteractiveWidget(first.widget, true) : `<img id="prMainImg" loading="lazy" src="${IMGS[first.img] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`)}
             </div>
           </div>
         </div>
@@ -3598,6 +3663,40 @@ function bindGlossaryTerms(root) {
 function bindSlide() {
   bindInteractiveWidgets(document.getElementById('slideWrap'));
   const curSlide = FLAT[st.idx] && FLAT[st.idx].slide;
+  if (curSlide && curSlide.layout === "exec-loop") {
+    const nodes = Array.from(document.querySelectorAll(".ly-loop .loop-node[data-loop-idx]"));
+    const data = curSlide.loop_nodes || [];
+    const setEl = (key, val, html) => {
+      const el = document.querySelector(`.ly-loop [data-loop-el="${key}"]`);
+      if (!el) return;
+      if (html) el.innerHTML = enrich(val || ""); else el.textContent = val || "";
+    };
+    const activateLoop = (i) => {
+      const n = data[i];
+      if (!n) return;
+      nodes.forEach((b, idx) => {
+        b.classList.toggle("active", idx === i);
+        b.classList.toggle("is-done", idx < i);
+        b.setAttribute("aria-pressed", idx === i ? "true" : "false");
+      });
+      setEl("tag", n.tag); setEl("t", n.t); setEl("d", n.d, true);
+      setEl("role", n.role); setEl("output", n.output);
+    };
+    nodes.forEach(b => {
+      const i = Number(b.dataset.loopIdx);
+      b.addEventListener("click", () => activateLoop(i));
+      b.addEventListener("mouseenter", () => activateLoop(i));
+      b.addEventListener("focus", () => activateLoop(i));
+    });
+  }
+  document.querySelectorAll("[data-copy-prompt]").forEach(btn => {
+    if (btn.dataset.copyBound === "1") return;
+    btn.dataset.copyBound = "1";
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      copyText(btn.getAttribute("data-copy-prompt") || "", btn);
+    });
+  });
   if (curSlide && curSlide.layout === "ticket-spotlight") {
     const segs = Array.from(document.querySelectorAll(".ly-tksp .ps-seg[data-step-idx]"));
     const cards = Array.from(document.querySelectorAll(".ly-tksp .tksp-card[data-tksp-card]"));
@@ -3666,7 +3765,13 @@ function bindSlide() {
         const hintEl = document.getElementById("prStageHint");
         const capEl = document.getElementById("prMainCap");
         const badgeEl = document.getElementById("prStageBadge");
-        if (wrapEl) {
+        const ovRows = wrapEl ? wrapEl.querySelectorAll(".pr-ov-row[data-ov-idx]") : [];
+        if (ovRows.length) {
+          ovRows.forEach((row, idx) => {
+            row.classList.toggle("active", idx === i);
+            row.classList.toggle("is-done", idx < i);
+          });
+        } else if (wrapEl) {
           if (target.widget) {
             wrapEl.classList.add("is-widget");
             wrapEl.innerHTML = renderInteractiveWidget(target.widget, true);
