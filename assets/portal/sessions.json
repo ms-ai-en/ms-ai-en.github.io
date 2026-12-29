@@ -278,7 +278,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 48,
+      "slidesCount": 47,
       "filesCount": 18,
       "modules": [
         {
@@ -307,41 +307,41 @@
           "label": "지시 파일 · 권한 경계 설계",
           "time": "11:30~12:30",
           "startIdx": 14,
-          "count": 7
+          "count": 6
         },
         {
           "id": "",
           "label": "SKILL.md · 권한 승인 분기",
           "time": "13:30~14:30",
-          "startIdx": 21,
+          "startIdx": 20,
           "count": 7
         },
         {
           "id": "",
           "label": "Plan · Agent 실행 & 경계 검증",
           "time": "14:30~15:30",
-          "startIdx": 28,
+          "startIdx": 27,
           "count": 6
         },
         {
           "id": "",
           "label": "이중 리뷰 · 권한 위반 판정",
           "time": "15:30~16:30",
-          "startIdx": 34,
+          "startIdx": 33,
           "count": 6
         },
         {
           "id": "",
           "label": "Git · PR · CI · Azure OIDC 직접 실행",
           "time": "16:30~17:30",
-          "startIdx": 40,
+          "startIdx": 39,
           "count": 5
         },
         {
           "id": "",
           "label": "규칙 쇼케이스 · Linear 마감",
           "time": "17:30~18:30",
-          "startIdx": 45,
+          "startIdx": 44,
           "count": 3
         }
       ],

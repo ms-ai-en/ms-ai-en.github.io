@@ -3471,3 +3471,7 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-tkd:has(.tkd-principle[data-tkd-target="forbidden"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="forbidden"]{background:#E4E4E7}
 .ly-tkd:has(.tkd-principle:is(:hover,:focus-visible)) .tkd-principle:not(:hover):not(:focus-visible){opacity:.55}
 .tkd-principle{transition:opacity .25s var(--ease)}
+
+.ly-tkd:has(.tkd-principle[data-tkd-target="boundary"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part^="boundary"],
+.ly-tkd:has(.tkd-principle[data-tkd-target="commands"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="commands"],
+.ly-tkd:has(.tkd-principle[data-tkd-target="gate"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="gate"]{background:#E4E4E7}
