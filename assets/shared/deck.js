@@ -3236,63 +3236,74 @@ function renderInteractiveWidget(widgetId, compact) {
       + '</div></div></div>';
   }
 
+
+  const circDiagram = (nodes, centerTitle, centerItems, action) => {
+    const pos = ["top", "right", "bottom", "left-node"];
+    const arcs = [0, 1, 2, 3].map(i => {
+      const a0 = -90 + i * 90 + 14, a1 = -90 + (i + 1) * 90 - 14;
+      const r = 212, cx = 300, cy = 300;
+      const p = a => (cx + r * Math.cos(a * Math.PI / 180)).toFixed(1) + " " + (cy + r * Math.sin(a * Math.PI / 180)).toFixed(1);
+      return '<path d="M' + p(a0) + ' A' + r + ' ' + r + ' 0 0 1 ' + p(a1) + '" fill="none" stroke="#8A90A0" stroke-width="1.6" stroke-linecap="round" opacity="' + (0.45 + i * 0.16) + '"/>';
+    }).join("");
+    return '<div class="circ-wrap">'
+      + '<svg class="circ-svg" viewBox="0 0 600 600" aria-hidden="true">'
+      + '<circle cx="300" cy="300" r="212" fill="none" stroke="#E4E4E7" stroke-width="1.4"/>'
+      + '<circle cx="300" cy="300" r="172" fill="#F4F4F5"/>'
+      + arcs + '</svg>'
+      + '<div class="circ-center"><div class="circ-center-t">' + centerTitle + '</div>'
+      + centerItems.map(x => '<div class="circ-center-i">' + esc(x) + '</div>').join("") + '</div>'
+      + nodes.map((n, i) => {
+          const inner = '<span class="circ-dot"></span><span class="circ-label">' + esc(n) + '</span>';
+          return action
+            ? '<button type="button" class="circ-node circ-' + pos[i] + (i === 1 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 1 ? "true" : "false") + '" data-iw-action="' + action + '" data-iw-val="' + i + '">' + inner + '</button>'
+            : '<div class="circ-node circ-' + pos[i] + '">' + inner + '</div>';
+        }).join("")
+      + '</div>';
+  };
+
   if (widgetId === "dual-review-flow") {
     const f = IW_DUAL_REVIEW[0];
-    const pipeLink = label => '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>' + label + '</small></div>';
     return '<div class="' + cls + '" data-iw-id="dual-review-flow">'
-      + '<div class="iw-window">'
-      + iwHead("FIG 06", "DUAL REVIEW · 판정 연습", '<span class="iw-meta" data-iw-el="drcount">판정 0/3</span>')
-      + '<div class="iw-split iw-split-so">'
-      + '<div class="iw-stage"><div class="iw-pipe">'
-      + '<div class="iw-pipe-node">' + iwIcon("copilot", "AI 1차 리뷰") + '<span class="iw-pipe-txt"><b>AI 1차 리뷰</b><small>결함 샘플에서 지적 추리기</small></span><em>01</em></div>'
-      + pipeLink("지적 목록")
-      + '<div class="iw-pipe-node is-focus">' + iwIcon("check", "사람 판정") + '<span class="iw-pipe-txt"><b>사람 판정</b><small>수용 · 수정 후 수용 · 반박 고르기</small></span><em>02</em></div>'
-      + pipeLink("판정 + 이유 한 줄")
-      + '<div class="iw-pipe-node">' + iwIcon("linear", "기록과 규칙") + '<span class="iw-pipe-txt"><b>기록과 규칙</b><small>MSA-2 코멘트 + 규칙 한 줄 환류</small></span><em>03</em></div>'
+      + '<div class="iw-window circ-window"><div class="circ-stage">'
+      + '<div class="circ-left">'
+      + '<div class="circ-title">이중 리뷰</div>'
+      + '<div class="circ-desc">AI가 훑고, 사람이 고르고,<br>기록으로 굳힙니다.</div>'
+      + '<div class="circ-panel">'
+      + '<div class="circ-panel-head"><span>판정 연습 · 하위 티켓 MSA-2</span><span data-iw-el="drcount">판정 0/3</span>'
+      + '<button type="button" class="circ-copy" data-iw-action="drcopy" aria-label="판정 공식 복사">' + IW_COPY_SVG + '<span data-iw-el="copylbl">공식 복사</span></button></div>'
+      + '<div class="circ-tabs" role="tablist" aria-label="AI 지적 3건">'
+      + IW_DUAL_REVIEW.map((d, i) => '<button type="button" class="circ-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="drfind" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '</div>'
+      + '<div class="circ-kicker" data-iw-field="drkicker">지적 1/3 · 판정을 골라 보세요</div>'
+      + '<div class="circ-find" data-iw-field="drtitle">' + esc(f.title) + '</div>'
+      + '<div class="circ-verdicts" role="group" aria-label="판정 고르기">'
+      + IW_DUAL_VERDICTS.map(v => '<button type="button" class="circ-btn" aria-pressed="false" data-iw-action="drverdict" data-iw-val="' + esc(v) + '">' + esc(v) + '</button>').join("")
+      + '</div>'
+      + '<div class="circ-feedback" data-iw-el="drfeedback" aria-live="polite">AI 지적을 그대로 믿지 말고, 내 규칙 기준으로 판정을 골라 보세요.</div>'
       + '</div></div>'
-      + '<aside class="iw-dark">'
-      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file">판정 연습 · 하위 티켓 MSA-2</span>'
-      + '<button type="button" class="iw-copy" data-iw-action="drcopy" aria-label="판정 공식 복사">' + IW_COPY_SVG + '<span data-iw-el="copylbl">공식 복사</span></button></div>'
-      + '<div class="iw-pit-tabs iw-dr-tabs" role="tablist" aria-label="AI 지적 3건">'
-      + IW_DUAL_REVIEW.map((d, i) => '<button type="button" class="iw-pit-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="drfind" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
-      + '</div>'
-      + '<div class="iw-dark-body">'
-      + '<div class="iw-dark-title iw-dark-title-sm"><small data-iw-field="drkicker">지적 1/3 · 판정을 골라 보세요</small><b data-iw-field="drtitle">' + esc(f.title) + '</b></div>'
-      + '<div class="iw-dr-verdicts" role="group" aria-label="판정 고르기">'
-      + IW_DUAL_VERDICTS.map(v => '<button type="button" class="iw-dr-btn" aria-pressed="false" data-iw-action="drverdict" data-iw-val="' + esc(v) + '">' + esc(v) + '</button>').join("")
-      + '</div>'
-      + '<div class="iw-dr-feedback" data-iw-el="drfeedback" aria-live="polite">AI 지적을 그대로 믿지 말고, 내 규칙 기준으로 판정을 골라 보세요.</div>'
-      + '<div class="iw-dark-tip">판정 공식: [수용 / 수정 후 수용 / 반박] + 이유 한 줄. 실습에서는 AI가 초안을 만들고 사람은 판정만 고릅니다.</div>'
-      + '</div></aside>'
+      + circDiagram(["AI 1차 리뷰", "사람 판정", "기록과 규칙 환류", "다시 리뷰"],
+          "수용, 수정 후 수용,<br>반박",
+          ["판정마다 이유 한 줄", "AI 초안, 사람 확정", "기록은 티켓 코멘트로"], null)
       + '</div></div></div>';
   }
 
   if (widgetId === "pr-review-flow") {
     const f = IW_PR_TABS[0];
-    const pipeLink = label => '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>' + label + '</small></div>';
     return '<div class="' + cls + '" data-iw-id="pr-review-flow">'
-      + '<div class="iw-window">'
-      + iwHead("FIG 07", "PR REVIEW · 화면 읽는 법", '<span class="iw-meta" data-iw-el="prcount">탭 1/3</span>')
-      + '<div class="iw-split iw-split-so">'
-      + '<div class="iw-stage"><div class="iw-pipe">'
-      + '<div class="iw-pipe-node">' + iwIcon("copilot", "PR 만들기") + '<span class="iw-pipe-txt"><b>PR 만들기</b><small>브랜치와 PR은 AI에게 시키기</small></span><em>01</em></div>'
-      + pipeLink("자동 검사 + AI 리뷰")
-      + '<div class="iw-pipe-node is-focus">' + iwIcon("check", "리뷰 판정") + '<span class="iw-pipe-txt"><b>리뷰 판정</b><small>06 판정을 실제 PR에 재사용</small></span><em>02</em></div>'
-      + pipeLink("초록 체크 + 판정 코멘트")
-      + '<div class="iw-pipe-node">' + iwIcon("github", "머지") + '<span class="iw-pipe-txt"><b>머지</b><small>합치기 버튼만 사람이 클릭</small></span><em>03</em></div>'
+      + '<div class="iw-window circ-window"><div class="circ-stage">'
+      + '<div class="circ-left">'
+      + '<div class="circ-title">PR 화면</div>'
+      + '<div class="circ-desc">세 탭만 보면 됩니다. 다 확인한 뒤에만<br>합치기 버튼을 누릅니다.</div>'
+      + '<div class="circ-panel">'
+      + '<div class="circ-panel-head"><span>PR 화면 · 하위 티켓 MSA-3</span><span data-iw-el="prcount">탭 1/3</span></div>'
+      + '<div class="circ-kicker" data-iw-field="prkicker">' + esc(f.kicker) + '</div>'
+      + '<div class="circ-find" data-iw-field="prtitle">' + esc(f.title) + '</div>'
+      + '<div class="circ-feedback" data-iw-field="prbody">' + esc(f.body) + '</div>'
+      + '<div class="circ-tip" data-iw-field="prtip">' + esc(f.tip) + '</div>'
       + '</div></div>'
-      + '<aside class="iw-dark">'
-      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file">PR 화면 · 하위 티켓 MSA-3</span></div>'
-      + '<div class="iw-pit-tabs iw-dr-tabs" role="tablist" aria-label="PR 화면 탭 3개">'
-      + IW_PR_TABS.map((d, i) => '<button type="button" class="iw-pit-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="prtab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
-      + '</div>'
-      + '<div class="iw-dark-body">'
-      + '<div class="iw-dark-title iw-dark-title-sm"><small data-iw-field="prkicker">' + esc(f.kicker) + '</small><b data-iw-field="prtitle">' + esc(f.title) + '</b></div>'
-      + '<div class="iw-dr-feedback" data-iw-field="prbody">' + esc(f.body) + '</div>'
-      + '<div class="iw-dark-tip" data-iw-field="prtip">' + esc(f.tip) + '</div>'
-      + '<div class="pr-bottom"><div class="pr-bottom-row"><span><b>Files changed</b> 바뀐 파일이 내 범위 안인가</span><span><b>Checks</b> 초록 체크가 떴는가</span><span><b>Conversation</b> 지적마다 판정을 골랐는가</span></div>'
-      + '<div class="pr-bottom-rule">세 탭을 다 확인한 뒤에만 합치기 버튼을 누릅니다. 머지만 사람이 클릭합니다.</div></div>'
-      + '</div></aside>'
+      + circDiagram(["PR 만들기", "Files changed", "Checks", "Conversation"],
+          "머지만<br>사람이 클릭",
+          ["바뀐 파일이 내 범위 안인가", "초록 체크가 떴는가", "지적마다 판정을 골랐는가"], "prtab")
       + '</div></div></div>';
   }
 
@@ -3601,16 +3612,17 @@ function bindInteractiveWidgets(scope) {
     } else if (id === "pr-review-flow") {
       const tabs = Array.from(widget.querySelectorAll('[data-iw-action="prtab"]'));
       const counter = widget.querySelector('[data-iw-el="prcount"]');
+      const prStart = { kicker: "시작 · 브랜치와 PR은 AI에게 시키기", title: "PR을 만들면 검사와 리뷰가 자동으로 붙습니다", body: "오늘 수정한 AGENTS.md와 SKILL.md를 새 브랜치에 커밋하고 PR을 만들게 시킵니다. 그다음 세 탭을 순서대로 확인합니다.", tip: "판단 기준: PR 본문에 하위 티켓 MSA-3 연결이 적혀 있는가." };
       tabs.forEach((btn, i) => {
         btn.addEventListener("click", () => {
-          const d = IW_PR_TABS[i];
+          const d = i === 0 ? prStart : IW_PR_TABS[i - 1];
           if (!d) return;
           selectIn(widget, "prtab", btn);
           setF(widget, "prkicker", d.kicker);
           setF(widget, "prtitle", d.title);
           setF(widget, "prbody", d.body);
           setF(widget, "prtip", d.tip);
-          if (counter) counter.textContent = "탭 " + (i + 1) + "/3";
+          if (counter) counter.textContent = i === 0 ? "시작" : "탭 " + i + "/3";
           replay(widget);
         });
         btn.addEventListener("keydown", ev => {
