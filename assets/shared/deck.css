@@ -2912,6 +2912,7 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
   line-height:1.75 !important;
   color:#3F4451 !important;
   opacity:1;
+  white-space:pre-line;
 }
 
 /* 참고 자료 버튼 아이콘: 패널이 열리면(aria-expanded="true") < 에서 > 로 180도 회전, 닫히면 다시 < */
