@@ -580,7 +580,7 @@ function renderSlideHtml(entry) {
           <h1>${esc(s.title)}</h1>
           <p>${esc(s.subtitle || "")}</p>
         </div>
-        <div class="chk-grid" style="grid-template-columns:repeat(${s.cols || 2},1fr)">${cards}</div>
+        <div class="chk-grid cols-${s.cols || 2}" style="grid-template-columns:repeat(${s.cols || 2},1fr)">${cards}</div>
         ${pb ? `<div class="chk-prompt">
           <div class="chk-prompt-head"><span>${esc(pb.label || "프롬프트")}</span><button class="pr-copy-btn" type="button" data-copy-prompt="${esc(pb.text || "")}">복사하기</button></div>
           <div class="chk-prompt-txt">${esc(pb.text || "")}</div>
