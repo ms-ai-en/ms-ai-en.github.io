@@ -1588,10 +1588,10 @@ const IW_APPSVC = [
   { tab: "배포 전 검사", title: "자동 검사가 실패하면 배포가 멈춥니다", body: "배포 직전에 테스트와 정책 검사를 다시 돌립니다. 실패하면 배포가 그 자리에서 멈추고, 통과한 변경만 앱에 반영됩니다.", tip: "판단 기준: 검사 통과 후에만 배포가 진행되는가." }
 ];
 const IW_AZCLI = [
-  { t: "재현", items: ["명령은 파일로 남음", "같은 환경 다시 만들기", "순서가 고정됨"], d: "포털 클릭 순서는 사람마다 달라지고 다시 만들 수 없습니다. 명령은 파일로 남아 같은 배포 환경을 그대로 재현합니다." },
-  { t: "AI 실행", items: ["AI가 명령을 실행", "결과를 한 줄로 보고", "사람은 승인만"], d: "포털 클릭은 사람이 해야 하지만 az 명령은 AI가 실행합니다. 오늘 강의 목표인 AI에게 일 시키기가 배포까지 이어집니다." },
-  { t: "기록", items: ["무엇을 했는지 증거", "리뷰와 판정 가능", "실패 지점 추적"], d: "포털에서 무엇을 눌렀는지는 증거가 없습니다. 명령과 결과는 채팅과 파일에 남아 리뷰할 수 있습니다." },
-  { t: "권한 검토", items: ["범위를 문장으로 확인", "넓은 권한 실수 방지", "팀 자산으로 공유"], d: "명령으로 쓰면 권한 범위와 조건을 문장으로 검토할 수 있습니다. 스크립트 한 파일이면 팀원 누구나 같은 환경을 만듭니다." }
+  { lt: "클릭은 기록이 없음", ld: "어떤 순서로 눌렀는지 남지 않음", rt: "명령은 파일로 남음", rd: "스크립트 한 파일이 전체 과정" },
+  { lt: "같은 환경을 다시 못 만듦", ld: "사람마다 클릭이 달라짐", rt: "언제든 재현 가능", rd: "같은 명령, 같은 결과" },
+  { lt: "AI에게 시킬 수 없음", ld: "화면을 보고 눌러야 함", rt: "AI가 대신 실행", rd: "프롬프트 한 줄로 전체 배포" },
+  { lt: "권한을 넓게 주기 쉬움", ld: "보이는 대로 클릭", rt: "권한을 검토하고 부여", rd: "범위를 적어 두고 확인" }
 ];
 
 function iwIcon(key, alt) {
@@ -3396,21 +3396,22 @@ function renderInteractiveWidget(widgetId, compact) {
   }
 
   if (widgetId === "az-cli-why") {
-    const f = IW_AZCLI[0];
+    const band = i => '<svg class="az-band" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">'
+      + '<defs><linearGradient id="az-sankey-' + i + '" x1="0" y1="0" x2="1" y2="0">'
+      + '<stop offset="0" stop-color="#D7DAE1"/><stop offset="0.55" stop-color="#9BA1AF"/><stop offset="1" stop-color="#3F4451"/></linearGradient></defs>'
+      + '<path d="M0 15 C 70 15, 130 19.5, 220 20.8 L220 23.2 C 130 24.5, 70 29, 0 29 Z" fill="url(#az-sankey-' + i + ')"/></svg>';
     return '<div class="' + cls + '" data-iw-id="az-cli-why">'
-      + '<div class="iw-window wf-window">'
-      + iwHead("FIG 08", "AZ CLI · 포털이 아니라 명령으로", '<span class="iw-meta" data-iw-el="azcount">이유 1/4</span>')
-      + '<div class="wf-stage">'
-      + '<div class="wf-big">왜 포털이 아니라 az cli인가</div>'
-      + '<div class="wf-sub">포털 클릭은 한 번 하고 사라지지만, 명령은 파일로 남아 AI가 다시 실행합니다. 오늘은 배포까지 AI에게 시키는 날입니다.</div>'
-      + '<div class="wf-flow wf-flow-4" role="tablist" aria-label="az cli를 쓰는 이유">'
-      + IW_AZCLI.map((d, i) => (i ? '<span class="wf-arrow" aria-hidden="true">→</span>' : '')
-        + '<button type="button" class="wf-col' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="azstep" data-iw-val="' + i + '">'
-        + '<span class="wf-num">' + (i + 1) + '</span><span class="wf-col-t">' + esc(d.t) + '</span>'
-        + d.items.map(x => '<span class="wf-item">' + esc(x) + '</span>').join("")
+      + '<div class="iw-window az-window"><div class="az-stage">'
+      + '<div class="az-head"><div class="az-title">왜 az cli인가</div>'
+      + '<div class="az-desc">포털 클릭은 한 번 하고 사라지지만,<br>명령은 파일로 남아 AI가 다시 실행합니다.</div></div>'
+      + '<div class="az-cols-head"><span class="az-ch az-ch-l">포털 클릭</span><span class="az-ch-mid" aria-hidden="true"></span><span class="az-ch az-ch-r">az cli 명령</span></div>'
+      + '<div class="az-rows" role="tablist" aria-label="포털 클릭과 az cli 명령 비교">'
+      + IW_AZCLI.map((d, i) => '<button type="button" class="az-row' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="azstep" data-iw-val="' + i + '">'
+        + '<span class="az-cell az-cell-l"><b>' + esc(d.lt) + '</b><small>' + esc(d.ld) + '</small></span>'
+        + band(i)
+        + '<span class="az-cell az-cell-r"><b>' + esc(d.rt) + '</b><small>' + esc(d.rd) + '</small></span>'
         + '</button>').join("")
       + '</div>'
-      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="aztitle">' + esc(f.t) + '</b><span data-iw-field="azbody">' + esc(f.d) + '</span></div>'
       + '</div></div></div>';
   }
 
@@ -3659,6 +3660,7 @@ function bindInteractiveWidgets(scope) {
           if (!d) return;
           selectIn(widget, conf.action, btn);
           if (id === "workflow-loop") widget.querySelector(".wfl-cols").classList.add("has-pick");
+          if (id === "az-cli-why") widget.querySelector(".az-rows").classList.add("has-pick");
           setF(widget, conf.title, d.title || d.t);
           setF(widget, conf.body, d.body || d.d);
           if (conf.tip) setF(widget, conf.tip, d.tip || "");

@@ -3844,3 +3844,29 @@ button.circ-node:not(.is-active){opacity:.45}
 .as-cards{grid-template-rows:1fr 1fr 1fr}
 .as-cards .ci-card{padding:13px 20px}
 .as-gate .ci-logo{width:88px;height:88px}
+
+/* az-cli-why: Shift Left composition, sankey connectors */
+.iw-hybrid:has(.az-window){background:#FFFFFF;padding:2px 6px}
+.az-window{box-shadow:none;border-radius:0;background:#FFFFFF}
+.az-stage{flex:1;min-height:0;display:flex;flex-direction:column;background:#FFFFFF;color:#262A34;padding:30px 44px 26px}
+.az-head{display:flex;align-items:flex-start;gap:48px}
+.az-title{font-size:88px;line-height:1.02;font-weight:800;letter-spacing:-0.045em;color:#262A34;white-space:nowrap}
+.az-desc{margin-left:auto;padding-top:14px;font-size:22px;line-height:1.45;font-weight:600;letter-spacing:-0.02em;color:#262A34;white-space:nowrap}
+.az-cols-head{display:grid;grid-template-columns:0.55fr 220px 1.45fr;gap:28px;margin-top:46px;padding-bottom:14px;border-bottom:2px solid #E4E4E7}
+.az-ch{font-size:26px;font-weight:800;letter-spacing:-0.03em}
+.az-ch-l{color:#8A90A0}
+.az-ch-r{color:#262A34}
+.az-rows{display:flex;flex-direction:column;flex:1;min-height:0}
+.az-row{flex:1;display:grid;grid-template-columns:0.55fr 220px 1.45fr;gap:28px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid #E4E4E7;padding:10px 12px;margin:0 -12px;cursor:pointer;font:inherit;color:#262A34;border-radius:12px;transition:opacity .2s,background .2s}
+.az-row:last-child{border-bottom:0}
+.az-row:hover{background:#F4F4F5}
+.az-row:focus-visible{outline:3px solid #262A34;outline-offset:2px}
+.az-rows.has-pick .az-row:not(.is-active){opacity:.38}
+.az-cell{display:flex;flex-direction:column;gap:5px;min-width:0}
+.az-cell b{font-size:27px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;white-space:nowrap}
+.az-cell small{font-size:16px;line-height:1.4;white-space:nowrap}
+.az-cell-l b{color:#8A90A0;white-space:normal}
+.az-cell-l small{color:#9BA1AF;white-space:normal}
+.az-cell-r b{color:#262A34}
+.az-cell-r small{color:#525866}
+.az-band{width:220px;height:44px}
