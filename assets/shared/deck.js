@@ -1566,6 +1566,11 @@ const IW_DUAL_REVIEW = [
   { tab: "항목명 변경", title: "고정 한글 항목명을 영어로 바꾸라는 제안", verdict: "반박", reason: "정책서 출력 양식이 고정 한글이라 바꾸면 양식이 깨집니다." }
 ];
 const IW_DUAL_VERDICTS = ["수용", "수정 후 수용", "반박"];
+const IW_PR_TABS = [
+  { tab: "Files changed", kicker: "탭 1/3 · 바뀐 파일 보기", title: "무엇이 바뀌었는지 파일 단위로 확인합니다", body: "오늘 수정한 AGENTS.md와 SKILL.md만 바뀌었는지 봅니다. 모르는 파일이 섞여 있으면 머지하지 말고 AI에게 왜 바뀌었는지 묻습니다.", tip: "판단 기준: 바뀐 파일이 내 작업 범위 안에만 있는가." },
+  { tab: "Checks", kicker: "탭 2/3 · 자동 검사 결과 보기", title: "초록 체크면 통과, 빨간 X면 머지가 막힙니다", body: "PR이 열리면 자동 검사가 알아서 돕니다. 빨간 X가 뜨면 원인을 직접 찾지 말고 AI에게 해석하고 고치게 시킵니다.", tip: "판단 기준: 초록 체크가 떴는가. 빨간 X에서는 합치기 버튼을 누르지 않습니다." },
+  { tab: "Conversation", kicker: "탭 3/3 · AI 리뷰 코멘트 보기", title: "AI 리뷰 지적을 06 판정으로 골라냅니다", body: "AI가 남긴 리뷰 코멘트마다 수용, 수정 후 수용, 반박 중 판정을 고르고 이유 한 줄을 PR 코멘트로 남깁니다.", tip: "판단 기준: 지적을 그대로 믿지 않고 내 규칙 기준으로 판정했는가." }
+];
 
 function iwIcon(key, alt) {
   const src = ICONS[key] || ICONS.foundry || "";
@@ -3240,6 +3245,33 @@ function renderInteractiveWidget(widgetId, compact) {
       + '</div></div></div>';
   }
 
+  if (widgetId === "pr-review-flow") {
+    const f = IW_PR_TABS[0];
+    const pipeLink = label => '<div class="iw-pipe-link"><svg class="iw-pl-h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M0 2 H100"/><path class="iw-flow is-on" d="M0 2 H100"/></svg><svg class="iw-pl-v" viewBox="0 0 4 40" preserveAspectRatio="none" aria-hidden="true"><path class="iw-base" d="M2 0 V40"/><path class="iw-flow is-on" d="M2 0 V40"/></svg><small>' + label + '</small></div>';
+    return '<div class="' + cls + '" data-iw-id="pr-review-flow">'
+      + '<div class="iw-window">'
+      + iwHead("FIG 07", "PR REVIEW · 화면 읽는 법", '<span class="iw-meta" data-iw-el="prcount">탭 1/3</span>')
+      + '<div class="iw-split iw-split-so">'
+      + '<div class="iw-stage"><div class="iw-pipe">'
+      + '<div class="iw-pipe-node">' + iwIcon("copilot", "PR 만들기") + '<span class="iw-pipe-txt"><b>PR 만들기</b><small>브랜치와 PR은 AI에게 시키기</small></span><em>01</em></div>'
+      + pipeLink("자동 검사 + AI 리뷰")
+      + '<div class="iw-pipe-node is-focus">' + iwIcon("check", "리뷰 판정") + '<span class="iw-pipe-txt"><b>리뷰 판정</b><small>06 판정을 실제 PR에 재사용</small></span><em>02</em></div>'
+      + pipeLink("초록 체크 + 판정 코멘트")
+      + '<div class="iw-pipe-node">' + iwIcon("github", "머지") + '<span class="iw-pipe-txt"><b>머지</b><small>합치기 버튼만 사람이 클릭</small></span><em>03</em></div>'
+      + '</div></div>'
+      + '<aside class="iw-dark">'
+      + '<div class="iw-dark-bar">' + iwDots() + '<span class="iw-dark-file">PR 화면 · 하위 티켓 MSA-3</span></div>'
+      + '<div class="iw-pit-tabs iw-dr-tabs" role="tablist" aria-label="PR 화면 탭 3개">'
+      + IW_PR_TABS.map((d, i) => '<button type="button" class="iw-pit-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="prtab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '</div>'
+      + '<div class="iw-dark-body">'
+      + '<div class="iw-dark-title iw-dark-title-sm"><small data-iw-field="prkicker">' + esc(f.kicker) + '</small><b data-iw-field="prtitle">' + esc(f.title) + '</b></div>'
+      + '<div class="iw-dr-feedback" data-iw-field="prbody">' + esc(f.body) + '</div>'
+      + '<div class="iw-dark-tip" data-iw-field="prtip">' + esc(f.tip) + '</div>'
+      + '</div></aside>'
+      + '</div></div></div>';
+  }
+
   if (widgetId === "structured-output-flow") {
     const f = IW_PITFALLS[0];
     return '<div class="' + cls + '" data-iw-id="structured-output-flow">'
@@ -3447,6 +3479,28 @@ function bindInteractiveWidgets(scope) {
         });
       });
       renderDr();
+    } else if (id === "pr-review-flow") {
+      const tabs = Array.from(widget.querySelectorAll('[data-iw-action="prtab"]'));
+      const counter = widget.querySelector('[data-iw-el="prcount"]');
+      tabs.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          const d = IW_PR_TABS[i];
+          if (!d) return;
+          selectIn(widget, "prtab", btn);
+          setF(widget, "prkicker", d.kicker);
+          setF(widget, "prtitle", d.title);
+          setF(widget, "prbody", d.body);
+          setF(widget, "prtip", d.tip);
+          if (counter) counter.textContent = "탭 " + (i + 1) + "/3";
+          replay(widget);
+        });
+        btn.addEventListener("keydown", ev => {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault();
+          const next = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[next].focus(); tabs[next].click();
+        });
+      });
     } else if (id === "structured-output-flow") {
       widget.querySelectorAll('[data-iw-action="pitfall"]').forEach(btn => {
         btn.addEventListener("click", () => {
