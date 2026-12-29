@@ -3443,29 +3443,29 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-practice.ps-prose-mode .pr-prompt-txt{tab-size:2;font-size:11px;line-height:1.45;padding:8px 10px}
 
 /* ticket-decompose: main ticket splits into sub tickets, principles compare bad vs actual wording */
-.ly-tkd{height:100%;padding:24px 44px 20px;display:flex;flex-direction:column;gap:10px;background:var(--canvas);color:var(--ink)}
+.ly-tkd{height:100%;padding:28px 44px 24px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;background:var(--canvas);color:var(--ink)}
 .ly-tkd-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex:none}
 .ly-tkd-head h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
 .ly-tkd-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600;max-width:42%;text-align:right;line-height:1.45}
-.tkd-main{background:#E4E4E7;border-radius:10px;padding:12px 18px;display:flex;align-items:baseline;gap:14px;flex:none}
+.tkd-main{background:#E4E4E7;border-radius:10px;padding:18px 22px;display:flex;align-items:baseline;gap:14px;flex:none}
 .tkd-main strong{font-size:18px}
 .tkd-id{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
 .tkd-main-meta{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
-.tkd-split{width:100%;height:30px;flex:none;display:block}
-.tkd-subs{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
-.tkd-sub{background:#F4F4F5;border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:8px;outline:none}
+.tkd-split{width:100%;height:48px;flex:none;display:block}
+.tkd-subs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tkd-sub{background:#F4F4F5;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;outline:none}
 .tkd-sub-head{display:flex;flex-direction:column;gap:2px;padding:6px 8px;margin:-6px -8px 0;border-radius:8px;transition:background .25s var(--ease)}
-.tkd-sub-head strong{font-size:15px;line-height:1.4}
-.tkd-row{display:flex;gap:12px;padding:7px 8px;margin:0 -8px;border-radius:8px;transition:background .25s var(--ease),opacity .25s var(--ease)}
-.tkd-row-label{flex:none;width:86px;font-size:13px;font-weight:800;color:var(--muted)}
-.tkd-row-text{font-size:13px;line-height:1.55;color:#3F4451}
-.tkd-principles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;flex:none}
-.tkd-principle{background:#F4F4F5;border-radius:10px;padding:12px 16px;cursor:pointer;outline:none;transition:background .25s var(--ease)}
+.tkd-sub-head strong{font-size:18px;line-height:1.45}
+.tkd-row{display:flex;gap:14px;padding:11px 10px;margin:0 -8px;border-radius:8px;transition:background .25s var(--ease),opacity .25s var(--ease)}
+.tkd-row-label{flex:none;width:92px;padding-top:2px;font-size:13px;font-weight:800;color:var(--muted)}
+.tkd-row-text{font-size:15px;line-height:1.6;color:#3F4451}
+.tkd-principles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:none}
+.tkd-principle{background:#F4F4F5;border-radius:10px;padding:18px 20px;cursor:pointer;outline:none;transition:background .25s var(--ease)}
 .tkd-principle:focus-visible{box-shadow:0 0 0 2px var(--ink) inset}
 .tkd-principle-tag{font-size:13px;font-weight:800;color:var(--muted)}
-.tkd-principle strong{font-size:15px;display:block;margin:2px 0 7px}
-.tkd-bad{font-size:13px;color:#A94409;text-decoration:line-through;line-height:1.5}
-.tkd-good{font-size:13px;color:var(--ink);line-height:1.5;margin-top:3px}
+.tkd-principle strong{font-size:18px;display:block;margin:3px 0 9px}
+.tkd-bad{font-size:15px;color:#A94409;text-decoration:line-through;line-height:1.5}
+.tkd-good{font-size:15px;color:var(--ink);line-height:1.5;margin-top:3px}
 .ly-tkd:has(.tkd-principle[data-tkd-target="scope"]:is(:hover,:focus-visible)) .tkd-sub-head,
 .ly-tkd:has(.tkd-principle[data-tkd-target="structure"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="ac"],
 .ly-tkd:has(.tkd-principle[data-tkd-target="forbidden"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="forbidden"]{background:#E4E4E7}
