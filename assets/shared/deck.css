@@ -3403,6 +3403,8 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-asim-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex:none}
 .ly-asim-head h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:var(--ink)}
 .ly-asim-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:right;line-height:1.45}
+/* 시나리오 세그먼트 바는 화면에서 제거한다. 방향키 이동은 숨은 버튼 클릭으로 유지된다. */
+.ly-asim .ps-segbar{display:none}
 
 .asim-stage{flex:1;min-height:0;display:flex;flex-direction:column}
 .asim-panel{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}
