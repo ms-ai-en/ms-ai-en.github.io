@@ -1702,6 +1702,22 @@ img{max-width:100%;display:block}
   border-radius: 8px !important;
   cursor: zoom-in !important;
 }
+.pr-img-stack {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+.pr-img-stack img {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  cursor: zoom-in !important;
+}
 @media (max-width: 1020px) {
   .pr-body {
     grid-template-columns: 1fr !important;

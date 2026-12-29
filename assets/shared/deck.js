@@ -1435,6 +1435,7 @@ function renderSlideHtml(entry) {
         prompt_label: item.prompt_label || "프롬프트",
         prompts: Array.isArray(item.prompts) ? item.prompts : null,
         img: item.img || s.lab_img,
+        imgs: Array.isArray(item.imgs) && item.imgs.length ? item.imgs : null,
         widget: item.widget || "",
         cap: item.cap || item.t || s.lab_cap || ""
       };
@@ -1509,7 +1510,7 @@ function renderSlideHtml(entry) {
               ${is1230Session() ? "" : `<span class="pr-stage-hint" id="prStageHint">${first.widget ? (first.widget.startsWith("code:") ? "탭 전환 · 코드 복사 가능" : "항목 클릭 시 상태 전환") : "이미지 클릭 시 확대"}</span>`}
             </div>
             <div class="pr-img-wrap${first.widget || noStageImage ? " is-widget" : ""}" id="prStageWrap">
-              ${noStageImage ? overviewHtml : (first.widget ? renderInteractiveWidget(first.widget, true) : `<img id="prMainImg" loading="lazy" src="${IMGS[first.img] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`)}
+              ${noStageImage ? overviewHtml : (first.widget ? renderInteractiveWidget(first.widget, true) : (first.imgs ? `<div class="pr-img-stack">${first.imgs.map(k => `<img loading="lazy" src="${IMGS[k] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`).join("")}</div>` : `<img id="prMainImg" loading="lazy" src="${IMGS[first.img] || IMGS[s.lab_img]}" alt="${esc(first.cap || s.title)}" data-zoom="1">`))}
             </div>
           </div>
         </div>
@@ -4067,7 +4068,7 @@ function bindSlide() {
     if (stepBtns.length) {
       const normSteps = (curSlide.steps || []).map(item => typeof item === "string"
         ? { t: item, img: curSlide.lab_img, widget: curSlide.lab_widget || "", cap: curSlide.lab_cap || "" }
-        : { t: item.t || "", img: item.img || curSlide.lab_img, widget: item.widget || "", cap: item.cap || item.t || curSlide.lab_cap || "" });
+        : { t: item.t || "", img: item.img || curSlide.lab_img, imgs: Array.isArray(item.imgs) && item.imgs.length ? item.imgs : null, widget: item.widget || "", cap: item.cap || item.t || curSlide.lab_cap || "" });
       const activateStep = (i) => {
         const target = normSteps[i];
         if (!target) return;
@@ -4089,9 +4090,10 @@ function bindSlide() {
             if (hintEl) hintEl.textContent = target.widget === "attack-examples-8" ? "항목 클릭 시 프롬프트 복사" : (target.widget.startsWith("code:") ? "탭 전환 · 코드 복사 가능" : "항목 클릭 시 상태 전환");
           } else {
             wrapEl.classList.remove("is-widget");
-            wrapEl.innerHTML = `<img id="prMainImg" loading="lazy" src="${IMGS[target.img] || IMGS[curSlide.lab_img]}" alt="${esc(target.cap || target.t)}" data-zoom="1">`;
-            const newImg = wrapEl.querySelector("[data-zoom]");
-            if (newImg) newImg.addEventListener("click", () => openZoom(newImg.src, newImg.alt));
+            wrapEl.innerHTML = target.imgs
+              ? `<div class="pr-img-stack">${target.imgs.map(k => `<img loading="lazy" src="${IMGS[k] || IMGS[curSlide.lab_img]}" alt="${esc(target.cap || target.t)}" data-zoom="1">`).join("")}</div>`
+              : `<img id="prMainImg" loading="lazy" src="${IMGS[target.img] || IMGS[curSlide.lab_img]}" alt="${esc(target.cap || target.t)}" data-zoom="1">`;
+            wrapEl.querySelectorAll("[data-zoom]").forEach(im => im.addEventListener("click", () => openZoom(im.src, im.alt)));
             if (hintEl) hintEl.textContent = "이미지 클릭 시 확대";
           }
         }
