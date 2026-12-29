@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>핏코어 피트니스 · 환불·위약금 자동 판정 웹앱 미션</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --navy: #0B2A4A;
+      --blue: #0F6CBD;
+      --blue-soft: #EBF4FC;
+      --blue-border: #C7E0F4;
+      --ink: #1B2430;
+      --muted: #526277;
+      --line: #DDE5EF;
+      --ok-bg: #E8F7EE;
+      --ok-ink: #11663A;
+      --warn-bg: #FFF6E5;
+      --warn-ink: #9A5800;
+      --err-bg: #FDECEC;
+      --err-ink: #B42318;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(11, 42, 74, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 20px 36px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0B2A4A 0%, #0F4C81 62%, #0F6CBD 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 12px 30px rgba(11, 42, 74, 0.16);
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      flex: 1 1 560px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #CBE5FF;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 720px;
+    }
+
+    .hero p strong {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.45);
+      text-underline-offset: 4px;
+    }
+
+    /* Timer widget */
+    .timer-box {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 248px;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBE5FF;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .timer-digits {
+      font-size: 40px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .timer-box.low .timer-digits { color: #FFD166; }
+    .timer-box.zero .timer-digits { color: #FF8A8A; }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tbtn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .tbtn:hover { background: rgba(255, 255, 255, 0.22); }
+    .tbtn:active { transform: translateY(1px); }
+    .tbtn.primary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+      padding: 6px 16px;
+    }
+    .tbtn.primary:hover { background: #EBF4FC; }
+    .tbtn.active {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: #FFFFFF;
+    }
+
+    /* Main Grid */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      flex: none;
+    }
+
+    .card-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    /* Rules list */
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .rule-item {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rule-item h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .rule-item p {
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .formula {
+      margin-top: 2px;
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: "Pretendard", monospace;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .b-err { background: var(--err-bg); color: var(--err-ink); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Requirements */
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .req-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+    }
+
+    .req-list li.highlight {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .req-idx {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      margin-top: 1px;
+    }
+
+    .req-list li.highlight .req-idx {
+      background: var(--blue);
+    }
+
+    .req-body strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .req-body span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Steps & Eval */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .method-box {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .method-box h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .method-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .method-box code {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .eval-item {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .eval-item strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .eval-item span {
+      font-size: 13.3px;
+      color: var(--muted);
+    }
+
+    .foot-note {
+      font-size: 13px;
+      color: var(--muted);
+      background: #F1F5FA;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 600;
+    }
+
+    .foot-note strong { color: var(--navy); }
+
+    @media (max-width: 980px) {
+      .grid-top, .grid-bottom, .rules, .method-grid, .eval-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 22px 20px; }
+      .timer-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">실습 미션 · 단일 HTML 웹앱 제작</span>
+        <h1>핏코어 피트니스<br />환불 · 위약금 자동 판정 웹앱</h1>
+        <p>
+          매일 쏟아지는 회원권·PT 중도해지 문의에서 계산 실수와 예외 누락을 막기 위해,
+          조건을 입력하면 <strong>환불 예상액 · 계산 근거 · 처리 단계</strong>를 바로 판정해 주는
+          웹앱 프로토타입 1페이지를 직접 설계하고 구현하세요.
+        </p>
+      </div>
+
+      <aside class="timer-box" id="timerBox" aria-label="진행 타이머">
+        <div class="timer-label">작업 타이머</div>
+        <div class="timer-digits" id="timerDigits">45:00</div>
+        <div class="timer-presets">
+          <button type="button" class="tbtn" data-min="30">30분</button>
+          <button type="button" class="tbtn active" data-min="45">45분</button>
+          <button type="button" class="tbtn" data-min="60">60분</button>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="tbtn primary" id="toggleBtn">시작</button>
+          <button type="button" class="tbtn" id="resetBtn">초기화</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-top">
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="sec-num">01</span>
+            <h2>핏코어 피트니스 기본 규정</h2>
+          </div>
+          <button type="button" class="copy-btn" id="copyRulesBtn">규정 복사</button>
+        </div>
+
+        <div class="rules">
+          <div class="rule-item">
+            <div class="rule-top">
+              <h3>청약철회</h3>
+              <span class="badge b-ok">자동 승인</span>
+            </div>
+            <p>결제일로부터 <strong>7일 이내</strong>이고 <strong>미이용</strong> 상태라면 전액 환불로 즉시 처리합니다.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <h3>일반 중도해지</h3>
+              <span class="badge b-blue">자동 산출</span>
+            </div>
+            <div class="formula">결제액 − (이용분 × 정상 단가) − (결제액 × 10%)</div>
+            <p>이용한 일수·횟수는 정상 단가 기준으로 차감하고, 총 결제 금액의 10%를 위약금으로 공제합니다.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <h3>특별 예외 사유</h3>
+              <span class="badge b-warn">상담원 확인</span>
+            </div>
+            <p>부상·질병(진단서), 타 지역 이사(증빙), 센터 귀책(시설 문제·트레이너 변경)은 위약금 면제 검토 대상입니다. <strong>면제를 미리 확약하지 말고</strong> 담당자 확인으로 분기하세요.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-top">
+              <h3>종료 · 불가 건</h3>
+              <span class="badge b-err">환불 불가·주의</span>
+            </div>
+            <p>이용 기간이 이미 만료되었거나, 이용분과 위약금 합계가 결제 금액을 초과하는 경우 등은 환불 불가·주의 상태로 안내합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="sec-num">02</span>
+            <h2>필수 구현 조건 4가지</h2>
+          </div>
+        </div>
+
+        <ul class="req-list">
+          <li>
+            <span class="req-idx">1</span>
+            <div class="req-body">
+              <strong>직관적인 입력 화면</strong>
+              <span>상품 유형(헬스 회원권 / PT), 결제 금액, 전체·이용 기간(또는 횟수), 해지 사유 등을 쉽게 입력할 수 있을 것</span>
+            </div>
+          </li>
+          <li>
+            <span class="req-idx">2</span>
+            <div class="req-body">
+              <strong>3단계 판정 구분</strong>
+              <span><span class="badge b-ok">자동 승인</span> <span class="badge b-warn">상담원 확인</span> <span class="badge b-err">환불 불가·주의</span> 상태가 한눈에 구분될 것</span>
+            </div>
+          </li>
+          <li>
+            <span class="req-idx">3</span>
+            <div class="req-body">
+              <strong>단계별 계산 근거 공개</strong>
+              <span>최종 금액만 표시하지 말고 결제액 · 이용분 차감 · 위약금 · 최종 환불 예상액을 항목별로 보여줄 것</span>
+            </div>
+          </li>
+          <li class="highlight">
+            <span class="req-idx">4</span>
+            <div class="req-body">
+              <strong>직접 찾은 현실 예외(엣지케이스) 2개 이상 반영</strong>
+              <span>기본 규정 외에 실제 현장에서 분쟁이 생길 수 있는 예외 상황을 스스로 정의해 화면과 계산 로직에 반영할 것</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid-bottom">
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="sec-num">03</span>
+            <h2>제작 및 실행 방법</h2>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-box">
+            <h3>방법 A · AI 미리보기 화면에서 바로 실행</h3>
+            <p>Gemini Canvas, Claude Artifacts, ChatGPT Canvas 등 사용 중인 AI 도구에 <code>단일 HTML 웹앱</code>으로 요청해 바로 실행하고 수정합니다.</p>
+          </div>
+          <div class="method-box">
+            <h3>방법 B · 메모장으로 파일 저장 후 실행</h3>
+            <p>생성된 HTML 코드를 복사해 메모장에 붙여넣고 파일명을 <code>app.html</code>로 저장한 뒤 더블클릭하면 크롬에서 바로 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="foot-note">
+          <strong>TIP</strong> · 한 번에 완성하려 하지 말고 기본 계산부터 만든 뒤, 일부러 이상한 값을 넣어 테스트하며 2~3번 다듬어 보세요.
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="sec-num">04</span>
+            <h2>시연 및 확인 포인트</h2>
+          </div>
+        </div>
+
+        <div class="eval-grid">
+          <div class="eval-item">
+            <strong>오류 방어</strong>
+            <span>비정상 입력이나 경계값을 넣어도 계산이 깨지지 않는가</span>
+          </div>
+          <div class="eval-item">
+            <strong>경계 설계</strong>
+            <span>자동 처리할 건과 상담원이 확인할 건을 명확히 나눴는가</span>
+          </div>
+          <div class="eval-item">
+            <strong>납득감 (UX)</strong>
+            <span>회원이 화면만 봐도 금액과 사유를 바로 이해할 수 있는가</span>
+          </div>
+          <div class="eval-item">
+            <strong>예외 디테일</strong>
+            <span>기본 규정 밖의 현실 예외를 얼마나 날카롭게 잡아냈는가</span>
+          </div>
+        </div>
+
+        <div class="foot-note">
+          <strong>시연 방식</strong> · 코드 설명 없이 화면을 직접 눌러 보여주며 <strong>① 자동/상담원 경계 ② 직접 넣은 예외 2가지</strong>를 소개합니다.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const box = document.getElementById("timerBox");
+      const digits = document.getElementById("timerDigits");
+      const toggleBtn = document.getElementById("toggleBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const presetBtns = Array.from(document.querySelectorAll("[data-min]"));
+
+      let baseSec = 45 * 60;
+      let leftSec = baseSec;
+      let timerId = null;
+
+      function fmt(s) {
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function render() {
+        digits.textContent = fmt(leftSec);
+        box.classList.toggle("low", leftSec > 0 && leftSec <= 300);
+        box.classList.toggle("zero", leftSec === 0);
+        toggleBtn.textContent = timerId ? "일시정지" : (leftSec === 0 ? "완료" : "시작");
+      }
+
+      function stop() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        if (timerId) {
+          stop();
+          render();
+          return;
+        }
+        if (leftSec === 0) leftSec = baseSec;
+        timerId = setInterval(function () {
+          if (leftSec > 0) {
+            leftSec -= 1;
+            render();
+          } else {
+            stop();
+            render();
+          }
+        }, 1000);
+        render();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        stop();
+        leftSec = baseSec;
+        render();
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stop();
+          baseSec = Number(btn.dataset.min) * 60;
+          leftSec = baseSec;
+          presetBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          render();
+        });
+      });
+
+      const rulesText = [
+        "[핏코어 피트니스 기본 규정]",
+        "1. 청약철회 (자동 승인): 결제일로부터 7일 이내 & 미이용 -> 전액 환불",
+        "2. 일반 중도해지 (자동 산출): 결제액 - (이용분 x 정상 단가) - (결제액 x 10% 위약금)",
+        "3. 특별 예외 사유 (상담원 확인): 부상/질병(진단서), 타 지역 이사(증빙), 센터 귀책(시설 문제/트레이너 변경) -> 위약금 면제 사전 확약 금지, 담당자 확인 분기",
+        "4. 종료/불가 건 (환불 불가·주의): 이용 기간 만료 또는 이용분+위약금이 결제액 초과 시"
+      ].join("\n");
+
+      const copyBtn = document.getElementById("copyRulesBtn");
+      copyBtn.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(rulesText);
+          copyBtn.textContent = "복사 완료";
+          setTimeout(function () { copyBtn.textContent = "규정 복사"; }, 1800);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = rulesText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          copyBtn.textContent = "복사 완료";
+          setTimeout(function () { copyBtn.textContent = "규정 복사"; }, 1800);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
