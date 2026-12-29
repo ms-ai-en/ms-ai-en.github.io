@@ -1572,6 +1572,30 @@ const IW_PR_TABS = [
   { tab: "Conversation", kicker: "탭 3/3 · AI 리뷰 코멘트 보기", title: "AI 리뷰 지적을 06 판정으로 골라냅니다", body: "AI가 남긴 리뷰 코멘트마다 수용, 수정 후 수용, 반박 중 판정을 고르고 이유 한 줄을 PR 코멘트로 남깁니다.", tip: "판단 기준: 지적을 그대로 믿지 않고 내 규칙 기준으로 판정했는가." }
 ];
 
+const IW_WORKFLOW = [
+  { t: "개발", items: ["규칙과 스킬 작성", "AI에게 실행 시키기", "증거로 확인"], d: "오늘 오전에 만든 AGENTS.md와 SKILL.md가 개발의 재료입니다. AI가 그 규칙 안에서 일하고, pytest와 Diff가 증거가 됩니다." },
+  { t: "PR", items: ["변경 제안 올리기", "브랜치는 AI가 생성", "티켓과 연결"], d: "PR은 main에 바로 넣지 않고 변경을 제안하는 단계입니다. 브랜치 생성과 PR 제출은 AI에게 시키고, 본문에 하위 티켓 MSA-3를 연결합니다." },
+  { t: "리뷰", items: ["AI 지적 받기", "사람이 판정 고르기", "판정을 코멘트로 기록"], d: "06 이중 리뷰를 실제 PR에서 다시 씁니다. AI 지적마다 수용, 수정 후 수용, 반박을 고르고 이유 한 줄을 남깁니다." },
+  { t: "머지", items: ["합치기 버튼은 사람이", "Squash로 기록 정리", "승인 행위"], d: "머지만 사람이 직접 누릅니다. Squash and merge는 커밋 여러 개를 하나로 합쳐 main 기록을 깔끔하게 남기고 되돌리기도 쉽습니다." },
+  { t: "CI", items: ["자동 검사 실행", "실패하면 차단", "PR 때와 배포 전 두 번"], d: "CI는 자동 검사입니다. PR이 열릴 때 한 번, 머지 후 배포 직전에 또 한 번 돕니다. 실패하면 머지도 배포도 막힙니다." },
+  { t: "앱 배포", items: ["Azure App Service 반영", "일회용 출입증 사용", "/health로 확인"], d: "검사를 통과한 변경만 Azure App Service에 반영됩니다. 영구 비밀번호 없이 일회용 출입증으로 배포하고 /health 응답으로 확인합니다." }
+];
+const IW_CICD = [
+  { tab: "CI · 자동 검사", title: "깨진 변경은 합쳐지기 전에 막힙니다", body: "CI는 변경이 올라올 때마다 테스트와 정책 검사를 자동으로 돌리는 단계입니다. 오늘은 PR Checks 검사와 배포 직전 검사가 CI입니다. 빨간 X가 뜨면 원인은 AI에게 해석하고 고치게 시킵니다.", tip: "판단 기준: 초록 체크가 떴는가." },
+  { tab: "CD · 자동 배포", title: "검사를 통과한 변경만 자동으로 나갑니다", body: "CD는 검사를 통과한 변경을 실제 앱에 자동으로 반영하는 단계입니다. 오늘은 머지된 변경이 Azure App Service에 반영되고 /health 응답으로 확인하는 흐름이 CD입니다.", tip: "판단 기준: 배포 후 /health가 200으로 답하는가." }
+];
+const IW_APPSVC = [
+  { tab: "실행 공간", title: "서버를 직접 관리하지 않고 코드만 올립니다", body: "Azure App Service는 내 앱을 올려 두면 인터넷 주소로 접속할 수 있게 해 주는 웹 앱 실행 공간입니다. 서버 설치와 운영은 Azure가 맡고, 우리는 코드만 올립니다.", tip: "기억할 것: 앱 주소가 생기고, 그 주소로 접속해 확인합니다." },
+  { tab: "일회용 출입증", title: "영구 비밀번호 대신 배포할 때만 받는 출입증", body: "배포 순간에만 몇 분짜리 출입증을 받아 쓰고 바로 버립니다. 이 방식을 OIDC라고 부릅니다. 저장소에 영구 비밀번호를 넣지 않으니 유출 피해가 없습니다.", tip: "판단 기준: 워크플로에 영구 비밀번호가 없는가." },
+  { tab: "배포 전 검사", title: "자동 검사가 실패하면 배포가 멈춥니다", body: "배포 직전에 테스트와 정책 검사를 다시 돌립니다. 실패하면 배포가 그 자리에서 멈추고, 통과한 변경만 앱에 반영됩니다.", tip: "판단 기준: 검사 통과 후에만 배포가 진행되는가." }
+];
+const IW_AZCLI = [
+  { t: "재현", items: ["명령은 파일로 남음", "같은 환경 다시 만들기", "순서가 고정됨"], d: "포털 클릭 순서는 사람마다 달라지고 다시 만들 수 없습니다. 명령은 파일로 남아 같은 배포 환경을 그대로 재현합니다." },
+  { t: "AI 실행", items: ["AI가 명령을 실행", "결과를 한 줄로 보고", "사람은 승인만"], d: "포털 클릭은 사람이 해야 하지만 az 명령은 AI가 실행합니다. 오늘 강의 목표인 AI에게 일 시키기가 배포까지 이어집니다." },
+  { t: "기록", items: ["무엇을 했는지 증거", "리뷰와 판정 가능", "실패 지점 추적"], d: "포털에서 무엇을 눌렀는지는 증거가 없습니다. 명령과 결과는 채팅과 파일에 남아 리뷰할 수 있습니다." },
+  { t: "권한 검토", items: ["범위를 문장으로 확인", "넓은 권한 실수 방지", "팀 자산으로 공유"], d: "명령으로 쓰면 권한 범위와 조건을 문장으로 검토할 수 있습니다. 스크립트 한 파일이면 팀원 누구나 같은 환경을 만듭니다." }
+];
+
 function iwIcon(key, alt) {
   const src = ICONS[key] || ICONS.foundry || "";
   return src ? '<img class="iw-ico" src="' + src + '" alt="' + esc(alt || "") + '">' : "";
@@ -3272,6 +3296,82 @@ function renderInteractiveWidget(widgetId, compact) {
       + '</div></div></div>';
   }
 
+  if (widgetId === "workflow-loop") {
+    const f = IW_WORKFLOW[0];
+    return '<div class="' + cls + '" data-iw-id="workflow-loop">'
+      + '<div class="iw-window wf-window">'
+      + iwHead("FIG 07", "WORKFLOW · 개발에서 배포까지", '<span class="iw-meta" data-iw-el="wfcount">단계 1/6</span>')
+      + '<div class="wf-stage">'
+      + '<div class="wf-big">오늘의 워크플로</div>'
+      + '<div class="wf-flow" role="tablist" aria-label="워크플로 단계">'
+      + IW_WORKFLOW.map((d, i) => (i ? '<span class="wf-arrow" aria-hidden="true">→</span>' : '')
+        + '<button type="button" class="wf-col' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="wfstep" data-iw-val="' + i + '">'
+        + '<span class="wf-num">' + (i + 1) + '</span><span class="wf-col-t">' + esc(d.t) + '</span>'
+        + d.items.map(x => '<span class="wf-item">' + esc(x) + '</span>').join("")
+        + '</button>').join("")
+      + '</div>'
+      + '<div class="wf-loop" aria-hidden="true"><span class="wf-loop-line"></span><span class="wf-loop-label">배포 결과와 허점은 규칙으로 환류되어 다음 개발로 돌아갑니다</span></div>'
+      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="wftitle">' + esc(f.t) + '</b><span data-iw-field="wfbody">' + esc(f.d) + '</span></div>'
+      + '</div></div></div>';
+  }
+
+  if (widgetId === "cicd-gate") {
+    const f = IW_CICD[0];
+    return '<div class="' + cls + '" data-iw-id="cicd-gate">'
+      + '<div class="iw-window wf-window">'
+      + iwHead("FIG 08", "CI/CD · 검사 게이트와 자동 배포", '<span class="iw-meta" data-iw-el="cicount">CI</span>')
+      + '<div class="wf-stage">'
+      + '<div class="wf-big">CI와 CD</div>'
+      + '<div class="wf-funnel">'
+      + '<div class="wf-src"><b>PR 변경</b><small>자동 검사 1차</small><b>머지된 변경</b><small>배포 전 검사 2차</small></div>'
+      + '<svg class="wf-funnel-svg" viewBox="0 0 220 140" preserveAspectRatio="none" aria-hidden="true">'
+      + [18, 38, 58, 82, 102, 122].map(y => '<path d="M0 ' + y + ' C 90 ' + y + ', 130 70, 220 70" fill="none" stroke="#525866" stroke-width="1.2" opacity="0.55"/>').join("")
+      + '</svg>'
+      + '<div class="wf-gate"><img class="wf-logo" src="./images/logo_githubactions.svg" alt="GitHub Actions 로고"><b>검사 게이트</b><small>실패하면 차단</small></div>'
+      + '<div class="wf-dots" aria-hidden="true">' + '<i></i>'.repeat(7) + '</div>'
+      + '<div class="wf-dest"><span class="wf-main">main</span><img class="wf-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고"><b>앱 배포</b><small>/health 200 확인</small></div>'
+      + '</div>'
+      + '<div class="iw-pit-tabs wf-tabs" role="tablist" aria-label="CI와 CD">'
+      + IW_CICD.map((d, i) => '<button type="button" class="iw-pit-tab wf-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="citab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '</div>'
+      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="cititle">' + esc(f.title) + '</b><span data-iw-field="cibody">' + esc(f.body) + '</span><span class="wf-tip" data-iw-field="citip">' + esc(f.tip) + '</span></div>'
+      + '</div></div></div>';
+  }
+
+  if (widgetId === "app-service") {
+    const f = IW_APPSVC[0];
+    return '<div class="' + cls + '" data-iw-id="app-service">'
+      + '<div class="iw-window wf-window">'
+      + iwHead("FIG 08", "AZURE APP SERVICE · 웹 앱 실행 공간", '<span class="iw-meta" data-iw-el="ascount">1/3</span>')
+      + '<div class="wf-stage">'
+      + '<div class="wf-hero"><img class="wf-hero-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고">'
+      + '<div><div class="wf-big">Azure App Service</div><div class="wf-sub">앱을 올리면 인터넷 주소로 접속되는 웹 앱 실행 공간입니다. 서버 관리는 Azure가 맡고, 우리는 코드만 올립니다.</div></div></div>'
+      + '<div class="iw-pit-tabs wf-tabs" role="tablist" aria-label="App Service 설명">'
+      + IW_APPSVC.map((d, i) => '<button type="button" class="iw-pit-tab wf-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="astab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '</div>'
+      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="astitle">' + esc(f.title) + '</b><span data-iw-field="asbody">' + esc(f.body) + '</span><span class="wf-tip" data-iw-field="astip">' + esc(f.tip) + '</span></div>'
+      + '</div></div></div>';
+  }
+
+  if (widgetId === "az-cli-why") {
+    const f = IW_AZCLI[0];
+    return '<div class="' + cls + '" data-iw-id="az-cli-why">'
+      + '<div class="iw-window wf-window">'
+      + iwHead("FIG 08", "AZ CLI · 포털이 아니라 명령으로", '<span class="iw-meta" data-iw-el="azcount">이유 1/4</span>')
+      + '<div class="wf-stage">'
+      + '<div class="wf-big">왜 포털이 아니라 az cli인가</div>'
+      + '<div class="wf-sub">포털 클릭은 한 번 하고 사라지지만, 명령은 파일로 남아 AI가 다시 실행합니다. 오늘은 배포까지 AI에게 시키는 날입니다.</div>'
+      + '<div class="wf-flow wf-flow-4" role="tablist" aria-label="az cli를 쓰는 이유">'
+      + IW_AZCLI.map((d, i) => (i ? '<span class="wf-arrow" aria-hidden="true">→</span>' : '')
+        + '<button type="button" class="wf-col' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="azstep" data-iw-val="' + i + '">'
+        + '<span class="wf-num">' + (i + 1) + '</span><span class="wf-col-t">' + esc(d.t) + '</span>'
+        + d.items.map(x => '<span class="wf-item">' + esc(x) + '</span>').join("")
+        + '</button>').join("")
+      + '</div>'
+      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="aztitle">' + esc(f.t) + '</b><span data-iw-field="azbody">' + esc(f.d) + '</span></div>'
+      + '</div></div></div>';
+  }
+
   if (widgetId === "structured-output-flow") {
     const f = IW_PITFALLS[0];
     return '<div class="' + cls + '" data-iw-id="structured-output-flow">'
@@ -3501,6 +3601,34 @@ function bindInteractiveWidgets(scope) {
           tabs[next].focus(); tabs[next].click();
         });
       });
+    } else if (id === "workflow-loop" || id === "az-cli-why" || id === "cicd-gate" || id === "app-service") {
+      const conf = {
+        "workflow-loop": { action: "wfstep", data: IW_WORKFLOW, title: "wftitle", body: "wfbody", tip: null, count: "wfcount", countTxt: i => "단계 " + (i + 1) + "/6" },
+        "az-cli-why": { action: "azstep", data: IW_AZCLI, title: "aztitle", body: "azbody", tip: null, count: "azcount", countTxt: i => "이유 " + (i + 1) + "/4" },
+        "cicd-gate": { action: "citab", data: IW_CICD, title: "cititle", body: "cibody", tip: "citip", count: "cicount", countTxt: i => i === 0 ? "CI" : "CD" },
+        "app-service": { action: "astab", data: IW_APPSVC, title: "astitle", body: "asbody", tip: "astip", count: "ascount", countTxt: i => (i + 1) + "/3" }
+      }[id];
+      const tabs = Array.from(widget.querySelectorAll('[data-iw-action="' + conf.action + '"]'));
+      const counter = widget.querySelector('[data-iw-el="' + conf.count + '"]');
+      tabs.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          const d = conf.data[i];
+          if (!d) return;
+          selectIn(widget, conf.action, btn);
+          setF(widget, conf.title, d.title || d.t);
+          setF(widget, conf.body, d.body || d.d);
+          if (conf.tip) setF(widget, conf.tip, d.tip || "");
+          if (counter) counter.textContent = conf.countTxt(i);
+          replay(widget);
+        });
+        btn.addEventListener("keydown", ev => {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault();
+          const next = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[next].focus(); tabs[next].click();
+        });
+      });
+
     } else if (id === "structured-output-flow") {
       widget.querySelectorAll('[data-iw-action="pitfall"]').forEach(btn => {
         btn.addEventListener("click", () => {

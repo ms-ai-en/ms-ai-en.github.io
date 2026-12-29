@@ -278,7 +278,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 45,
+      "slidesCount": 48,
       "filesCount": 18,
       "modules": [
         {
@@ -332,17 +332,17 @@
         },
         {
           "id": "",
-          "label": "PR 리뷰 · AI와 같이 판정하고 머지",
+          "label": "PR 리뷰와 머지",
           "time": "16:30~17:30",
           "startIdx": 37,
-          "count": 4
+          "count": 5
         },
         {
           "id": "",
-          "label": "Azure 실배포 · 쇼케이스 · Linear 마감",
+          "label": "Azure 배포와 마감",
           "time": "17:30~18:30",
-          "startIdx": 41,
-          "count": 4
+          "startIdx": 42,
+          "count": 6
         }
       ],
       "subtitle": "Linear 업무 티켓을 중심으로 AGENTS.md · copilot-instructions.md · SKILL.md 권한 경계와 HITL 승인을 직접 설계하고, Copilot이 실행하는 PR · CI · OIDC 배포를 체험합니다."

@@ -3679,3 +3679,49 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .pr-ov-done{margin-top:10px;display:flex;flex-direction:column;gap:5px;padding:4px 2px 0}
 .pr-ov-done span{font-size:13px;font-weight:800;color:#525866}
 .pr-ov-done strong{font-size:15px;line-height:1.6;color:#262A34}
+
+/* workflow / cicd / app-service / az-cli widgets (light, achromatic) */
+.wf-window{background:#FFFFFF}
+.wf-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:22px 28px;background:#FFFFFF;color:#262A34}
+.wf-big{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-0.02em;color:#262A34}
+.wf-sub{font-size:18px;line-height:1.5;color:#3F4451;max-width:62ch}
+.wf-flow{display:flex;align-items:stretch;gap:6px}
+.wf-arrow{align-self:flex-start;margin-top:26px;font-size:18px;font-weight:800;color:#525866}
+.wf-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;background:#F4F4F5;border:0;border-radius:12px;padding:14px 14px 16px;cursor:pointer;font:inherit;color:#262A34}
+.wf-col:hover{background:#E4E4E7}
+.wf-col.is-active{background:#262A34;color:#FFFFFF}
+.wf-col:focus-visible{outline:3px solid #262A34;outline-offset:2px}
+.wf-num{font-size:44px;line-height:1;font-weight:800}
+.wf-col-t{font-size:18px;font-weight:800;line-height:1.25}
+.wf-item{font-size:13px;line-height:1.45;color:#525866}
+.wf-col.is-active .wf-item{color:#E4E4E7}
+.wf-loop{display:flex;align-items:center;gap:12px}
+.wf-loop-line{flex:1;height:14px;border:2px solid #525866;border-top:0;border-radius:0 0 12px 12px}
+.wf-loop-label{font-size:13px;color:#525866;white-space:nowrap}
+.wf-detail{display:flex;flex-direction:column;gap:4px;background:#F4F4F5;border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.55;color:#3F4451}
+.wf-detail b{font-size:18px;color:#262A34}
+.wf-tip{font-size:13px;color:#525866}
+.wf-tabs{display:flex;gap:8px}
+.wf-tab{background:#F4F4F5;color:#262A34;border:0;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;font:inherit}
+.wf-tab:hover{background:#E4E4E7}
+.wf-tab.is-active{background:#262A34;color:#FFFFFF}
+.wf-tab:focus-visible{outline:3px solid #262A34;outline-offset:2px}
+.wf-tab em{font-style:normal;margin-right:7px;color:#525866}
+.wf-tab.is-active em{color:#E4E4E7}
+.wf-funnel{display:flex;align-items:center;gap:14px}
+.wf-src{display:flex;flex-direction:column;gap:3px;min-width:150px}
+.wf-src b{font-size:18px}
+.wf-src small{font-size:13px;color:#525866;margin-bottom:10px}
+.wf-funnel-svg{flex:1;height:140px;min-width:120px}
+.wf-gate{display:flex;flex-direction:column;align-items:center;gap:5px;background:#262A34;color:#FFFFFF;border-radius:12px;padding:20px 18px;text-align:center}
+.wf-gate small{font-size:13px;color:#E4E4E7}
+.wf-logo{width:40px;height:40px}
+.wf-gate .wf-logo{filter:invert(1)}
+.wf-dots{display:flex;align-items:center;gap:9px}
+.wf-dots i{width:11px;height:11px;border-radius:50%;background:#525866}
+.wf-dest{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.wf-dest small{font-size:13px;color:#525866}
+.wf-main{font-family:ui-monospace,monospace;font-size:18px;font-weight:800}
+.wf-hero{display:flex;align-items:center;gap:24px}
+.wf-hero-logo{width:104px;height:104px;flex:none}
+.wf-hero .wf-sub{margin-top:8px}
