@@ -3557,3 +3557,35 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .atk-item.is-picked .atk-num{color:#262A34}
 .atk-item.is-picked .atk-copy{color:#262A34}
 .atk-item.is-copied{background:#262A34;color:#fff}
+
+/* 04-2 스킬이란 무엇인가 */
+.ly-sw{height:100%;padding:24px 44px 20px;display:flex;flex-direction:column;gap:14px;background:var(--canvas);color:var(--ink)}
+.ly-sw-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex:none}
+.ly-sw-head h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.3;max-width:72%}
+.ly-sw-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:right;line-height:1.5;max-width:340px}
+.sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;min-height:0}
+.sw-card{background:#F4F4F5;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;outline:none;transition:transform .2s var(--ease),background .2s var(--ease)}
+.sw-card:hover,.sw-card:focus-visible{background:#E4E4E7;transform:translateY(-3px)}
+.sw-card.is-dark{background:#262A34;color:#fff}
+.sw-card.is-dark:hover,.sw-card.is-dark:focus-visible{background:#262A34}
+.sw-tag{font-size:13px;font-weight:800;color:#525866}
+.sw-card.is-dark .sw-tag{color:#D4D4D8}
+.sw-t{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sw-d{font-size:15px;line-height:1.6;color:#3F4451;font-weight:600}
+.sw-card.is-dark .sw-d{color:#fff}
+.sw-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
+.sw-when{background:#F4F4F5;border-radius:10px;padding:16px 20px}
+.sw-when-t{font-size:15px;font-weight:800;margin-bottom:8px}
+.sw-when ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.sw-when li{font-size:14px;line-height:1.5;color:#3F4451;font-weight:600}
+.sw-when li strong{color:#262A34}
+
+/* attack-sim 가운데 빈 영역 축소: 글자 키우고 응답 박스 내용 상단 정렬 */
+.asim-prompt{padding:16px 20px}
+.asim-prompt-txt{font-size:20px}
+.asim-col{padding:22px 24px;justify-content:flex-start;gap:16px}
+.asim-rule{font-size:18px;line-height:1.6}
+.asim-resp{justify-content:flex-start;padding:16px 18px;gap:8px}
+.asim-resp-txt{font-size:18px;line-height:1.6}
+.asim-formula{padding:12px 16px}
+.asim-formula-txt{font-size:18px}

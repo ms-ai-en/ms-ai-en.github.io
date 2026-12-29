@@ -488,6 +488,30 @@ function renderSlideHtml(entry) {
     `;
   }
 
+  if (s.layout === "skill-what") {
+    const cards = (s.compare || []).map((c, i) => `
+      <div class="sw-card${i === (s.compare || []).length - 1 ? " is-dark" : ""}" tabindex="0">
+        <div class="sw-tag">${esc(c.tag || "")}</div>
+        <div class="sw-t">${esc(c.t || "")}</div>
+        <div class="sw-d">${enrich(c.d || "")}</div>
+      </div>`).join("");
+    const cols = (s.when_cols || []).map(c => `
+      <div class="sw-when">
+        <div class="sw-when-t">${esc(c.t || "")}</div>
+        <ul>${(c.items || []).map(it => `<li>${enrich(it)}</li>`).join("")}</ul>
+      </div>`).join("");
+    return `
+      <div class="slide ly-sw">
+        <div class="ly-sw-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="sw-grid">${cards}</div>
+        <div class="sw-cols">${cols}</div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "점진적 공개")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>`;
+  }
+
   if (s.layout === "attack-sim") {
     const cases = s.cases || [];
     const segBarHtml = cases.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${cases.length},minmax(0,1fr))">
