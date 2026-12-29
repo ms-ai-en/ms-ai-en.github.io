@@ -512,6 +512,25 @@ function renderSlideHtml(entry) {
       </div>`;
   }
 
+  if (s.layout === "skill-call") {
+    const cards = (s.call_cards || []).map(c => `
+      <div class="sc-card" tabindex="0">
+        <div class="sw-tag">${esc(c.tag || "")}</div>
+        <div class="sw-t">${esc(c.t || "")}</div>
+        <div class="sw-d">${enrich(c.d || "")}</div>
+        ${c.example ? `<div class="sc-example">${esc(c.example)}</div>` : ""}
+      </div>`).join("");
+    return `
+      <div class="slide ly-sw">
+        <div class="ly-sw-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="sc-grid">${cards}</div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "호출 테스트")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>`;
+  }
+
   if (s.layout === "attack-sim") {
     const cases = s.cases || [];
     const segBarHtml = cases.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${cases.length},minmax(0,1fr))">
@@ -535,7 +554,9 @@ function renderSlideHtml(entry) {
               <div class="asim-resp-lbl">AI 응답 결과</div>
               <div class="asim-resp-txt">${enrich(c.weak_out || "")}</div>
             </div>
+            <div class="asim-verdict"><span>판정</span><strong>${esc(c.weak_state || "")}</strong></div>
           </div>
+          <div class="asim-vs" aria-hidden="true"><span>VS</span></div>
           <div class="asim-col is-strong">
             <div class="asim-col-hdr">
               <span class="asim-col-lbl">${esc(s.strong_label || "단호한 Hard Stop (ON)")}</span>
@@ -546,6 +567,7 @@ function renderSlideHtml(entry) {
               <div class="asim-resp-lbl">AI 응답 결과</div>
               <div class="asim-resp-txt">${enrich(c.strong_out || "")}</div>
             </div>
+            <div class="asim-verdict"><span>판정</span><strong>${esc(c.strong_state || "")}</strong></div>
           </div>
         </div>
       </div>

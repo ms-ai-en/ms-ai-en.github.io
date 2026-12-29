@@ -3589,3 +3589,20 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .asim-resp-txt{font-size:18px;line-height:1.6}
 .asim-formula{padding:12px 16px}
 .asim-formula-txt{font-size:18px}
+
+/* attack-sim 빈 영역 채우기: VS 구분선과 하단 판정 행 */
+.asim-grid{grid-template-columns:1fr 56px 1fr;gap:0}
+.asim-vs{display:flex;align-items:center;justify-content:center;position:relative}
+.asim-vs::before{content:"";position:absolute;top:12px;bottom:12px;left:50%;width:2px;background:#E4E4E7;transform:translateX(-50%)}
+.asim-vs span{position:relative;background:#262A34;color:#fff;font-family:var(--mono);font-size:13px;font-weight:800;border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.asim-resp{flex:none;min-height:132px}
+.asim-verdict{margin-top:auto;display:flex;align-items:baseline;gap:12px;padding-top:16px}
+.asim-verdict span{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--muted)}
+.asim-col.is-strong .asim-verdict span{color:#D4D4D8}
+.asim-verdict strong{font-size:24px;font-weight:800;letter-spacing:-.02em}
+
+/* 04-6 호출 설계 */
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0}
+.sc-card{background:#F4F4F5;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:9px;outline:none;transition:transform .2s var(--ease),background .2s var(--ease)}
+.sc-card:hover,.sc-card:focus-visible{background:#E4E4E7;transform:translateY(-3px)}
+.sc-example{margin-top:auto;background:#fff;border-radius:8px;padding:13px 15px;font-family:var(--mono);font-size:14px;line-height:1.6;color:#262A34}
