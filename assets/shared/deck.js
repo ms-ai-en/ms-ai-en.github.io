@@ -1071,9 +1071,9 @@ function renderSlideHtml(entry) {
       : `<img loading="lazy" src="${IMGS[s.img]}" alt="${esc(s.title)}" data-zoom="1">`;
     return `
       <div class="slide ly-visual">
-        <div class="vis-head">
+        ${s.hide_head ? "" : `<div class="vis-head">
           <div><h1>${enrich(s.title)}</h1></div>
-        </div>
+        </div>`}
         <div class="vis-stage${s.widget ? " is-widget" : ""}">
           ${stageInner}
         </div>
@@ -1573,12 +1573,10 @@ const IW_PR_TABS = [
 ];
 
 const IW_WORKFLOW = [
-  { t: "개발", items: ["규칙과 스킬 작성", "AI에게 실행 시키기", "증거로 확인"], d: "오늘 오전에 만든 AGENTS.md와 SKILL.md가 개발의 재료입니다. AI가 그 규칙 안에서 일하고, pytest와 Diff가 증거가 됩니다." },
-  { t: "PR", items: ["변경 제안 올리기", "브랜치는 AI가 생성", "티켓과 연결"], d: "PR은 main에 바로 넣지 않고 변경을 제안하는 단계입니다. 브랜치 생성과 PR 제출은 AI에게 시키고, 본문에 하위 티켓 MSA-3를 연결합니다." },
-  { t: "리뷰", items: ["AI 지적 받기", "사람이 판정 고르기", "판정을 코멘트로 기록"], d: "06 이중 리뷰를 실제 PR에서 다시 씁니다. AI 지적마다 수용, 수정 후 수용, 반박을 고르고 이유 한 줄을 남깁니다." },
-  { t: "머지", items: ["합치기 버튼은 사람이", "Squash로 기록 정리", "승인 행위"], d: "머지만 사람이 직접 누릅니다. Squash and merge는 커밋 여러 개를 하나로 합쳐 main 기록을 깔끔하게 남기고 되돌리기도 쉽습니다." },
-  { t: "CI", items: ["자동 검사 실행", "실패하면 차단", "PR 때와 배포 전 두 번"], d: "CI는 자동 검사입니다. PR이 열릴 때 한 번, 머지 후 배포 직전에 또 한 번 돕니다. 실패하면 머지도 배포도 막힙니다." },
-  { t: "앱 배포", items: ["Azure App Service 반영", "일회용 출입증 사용", "/health로 확인"], d: "검사를 통과한 변경만 Azure App Service에 반영됩니다. 영구 비밀번호 없이 일회용 출입증으로 배포하고 /health 응답으로 확인합니다." }
+  { t: "규칙과 스킬 작성", items: ["AGENTS.md 권한 경계", "SKILL.md 업무 절차", "메인 티켓으로 실행"], d: "오늘 만든 AGENTS.md와 SKILL.md가 개발의 재료입니다. 메인 티켓을 읽고 그 규칙 안에서 AI가 실행합니다." },
+  { t: "리뷰와 판정", items: ["AI가 먼저 지적", "수용, 수정 후 수용, 반박", "판정을 기록으로 남기기"], d: "06 이중 리뷰입니다. AI 지적마다 사람이 판정을 고르고 이유 한 줄을 기록으로 남깁니다." },
+  { t: "PR과 머지", items: ["변경 제안 만들기", "자동 검사 결과 확인", "합치기 버튼만 사람이 클릭"], d: "PR이 열리면 자동 검사(CI)가 한 번 돕니다. 초록 체크와 판정을 확인한 뒤 합치기 버튼만 사람이 누릅니다." },
+  { t: "CI 자동 검사", items: ["통과해야 합치기 가능", "PR 때와 배포 전, 두 번", "실패하면 AI에게 고치게 하기"], d: "자동 검사는 PR 때 한 번, 머지 후 배포 직전에 또 한 번 돕니다. 실패하면 원인을 AI에게 해석하고 고치게 시킵니다." }
 ];
 const IW_CICD = [
   { tab: "CI · 자동 검사", title: "깨진 변경은 합쳐지기 전에 막힙니다", body: "CI는 변경이 올라올 때마다 테스트와 정책 검사를 자동으로 돌리는 단계입니다. 오늘은 PR Checks 검사와 배포 직전 검사가 CI입니다. 빨간 X가 뜨면 원인은 AI에게 해석하고 고치게 시킵니다.", tip: "판단 기준: 초록 체크가 떴는가." },
@@ -3299,21 +3297,39 @@ function renderInteractiveWidget(widgetId, compact) {
   }
 
   if (widgetId === "workflow-loop") {
-    const f = IW_WORKFLOW[0];
+    const defs = '<defs><linearGradient id="wfl-flow" x1="0" y1="0" x2="1" y2="0">'
+      + '<stop offset="0" stop-color="#C9CDD6"/><stop offset="0.55" stop-color="#8A90A0"/><stop offset="1" stop-color="#525866"/></linearGradient>'
+      + '<linearGradient id="wfl-loop-g" x1="1" y1="0" x2="0" y2="0">'
+      + '<stop offset="0" stop-color="#C9CDD6"/><stop offset="0.7" stop-color="#8A90A0"/><stop offset="1" stop-color="#525866"/></linearGradient></defs>';
+    const arrows = [[128, 330], [406, 608], [684, 886]]
+      .map(a => '<path d="M' + a[0] + ' 43.5 C ' + (a[0] + 90) + ' 45.2, ' + (a[1] - 70) + ' 46.1, ' + (a[1] - 13) + ' 46.4 L' + a[1] + ' 47 L' + (a[1] - 13) + ' 47.6 C ' + (a[1] - 70) + ' 47.9, ' + (a[0] + 90) + ' 48.8, ' + a[0] + ' 50.5 Z" fill="url(#wfl-flow)"/>').join("");
+    const loop = '<path d="M962 47 H1124 Q1176 47 1176 99 V448 Q1176 500 1124 500 H76 Q24 500 24 448 V99 Q24 47 76 47 H62" fill="none" stroke="url(#wfl-loop-g)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
     return '<div class="' + cls + '" data-iw-id="workflow-loop">'
-      + '<div class="iw-window wf-window">'
-      + iwHead("FIG 07", "WORKFLOW · 개발에서 배포까지", '<span class="iw-meta" data-iw-el="wfcount">단계 1/6</span>')
-      + '<div class="wf-stage">'
-      + '<div class="wf-big">오늘의 워크플로</div>'
-      + '<div class="wf-flow" role="tablist" aria-label="워크플로 단계">'
-      + IW_WORKFLOW.map((d, i) => (i ? '<span class="wf-arrow" aria-hidden="true">→</span>' : '')
-        + '<button type="button" class="wf-col' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="wfstep" data-iw-val="' + i + '">'
-        + '<span class="wf-num">' + (i + 1) + '</span><span class="wf-col-t">' + esc(d.t) + '</span>'
-        + d.items.map(x => '<span class="wf-item">' + esc(x) + '</span>').join("")
+      + '<div class="iw-window wf-window wfl-window">'
+      + '<div class="wfl-stage">'
+      + '<div class="wfl-head"><div class="wfl-title">개발에서 배포까지</div>'
+      + '<div class="wfl-desc">규칙을 만들고, 검토받고,<br>합치고, 배포합니다.</div></div>'
+      + '<div class="wfl-body">'
+      + '<div class="wfl-loopwrap">'
+      + '<svg class="wfl-lines" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">' + defs + arrows + loop + '</svg>'
+      + '<div class="wfl-cols" role="tablist" aria-label="워크플로 단계">'
+      + IW_WORKFLOW.map((d, i) =>
+        '<button type="button" class="wfl-col" role="tab" aria-selected="false" data-iw-action="wfstep" data-iw-val="' + i + '">'
+        + '<span class="wfl-num">' + (i + 1) + '</span><span class="wfl-col-t">' + esc(d.t) + '</span>'
+        + d.items.map(x => '<span class="wfl-item">' + esc(x) + '</span>').join("")
         + '</button>').join("")
+      + '</div></div>'
+      + '<svg class="wfl-exit" viewBox="0 0 56 540" preserveAspectRatio="none" aria-hidden="true"><path d="M0 268.25 C 18 269.95, 34 270.85, 43 271.15 L56 271.75 L43 272.35 C 34 272.65, 18 273.55, 0 275.25 Z" fill="#8A90A0"/></svg>'
+      + '<aside class="wfl-deploy" aria-label="앱 배포">'
+      + '<img class="wfl-deploy-logo" style="width:72px;height:72px" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고">'
+      + '<div class="wfl-deploy-k">순환 밖 · 최종 도착지</div>'
+      + '<div class="wfl-deploy-t">앱 배포</div>'
+      + '<span class="wfl-item">Azure App Service 반영</span>'
+      + '<span class="wfl-item">/health 응답 확인</span>'
+      + '<span class="wfl-item">배포 결과는 쇼케이스로</span>'
+      + '</aside>'
       + '</div>'
-      + '<div class="wf-loop" aria-hidden="true"><span class="wf-loop-line"></span><span class="wf-loop-label">배포 결과와 허점은 규칙으로 환류되어 다음 개발로 돌아갑니다</span></div>'
-      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="wftitle">' + esc(f.t) + '</b><span data-iw-field="wfbody">' + esc(f.d) + '</span></div>'
+      + '<div class="wfl-foot">판정 기록이 다음 규칙을 고치는 재료가 됩니다. 검사를 통과한 변경만 순환을 벗어나 앱 배포로 나갑니다.</div>'
       + '</div></div></div>';
   }
 
@@ -3606,7 +3622,7 @@ function bindInteractiveWidgets(scope) {
       });
     } else if (id === "workflow-loop" || id === "az-cli-why" || id === "cicd-gate" || id === "app-service") {
       const conf = {
-        "workflow-loop": { action: "wfstep", data: IW_WORKFLOW, title: "wftitle", body: "wfbody", tip: null, count: "wfcount", countTxt: i => "단계 " + (i + 1) + "/6" },
+        "workflow-loop": { action: "wfstep", data: IW_WORKFLOW, title: "wftitle", body: "wfbody", tip: null, count: "wfcount", countTxt: i => "단계 " + (i + 1) + "/4" },
         "az-cli-why": { action: "azstep", data: IW_AZCLI, title: "aztitle", body: "azbody", tip: null, count: "azcount", countTxt: i => "이유 " + (i + 1) + "/4" },
         "cicd-gate": { action: "citab", data: IW_CICD, title: "cititle", body: "cibody", tip: "citip", count: "cicount", countTxt: i => i === 0 ? "CI" : "CD" },
         "app-service": { action: "astab", data: IW_APPSVC, title: "astitle", body: "asbody", tip: "astip", count: "ascount", countTxt: i => (i + 1) + "/3" }
@@ -3618,6 +3634,7 @@ function bindInteractiveWidgets(scope) {
           const d = conf.data[i];
           if (!d) return;
           selectIn(widget, conf.action, btn);
+          if (id === "workflow-loop") widget.querySelector(".wfl-cols").classList.add("has-pick");
           setF(widget, conf.title, d.title || d.t);
           setF(widget, conf.body, d.body || d.d);
           if (conf.tip) setF(widget, conf.tip, d.tip || "");

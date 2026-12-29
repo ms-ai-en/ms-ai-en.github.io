@@ -3737,3 +3737,30 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .wf-loop-label{font-size:15px;font-weight:700;color:#262A34}
 .wf-src b{font-size:24px}
 .wf-main{font-size:28px}
+
+/* workflow-loop: reference composition, achromatic */
+.iw-hybrid:has(.wfl-window){background:#FFFFFF;padding:2px 6px}
+.wfl-window{box-shadow:none;border-radius:0}
+.wfl-stage{flex:1;min-height:0;display:flex;flex-direction:column;background:#FFFFFF;color:#262A34;padding:26px 10px 20px}
+.wfl-head{display:flex;align-items:flex-start;gap:48px}
+.wfl-title{font-size:84px;white-space:nowrap;line-height:1.04;font-weight:800;letter-spacing:-0.045em;color:#262A34;flex:none}
+.wfl-desc{margin-left:auto;padding-top:10px;font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-0.02em;color:#262A34;white-space:nowrap}
+.wfl-body{position:relative;flex:1;min-height:0;margin-top:52px;display:grid;grid-template-columns:1fr 52px 232px;align-items:stretch}
+.wfl-loopwrap{position:relative;min-width:0}
+.wfl-exit{width:52px;height:100%}
+.wfl-deploy{display:flex;flex-direction:column;align-items:flex-start;background:#F4F4F5;border-radius:12px;padding:40px 26px}
+.wfl-deploy-logo{width:72px;height:72px;flex:none}
+.wfl-deploy .wfl-item{margin-top:42px}
+.wfl-deploy .wfl-item:first-of-type{margin-top:44px}
+.wfl-deploy-k{margin-top:22px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#525866}
+.wfl-deploy-t{margin-top:6px;font-size:27px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;color:#262A34}
+.wfl-lines{position:absolute;inset:0;width:100%;height:100%}
+.wfl-cols{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:36px;height:100%;padding:0 56px}
+.wfl-col{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;color:#262A34;transition:opacity .2s}
+.wfl-cols.has-pick .wfl-col:not(.is-active){opacity:.32}
+.wfl-col:focus-visible{outline:3px solid #262A34;outline-offset:4px;border-radius:8px}
+.wfl-num{font-size:72px;line-height:1;font-weight:800;letter-spacing:-0.03em;color:#262A34}
+.wfl-col-t{margin-top:20px;font-size:25px;line-height:1.28;font-weight:800;letter-spacing:-0.03em;color:#262A34;white-space:nowrap}
+.wfl-item{margin-top:32px;font-size:17px;line-height:1.42;letter-spacing:-0.015em;color:#3F4451}
+.wfl-item:first-of-type{margin-top:38px}
+.wfl-foot{margin-top:28px;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#262A34}
