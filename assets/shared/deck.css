@@ -3441,3 +3441,8 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 }
 .audit-pass-lbl{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--muted)}
 .audit-pass-txt{font-size:15px;line-height:1.45;color:var(--ink);font-weight:700}
+
+/* 12/30 slide 6 (#slide=6): custom model 등록 JSON(탭 들여쓰기 22줄)이 왼쪽 단계에서 잘리지 않도록
+   탭 폭을 줄이고 글자를 약간 작게, 내용이 넘칠 때는 위쪽부터 보이게 정렬 */
+.ly-practice.ps-prose-mode .pr-steps{justify-content:safe center !important}
+.ly-practice.ps-prose-mode .pr-prompt-txt{tab-size:2;font-size:11px;line-height:1.45;padding:8px 10px}
