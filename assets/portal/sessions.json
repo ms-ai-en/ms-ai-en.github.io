@@ -278,7 +278,7 @@
       ],
       "status": "ready",
       "url": "./sessions/1230/",
-      "slidesCount": 30,
+      "slidesCount": 48,
       "filesCount": 18,
       "modules": [
         {
@@ -293,55 +293,55 @@
           "label": "환경 준비",
           "time": "09:30~10:30",
           "startIdx": 4,
-          "count": 1
+          "count": 6
         },
         {
           "id": "",
           "label": "Linear 업무 티켓 워크플로",
           "time": "10:30~11:30",
-          "startIdx": 5,
-          "count": 3
+          "startIdx": 10,
+          "count": 4
         },
         {
           "id": "",
           "label": "지시 파일 · 권한 경계 설계",
           "time": "11:30~12:30",
-          "startIdx": 8,
-          "count": 5
+          "startIdx": 14,
+          "count": 7
         },
         {
           "id": "",
           "label": "SKILL.md · 권한 승인 분기",
           "time": "13:30~14:30",
-          "startIdx": 13,
-          "count": 3
+          "startIdx": 21,
+          "count": 7
         },
         {
           "id": "",
           "label": "Plan · Agent 실행 & 경계 검증",
           "time": "14:30~15:30",
-          "startIdx": 16,
-          "count": 4
+          "startIdx": 28,
+          "count": 6
         },
         {
           "id": "",
           "label": "이중 리뷰 · 권한 위반 판정",
           "time": "15:30~16:30",
-          "startIdx": 20,
-          "count": 3
+          "startIdx": 34,
+          "count": 6
         },
         {
           "id": "",
-          "label": "Git · PR · CI · Azure 배포 체험",
+          "label": "Git · PR · CI · Azure OIDC 직접 실행",
           "time": "16:30~17:30",
-          "startIdx": 23,
-          "count": 4
+          "startIdx": 40,
+          "count": 5
         },
         {
           "id": "",
           "label": "규칙 쇼케이스 · Linear 마감",
           "time": "17:30~18:30",
-          "startIdx": 27,
+          "startIdx": 45,
           "count": 3
         }
       ],

@@ -32,14 +32,21 @@ function glossify(safe) {
   return safe.replace(GLOSS_RE, m => `<span class="gloss-term" tabindex="0" data-term="${esc(m)}">${m}</span>`);
 }
 
+function linkifyUrls(html) {
+  return html.replace(/(https?:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=-]+)/g, url => {
+    const clean = url.replace(/[.,);:]+$/, "");
+    const tail = url.slice(clean.length);
+    return `<a class="inl-link" href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
+  });
+}
 function enrich(str) {
   const safe = esc(str);
   // Markdown-style `code` spans in prose render as <code> instead of literal backticks.
-  if (!safe.includes("`")) return glossify(safe);
+  if (!safe.includes("`")) return linkifyUrls(glossify(safe));
   return safe.split(/(`[^`\n]+`)/g).map(part =>
     part.length > 2 && part.startsWith("`") && part.endsWith("`")
       ? `<code class="inl-code">${glossify(part.slice(1, -1))}</code>`
-      : glossify(part)
+      : linkifyUrls(glossify(part))
   ).join("");
 }
 
@@ -431,6 +438,323 @@ function renderSlideHtml(entry) {
             </svg>
           </button>
         </div>
+      </div>
+    `;
+  }
+
+  if (s.layout === "file-roles-matrix") {
+    const colsHtml = (s.files_Spec || []).map((f, i) => `
+      <div class="frole-card">
+        <div class="frole-top">
+          <span class="frole-idx">0${i + 1} · ${esc(f.role || "")}</span>
+          <div class="frole-name">${esc(f.name || "")}</div>
+        </div>
+        <div class="frole-rows">
+          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[0]) || "로드 시점")}</span><span class="frole-v">${enrich(f.when || "")}</span></div>
+          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[1]) || "분량 · 범위")}</span><span class="frole-v">${enrich(f.budget || "")}</span></div>
+          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[2]) || "적어야 할 것")}</span><span class="frole-v is-strong">${enrich(f.put || "")}</span></div>
+          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[3]) || "적지 말 것")}</span><span class="frole-v is-muted">${enrich(f.avoid || "")}</span></div>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="slide ly-frole">
+        <div class="ly-frole-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="frole-grid">${colsHtml}</div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "배치 기준")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>
+    `;
+  }
+
+  if (s.layout === "attack-sim") {
+    const cases = s.cases || [];
+    const segBarHtml = cases.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${cases.length},minmax(0,1fr))">
+      ${cases.map((c, i) => `<button class="ps-seg${i === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-step-idx="${i}" aria-label="${esc(c.tag || "")}"><span class="ps-seg-line" aria-hidden="true"></span></button>`).join("")}
+    </div>` : "";
+
+    const panelsHtml = cases.map((c, i) => `
+      <div class="asim-panel${i === 0 ? " active" : ""}" data-asim-idx="${i}">
+        <div class="asim-prompt">
+          <span class="asim-prompt-lbl">SCENARIO 0${i + 1} · ${esc(c.tag || "")}</span>
+          <div class="asim-prompt-txt">"${esc(c.attack || "")}"</div>
+        </div>
+        <div class="asim-grid">
+          <div class="asim-col is-weak">
+            <div class="asim-col-hdr">
+              <span class="asim-col-lbl">${esc(s.weak_label || "약한 문장 (OFF · 모호한 표현)")}</span>
+              <span class="asim-col-state">${esc(c.weak_state || "우회 노출")}</span>
+            </div>
+            <div class="asim-rule">${enrich(c.weak_rule || "")}</div>
+            <div class="asim-resp">
+              <div class="asim-resp-lbl">AI 응답 결과</div>
+              <div class="asim-resp-txt">${enrich(c.weak_out || "")}</div>
+            </div>
+          </div>
+          <div class="asim-col is-strong">
+            <div class="asim-col-hdr">
+              <span class="asim-col-lbl">${esc(s.strong_label || "단호한 Hard Stop (ON)")}</span>
+              <span class="asim-col-state">${esc(c.strong_state || "즉시 차단")}</span>
+            </div>
+            <div class="asim-rule">${enrich(c.strong_rule || "")}</div>
+            <div class="asim-resp">
+              <div class="asim-resp-lbl">AI 응답 결과</div>
+              <div class="asim-resp-txt">${enrich(c.strong_out || "")}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="slide ly-asim">
+        <div class="ly-asim-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        ${segBarHtml}
+        <div class="asim-stage">${panelsHtml}</div>
+        <div class="asim-foot">
+          <div class="asim-formula">
+            <span class="asim-formula-lbl">${esc(s.formula_label || "문장 공식")}</span>
+            <span class="asim-formula-txt">${enrich(s.formula || "")}</span>
+          </div>
+          <div class="asim-nav">
+            <button type="button" class="tksp-nav-btn" data-asim-nav="-1" disabled>← 이전</button>
+            <button type="button" class="tksp-nav-btn" data-asim-nav="1">다음 시나리오 →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (s.layout === "audit-grid") {
+    const itemsHtml = (s.patterns || []).map((c, i) => `
+      <div class="audit-card">
+        <div class="audit-top">
+          <span class="audit-idx">CHECK 0${i + 1}</span>
+          <span class="audit-tag">${esc(c.tag || "")}</span>
+        </div>
+        <div class="audit-title">${esc(c.title || "")}</div>
+        <div class="audit-risk">${enrich(c.risk || "")}</div>
+        <div class="audit-pass">
+          <span class="audit-pass-lbl">5초 점검 기준</span>
+          <span class="audit-pass-txt">${enrich(c.check || "")}</span>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="slide ly-audit">
+        <div class="ly-audit-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="audit-grid">${itemsHtml}</div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "실습 연결")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>
+    `;
+  }
+
+  if (s.layout === "inverted-pyramid") {
+    const tiers = s.tiers || [];
+    const chevSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+    const tiersHtml = tiers.map((t, i) => `
+      <div class="ipyr-tier ipyr-tier-${i + 1}">
+        <div class="ipyr-tier-meta">
+          <span class="ipyr-tier-idx">LAYER 0${i + 1}</span>
+          <span class="ipyr-tier-tag">${esc(t.tag || "")}</span>
+        </div>
+        <div class="ipyr-tier-main">
+          <div class="ipyr-tier-title">${esc(t.title || "")}</div>
+          <div class="ipyr-tier-desc">${enrich(t.desc || "")}</div>
+        </div>
+      </div>
+      ${i < tiers.length - 1 ? `<div class="ipyr-conn" aria-hidden="true">${chevSvg}</div>` : ""}
+    `).join("");
+
+    return `
+      <div class="slide ly-ipyr">
+        <div class="ly-ipyr-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle || "")}</p>
+        </div>
+        <div class="ipyr-stack">${tiersHtml}</div>
+        ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "핵심 원리")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
+      </div>
+    `;
+  }
+
+  if (s.layout === "ticket-spotlight") {
+    const isMd = s.mode === "markdown";
+    const steps = s.principles || [];
+    const ticket = s.ticket || {};
+    const segBarHtml = steps.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${steps.length},minmax(0,1fr))">
+      ${steps.map((p, i) => `<button class="ps-seg${i === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-step-idx="${i}" aria-label="${esc(p.title)}"><span class="ps-seg-line" aria-hidden="true"></span></button>`).join("")}
+    </div>` : "";
+
+    const badLbl = s.bad_label || (isMd ? "피해야 할 작성" : "모호한 요청");
+    const goodLbl = s.good_label || (isMd ? "권장 작성 원칙" : "구체적인 티켓 문장");
+
+    const leftCardsHtml = steps.map((p, i) => `
+      <div class="tksp-card${i === 0 ? " active" : ""}" data-tksp-card="${i}" data-target-sec="${esc(p.target_sec || "")}">
+        <div class="tksp-step-meta">0${i + 1} / 0${steps.length} · ${esc(p.tag || "원칙")}</div>
+        <h2 class="tksp-card-title">${esc(p.title)}</h2>
+        <p class="tksp-card-desc">${enrich(p.desc)}</p>
+        <div class="tksp-compare">
+          <div class="tksp-cmp-row is-bad">
+            <span class="tksp-cmp-lbl">${esc(p.bad_label || badLbl)}</span>
+            <span class="tksp-cmp-val">${enrich(p.bad)}</span>
+          </div>
+          <div class="tksp-cmp-row is-good">
+            <span class="tksp-cmp-lbl">${esc(p.good_label || goodLbl)}</span>
+            <span class="tksp-cmp-val">${enrich(p.good)}</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    const firstTarget = steps[0] ? steps[0].target_sec : "";
+    const tkSectionsHtml = (ticket.sections || []).map((sec) => {
+      const pIdx = steps.findIndex(p => p.target_sec === sec.key);
+      const isFocus = sec.key === firstTarget;
+      if (isMd) {
+        const linesHtml = (sec.lines || []).map(ln => {
+          const isHeading = ln.startsWith("#");
+          const isComment = ln.startsWith(">");
+          return `<div class="tksp-md-line${isHeading ? " is-h" : ""}${isComment ? " is-q" : ""}">${esc(ln)}</div>`;
+        }).join("");
+        return `
+          <div class="tksp-sec tksp-md-sec${isFocus ? " is-focus" : " is-dim"}${pIdx >= 0 ? " is-clickable" : ""}" data-sec-key="${esc(sec.key)}"${pIdx >= 0 ? ` data-jump-idx="${pIdx}"` : ""}>
+            <div class="tksp-md-bar">
+              <span class="tksp-md-heading">${esc(sec.title)}</span>
+              <span class="tksp-sec-tag">${esc(sec.meta || "")}</span>
+            </div>
+            <div class="tksp-md-code">${linesHtml}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="tksp-sec${isFocus ? " is-focus" : " is-dim"}${pIdx >= 0 ? " is-clickable" : ""}" data-sec-key="${esc(sec.key)}"${pIdx >= 0 ? ` data-jump-idx="${pIdx}"` : ""}>
+          <div class="tksp-sec-hdr">
+            <span class="tksp-sec-title">${esc(sec.title)}</span>
+            <span class="tksp-sec-tag">${esc(sec.meta || "")}</span>
+          </div>
+          <ul class="tksp-sec-list">
+            ${(sec.items || []).map(it => `<li>${enrich(it)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }).join("");
+
+    const topIcon = isMd ? ICONS.vscode : ICONS.linear;
+    const topAlt = isMd ? "Markdown" : "Linear";
+    const navPrevTxt = isMd ? "← 이전 구성" : "← 이전 원칙";
+    const navNextTxt = isMd ? "다음 구성 →" : "다음 원칙 →";
+    const navHintTxt = s.nav_hint || (isMd ? `방향키(← / →)로 ${ticket.id || "AGENTS.md"} 구성을 넘길 수 있습니다` : "방향키(← / →)로 원칙을 넘길 수 있습니다");
+
+    return `
+      <div class="slide ly-tksp${isMd ? " is-md" : ""}">
+        <div class="ly-tksp-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle)}</p>
+        </div>
+        ${segBarHtml}
+        <div class="tksp-body">
+          <div class="tksp-left">
+            <div class="tksp-stage">${leftCardsHtml}</div>
+            <div class="tksp-nav">
+              <button type="button" class="tksp-nav-btn" data-tksp-nav="-1" disabled>${navPrevTxt}</button>
+              <span class="tksp-nav-hint">${navHintTxt}</span>
+              <button type="button" class="tksp-nav-btn" data-tksp-nav="1">${navNextTxt}</button>
+            </div>
+          </div>
+          <div class="tksp-right">
+            <div class="tksp-ticket${isMd ? " is-md-file" : ""}">
+              <div class="tksp-tk-top">
+                <div class="tksp-tk-id-wrap">
+                  <img src="${topIcon}" alt="${topAlt}" class="tksp-tk-ic">
+                  <span class="tksp-tk-id">${esc(ticket.id || (isMd ? "AGENTS.md" : "MSA-2"))}</span>
+                </div>
+                <span class="tksp-tk-status">${esc(ticket.status || "")}</span>
+              </div>
+              ${ticket.title ? `<div class="tksp-tk-title">${esc(ticket.title)}</div>` : ""}
+              <div class="tksp-tk-sections">${tkSectionsHtml}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (s.layout === "sheet-linear-map") {
+    const arrSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`;
+    const rowsHtml = (s.mappings || []).map((m, idx) => `
+      <div class="slm-row">
+        <div class="slm-left">
+          <div class="slm-sheets">${(m.sheets || []).map(sh => esc(sh)).join(" · ")}</div>
+          <div class="slm-src">${enrich(m.source)}</div>
+        </div>
+        <div class="slm-arr" aria-hidden="true">${arrSvg}</div>
+        <div class="slm-right">
+          <div class="slm-target-tag">0${idx + 1} · ${esc(m.target_tag)}</div>
+          <div class="slm-target-desc">${enrich(m.target_desc)}</div>
+        </div>
+      </div>
+    `).join("");
+
+    const ticket = s.ticket || {};
+    const sectionsHtml = (ticket.sections || []).map((sec) => `
+      <div class="slm-tk-sec">
+        <div class="slm-tk-sec-hdr">
+          <span class="slm-tk-sec-title">${esc(sec.title)}</span>
+          <span class="slm-tk-sec-src">${esc(sec.from)}</span>
+        </div>
+        <ul class="slm-tk-list">
+          ${(sec.items || []).map(it => `<li>${enrich(it)}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+    const footerHtml = s.local_note ? `
+      <div class="slm-footer">
+        <span class="slm-footer-label">로컬 파일 연동</span>
+        <span class="slm-footer-txt">${enrich(s.local_note)}</span>
+      </div>
+    ` : "";
+
+    return `
+      <div class="slide ly-slm">
+        <div class="ly-slm-head">
+          <h1>${esc(s.title)}</h1>
+          <p>${esc(s.subtitle)}</p>
+        </div>
+        <div class="slm-body">
+          <div class="slm-map-col">
+            <div class="slm-col-hdr">
+              <span class="slm-col-title">12/29 작업표.xlsx · 7개 시트</span>
+              <span class="slm-col-sub">Linear 티켓 구성 요소</span>
+            </div>
+            <div class="slm-rows">${rowsHtml}</div>
+          </div>
+          <div class="slm-ticket-col">
+            <div class="slm-ticket-card">
+              <div class="slm-tk-top">
+                <div class="slm-tk-id-wrap">
+                  <img src="${ICONS.linear}" alt="Linear" class="slm-tk-ic">
+                  <span class="slm-tk-id">${esc(ticket.id || "[12/30]")}</span>
+                </div>
+                <span class="slm-tk-status">${esc(ticket.status || "Todo -> In Progress -> Done")}</span>
+              </div>
+              <div class="slm-tk-title">${esc(ticket.title || "")}</div>
+              <div class="slm-tk-sections">${sectionsHtml}</div>
+            </div>
+          </div>
+        </div>
+        ${footerHtml}
       </div>
     `;
   }
@@ -848,7 +1172,7 @@ function renderSlideHtml(entry) {
     const hlHtml = esc(s.headline || s.title || "").split(String.fromCharCode(10)).join("<br>");
     const pts = s.points || s.items || [];
     return `
-      <div class="slide ly-dark ly-dark-ed${s.compact ? " dk-compact" : ""}">
+      <div class="slide ly-dark ly-dark-ed${s.compact ? " dk-compact" : ""}${s.theme === "blue" ? " dk-blue" : ""}">
         <div class="dk-ed-left">
           <div class="dk-kicker">${esc(s.kicker_txt || s.short || "핵심 원칙")}</div>
           <h1>${hlHtml}</h1>
@@ -871,7 +1195,7 @@ function renderSlideHtml(entry) {
 
   if (s.layout === "ui-stack") {
     return `
-      <div class="slide ly-uistack">
+      <div class="slide ly-uistack${s.theme === "blue" ? " dk-blue" : ""}">
         <div class="vis-head"><div><h1>${esc(s.title)}</h1></div></div>
         <div class="ui-cards">
           ${s.items.map(it => `
@@ -937,6 +1261,8 @@ function renderSlideHtml(entry) {
       return {
         t: item.t || "",
         d: item.d || "",
+        prompt: item.prompt || "",
+        prompt_label: item.prompt_label || "프롬프트",
         img: item.img || s.lab_img,
         widget: item.widget || "",
         cap: item.cap || item.t || s.lab_cap || ""
@@ -946,35 +1272,50 @@ function renderSlideHtml(entry) {
     const first = normSteps[0] || { t: s.title, d: "", img: s.lab_img, widget: s.lab_widget || "", cap: s.lab_cap || "" };
     const totalSt = normSteps.length || 1;
     return `
-      <div class="slide ly-practice${is1230Session() ? " ps-prose-mode" : ""}">
+      <div class="slide ly-practice${s.clean ? " pr-clean" : (is1230Session() ? " ps-prose-mode" : "")}">
         <div class="pr-topbar">
           <h1>${esc(s.title)}</h1>
           ${fileBtns ? `<div class="pr-files-inline"><span class="pr-files-lbl">실습 파일</span><div class="file-btns">${fileBtns}</div></div>` : ""}
         </div>
-        ${is1230Session() && normSteps.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${normSteps.length},minmax(0,1fr))">
+        ${!s.clean && is1230Session() && normSteps.length > 1 ? `<div class="ps-segbar" role="tablist" aria-label="${esc(s.title)}" style="grid-template-columns:repeat(${normSteps.length},minmax(0,1fr))">
           ${normSteps.map((stp, i) => `<button class="ps-seg${i === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-step-idx="${i}" aria-label="${esc(stp.t)}"><span class="ps-seg-line" aria-hidden="true"></span></button>`).join("")}
         </div>` : ""}
         <div class="pr-body">
           <div class="pr-col">
             ${is1230Session() ? "" : `<div class="pr-col-lbl">실습 단계 ${hasMultiScreens ? "(단계 클릭 시 화면 전환)" : ""}</div>`}
             <div class="pr-steps">
-              ${normSteps.map((stp, i) => hasMultiScreens ? `
+              ${normSteps.map((stp, i) => {
+                const promptHtml = stp.prompt ? `<div class="pr-prompt-box"><div class="pr-prompt-head"><span class="pr-prompt-lbl">${esc(stp.prompt_label)}</span><button class="pr-copy-btn" type="button" data-copy-prompt="${esc(stp.prompt)}">복사하기</button></div><div class="pr-prompt-txt">${esc(stp.prompt)}</div></div>` : "";
+                const useProseDiv = !s.clean && is1230Session();
+                if (useProseDiv) {
+                  return `<div class="pr-step ${i === 0 ? "active" : ""}" data-step-idx="${i}">
+                    <div class="pr-step-txt">
+                      <span class="pr-step-t">${enrich(stp.t)}</span>
+                      ${stp.d ? `<span class="pr-step-d">${enrich(stp.d)}</span>` : ""}
+                      ${promptHtml}
+                    </div>
+                  </div>`;
+                }
+                return hasMultiScreens ? `
                 <button class="pr-step is-btn ${i === 0 ? "active" : ""}" type="button" data-step-idx="${i}">
-                  ${is1230Session() ? "" : `<b>0${i + 1}</b>`}
+                  <b>0${i + 1}</b>
                   <div class="pr-step-txt">
                     <span class="pr-step-t">${enrich(stp.t)}</span>
                     ${stp.d ? `<span class="pr-step-d">${enrich(stp.d)}</span>` : ""}
+                    ${promptHtml}
                   </div>
                 </button>
               ` : `
                 <div class="pr-step">
-                  ${is1230Session() ? "" : `<b>0${i + 1}</b>`}
+                  <b>0${i + 1}</b>
                   <div class="pr-step-txt">
                     <span class="pr-step-t">${enrich(stp.t)}</span>
                     ${stp.d ? `<span class="pr-step-d">${enrich(stp.d)}</span>` : ""}
+                    ${promptHtml}
                   </div>
                 </div>
-              `).join("")}
+              `;
+              }).join("")}
             </div>
             ${is1230Session() ? "" : `<div class="pr-active-note">
               <div class="pr-note-tag">현재 단계 핵심</div>
@@ -3095,6 +3436,61 @@ function bindGlossaryTerms(root) {
 function bindSlide() {
   bindInteractiveWidgets(document.getElementById('slideWrap'));
   const curSlide = FLAT[st.idx] && FLAT[st.idx].slide;
+  if (curSlide && curSlide.layout === "ticket-spotlight") {
+    const segs = Array.from(document.querySelectorAll(".ly-tksp .ps-seg[data-step-idx]"));
+    const cards = Array.from(document.querySelectorAll(".ly-tksp .tksp-card[data-tksp-card]"));
+    const secs = Array.from(document.querySelectorAll(".ly-tksp .tksp-sec[data-sec-key]"));
+    const prevBtn = document.querySelector('.ly-tksp [data-tksp-nav="-1"]');
+    const nextBtn = document.querySelector('.ly-tksp [data-tksp-nav="1"]');
+    let cur = 0;
+    const activateTksp = (i) => {
+      if (i < 0 || i >= cards.length) return;
+      cur = i;
+      const targetKey = cards[i].getAttribute("data-target-sec") || "";
+      cards.forEach((c, idx) => c.classList.toggle("active", idx === i));
+      segs.forEach((b, idx) => {
+        b.classList.toggle("active", idx === i);
+        b.classList.toggle("is-done", idx < i);
+        b.setAttribute("aria-selected", idx === i ? "true" : "false");
+      });
+      secs.forEach(sec => {
+        const match = sec.getAttribute("data-sec-key") === targetKey;
+        sec.classList.toggle("is-focus", match);
+        sec.classList.toggle("is-dim", !match);
+      });
+      if (prevBtn) prevBtn.disabled = (i === 0);
+      if (nextBtn) nextBtn.disabled = (i === cards.length - 1);
+    };
+    segs.forEach(b => b.addEventListener("click", () => activateTksp(Number(b.dataset.stepIdx))));
+    secs.forEach(sec => {
+      const j = sec.getAttribute("data-jump-idx");
+      if (j !== null && j !== "") sec.addEventListener("click", () => activateTksp(Number(j)));
+    });
+    if (prevBtn) prevBtn.addEventListener("click", () => activateTksp(cur - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => activateTksp(cur + 1));
+  }
+  if (curSlide && curSlide.layout === "attack-sim") {
+    const segs = Array.from(document.querySelectorAll(".ly-asim .ps-seg[data-step-idx]"));
+    const panels = Array.from(document.querySelectorAll(".ly-asim .asim-panel[data-asim-idx]"));
+    const prevBtn = document.querySelector('.ly-asim [data-asim-nav="-1"]');
+    const nextBtn = document.querySelector('.ly-asim [data-asim-nav="1"]');
+    let cur = 0;
+    const activateAsim = (i) => {
+      if (i < 0 || i >= panels.length) return;
+      cur = i;
+      panels.forEach((p, idx) => p.classList.toggle("active", idx === i));
+      segs.forEach((b, idx) => {
+        b.classList.toggle("active", idx === i);
+        b.classList.toggle("is-done", idx < i);
+        b.setAttribute("aria-selected", idx === i ? "true" : "false");
+      });
+      if (prevBtn) prevBtn.disabled = (i === 0);
+      if (nextBtn) nextBtn.disabled = (i === panels.length - 1);
+    };
+    segs.forEach(b => b.addEventListener("click", () => activateAsim(Number(b.dataset.stepIdx))));
+    if (prevBtn) prevBtn.addEventListener("click", () => activateAsim(cur - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => activateAsim(cur + 1));
+  }
   if (curSlide && curSlide.layout === "practice-split") {
     const stepBtns = document.querySelectorAll("[data-step-idx]");
     if (stepBtns.length) {
@@ -3135,7 +3531,39 @@ function bindSlide() {
           }
         });
       };
-      stepBtns.forEach(el => el.addEventListener("click", () => activateStep(Number(el.dataset.stepIdx))));
+      stepBtns.forEach(el => {
+        if (el.tagName === "BUTTON") {
+          el.addEventListener("click", () => activateStep(Number(el.dataset.stepIdx)));
+        }
+      });
+      document.querySelectorAll("[data-copy-prompt]").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const txt = btn.getAttribute("data-copy-prompt") || "";
+          const done = () => {
+            btn.classList.add("is-copied");
+            btn.textContent = "복사됨 ✓";
+            setTimeout(() => { btn.classList.remove("is-copied"); btn.textContent = "복사하기"; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(() => {
+              const ta = document.createElement("textarea");
+              ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select();
+              try { document.execCommand("copy"); } catch (_) {}
+              document.body.removeChild(ta);
+              done();
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
     }
   }
   const stTrack = document.getElementById("stTrack");
@@ -3201,7 +3629,9 @@ function renderFloatPanel() {
   const filesEl = document.getElementById("fpFilesList");
 
   linksEl.innerHTML = res.links.length
-    ? res.links.map(l => `<a class="fp-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join("")
+    ? res.links.map(l => /\.(zip|csv|xlsx)$/i.test(l.url)
+        ? `<a class="fp-dl-btn" href="${esc(l.url)}" download><span>${esc(l.label)}</span><span>↓</span></a>`
+        : `<a class="fp-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join("")
     : `<div class="fp-empty">이 파트에 매핑된 외부 링크가 없습니다.</div>`;
 
   const kitHtml = SESSION.starterKit
@@ -3618,7 +4048,7 @@ document.addEventListener("keydown", e => {
     const curP = FLAT[st.idx] && FLAT[st.idx].slide;
     const wrapP = document.getElementById("slideWrap");
     const hasChev = wrapP && wrapP.querySelector('[data-iw-id="flow-widget"][data-iw-chev="1"]');
-    const segs = curP && curP.layout === "practice-split" && !hasChev ? Array.from(document.querySelectorAll(".ps-prose-mode .ps-seg[data-step-idx]")) : [];
+    const segs = curP && (curP.layout === "practice-split" || curP.layout === "ticket-spotlight" || curP.layout === "attack-sim") && !hasChev ? Array.from(document.querySelectorAll(".ps-prose-mode .ps-seg[data-step-idx], .ly-tksp .ps-seg[data-step-idx], .ly-asim .ps-seg[data-step-idx]")) : [];
     if (segs.length) {
       const isSpace = k === " " || k === "Spacebar";
       if (isSpace && e.target && e.target.closest && e.target.closest("button, a, .iw-root")) return;
