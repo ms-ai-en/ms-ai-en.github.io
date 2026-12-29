@@ -3377,13 +3377,21 @@ function renderInteractiveWidget(widgetId, compact) {
     return '<div class="' + cls + '" data-iw-id="app-service">'
       + '<div class="iw-window wf-window">'
       + iwHead("FIG 08", "AZURE APP SERVICE · 웹 앱 실행 공간", '<span class="iw-meta" data-iw-el="ascount">1/3</span>')
-      + '<div class="wf-stage">'
-      + '<div class="wf-hero"><img class="wf-hero-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고">'
-      + '<div><div class="wf-big">Azure App Service</div><div class="wf-sub">앱을 올리면 인터넷 주소로 접속되는 웹 앱 실행 공간입니다. 서버 관리는 Azure가 맡고, 우리는 코드만 올립니다.</div></div></div>'
-      + '<div class="iw-pit-tabs wf-tabs" role="tablist" aria-label="App Service 설명">'
-      + IW_APPSVC.map((d, i) => '<button type="button" class="iw-pit-tab wf-tab' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="astab" data-iw-val="' + i + '"><em>0' + (i + 1) + '</em>' + esc(d.tab) + '</button>').join("")
+      + '<div class="wf-stage ci-stage">'
+      + '<div class="wf-big">Azure App Service</div>'
+      + '<div class="as-flow">'
+      + '<div class="ci-src"><div><b>내 코드</b><small>서버 설치 없이 올리기만</small></div><div><b>일회용 출입증</b><small>영구 비밀번호 없이 배포</small></div></div>'
+      + '<span class="as-line" aria-hidden="true"></span>'
+      + '<div class="ci-gate as-gate"><img class="ci-logo" src="./images/logo_azure_app_service.svg" alt="Azure App Service 로고"><b>웹 앱 실행 공간</b><small>서버 관리는 Azure가 맡음</small></div>'
+      + '<span class="as-line" aria-hidden="true"></span>'
+      + '<div class="ci-dest"><span class="ci-main">인터넷 주소</span><b>접속해서 확인</b><small>/health 200 확인</small></div>'
       + '</div>'
-      + '<div class="wf-detail" aria-live="polite"><b data-iw-field="astitle">' + esc(f.title) + '</b><span data-iw-field="asbody">' + esc(f.body) + '</span><span class="wf-tip" data-iw-field="astip">' + esc(f.tip) + '</span></div>'
+      + '<div class="ci-bottom">'
+      + '<div class="ci-cards as-cards" role="tablist" aria-label="App Service 설명">'
+      + IW_APPSVC.map((d, i) => '<button type="button" class="ci-card' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="astab" data-iw-val="' + i + '"><span class="ci-card-k">0' + (i + 1) + '</span><span class="ci-card-t">' + esc(d.tab) + '</span></button>').join("")
+      + '</div>'
+      + '<div class="ci-detail" aria-live="polite"><b data-iw-field="astitle">' + esc(f.title) + '</b><span data-iw-field="asbody">' + esc(f.body) + '</span><span class="ci-tip" data-iw-field="astip">' + esc(f.tip) + '</span></div>'
+      + '</div>'
       + '</div></div></div>';
   }
 

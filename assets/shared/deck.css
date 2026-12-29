@@ -3836,3 +3836,11 @@ button.circ-node:not(.is-active){opacity:.45}
 .ci-tip{font-size:13px;color:#525866}
 
 .ci-dest .ci-logo{width:84px;height:84px}
+
+/* app-service: same language as cicd-gate, no sankey */
+.as-flow{display:flex;align-items:center;gap:10px}
+.as-line{flex:1;height:2px;min-width:60px;background:linear-gradient(90deg,#D7DAE1,#525866)}
+.as-gate{padding:36px 34px}
+.as-cards{grid-template-rows:1fr 1fr 1fr}
+.as-cards .ci-card{padding:13px 20px}
+.as-gate .ci-logo{width:88px;height:88px}
