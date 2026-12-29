@@ -613,8 +613,8 @@ function renderSlideHtml(entry) {
     return `
       <div class="slide ly-tkd">
         <div class="ly-tkd-head"><h1>${esc(s.title)}</h1><p>${esc(s.subtitle)}</p></div>
-        <div class="tkd-subs">${subHtml}</div>
-        <div class="tkd-principles">${principleHtml}</div>
+        <div class="tkd-subs${subs.length === 1 ? " is-single" : ""}">${subHtml}</div>
+        <div class="tkd-principles${principles.length === 4 ? " is-quad" : ""}">${principleHtml}</div>
       </div>`;
   }
 

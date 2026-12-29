@@ -3193,21 +3193,21 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 }
 .tksp-stage{
   flex:1;min-height:0;background:var(--soft);border:0;border-radius:10px;
-  padding:24px;display:flex;flex-direction:column;justify-content:center;
+  padding:36px 32px;display:flex;flex-direction:column;justify-content:center;
 }
-.tksp-card{display:none;flex-direction:column;gap:14px}
+.tksp-card{display:none;flex-direction:column;gap:20px}
 .tksp-card.active{display:flex;animation:tkspFadeUp .32s var(--ease) both}
 @keyframes tkspFadeUp{
   from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
 }
 .tksp-step-meta{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--muted)}
-.tksp-card-title{margin:0;font-size:18px;font-weight:800;line-height:1.35;color:var(--ink)}
-.tksp-card-desc{margin:0;font-size:15px;line-height:1.65;color:#3F4451;font-weight:500}
+.tksp-card-title{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:800;line-height:1.35;color:var(--ink)}
+.tksp-card-desc{margin:0;font-size:15px;line-height:1.75;color:#3F4451;font-weight:500}
 
-.tksp-compare{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.tksp-compare{display:flex;flex-direction:column;gap:12px;margin-top:8px}
 .tksp-cmp-row{
-  background:var(--canvas);border:0;border-radius:8px;padding:12px 16px;
+  background:var(--canvas);border:0;border-radius:8px;padding:18px 20px;
   display:flex;flex-direction:column;gap:4px;
 }
 .tksp-cmp-lbl{font-size:13px;font-weight:800;color:var(--muted)}
@@ -3243,14 +3243,15 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .tksp-tk-status{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
 .tksp-tk-title{font-size:18px;font-weight:800;line-height:1.35;color:var(--ink);flex:none}
 
-.tksp-tk-sections{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tksp-tk-sections{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
 .tksp-sec{
-  background:#EAEAEF;border:0;border-radius:8px;padding:11px 15px;
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  background:#EAEAEF;border:0;border-radius:8px;padding:14px 18px;
   transition:opacity .32s var(--ease), transform .32s var(--ease), background-color .32s var(--ease), box-shadow .32s var(--ease);
 }
 .tksp-sec.is-clickable{cursor:pointer}
-.tksp-sec.is-dim{opacity:.42;transform:scale(.99)}
-.tksp-sec.is-dim:hover{opacity:.72}
+.tksp-sec.is-dim{opacity:.78;transform:scale(.99)}
+.tksp-sec.is-dim:hover{opacity:.92}
 .tksp-sec.is-focus{
   background:var(--canvas);opacity:1;
   transform:translateX(-6px) scale(1.015);
@@ -3265,14 +3266,14 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .tksp-sec.is-focus .tksp-sec-list li{color:var(--ink);font-weight:500}
 
 /* ===== MARKDOWN MOCKUP MODE FOR ly-tksp (Vincs DTCG Achromatic) ===== */
-.ly-tksp.is-md .tksp-ticket.is-md-file{gap:10px;padding:16px 18px}
-.ly-tksp.is-md .tksp-tk-sections{gap:7px}
-.tksp-md-sec{padding:10px 14px}
+.ly-tksp.is-md .tksp-ticket.is-md-file{gap:12px;padding:20px 22px}
+.ly-tksp.is-md .tksp-tk-sections{gap:10px}
+.tksp-md-sec{padding:14px 18px}
 .tksp-md-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 .tksp-md-heading{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--ink)}
-.tksp-md-code{display:flex;flex-direction:column;gap:2px}
+.tksp-md-code{display:flex;flex-direction:column;gap:5px}
 .tksp-md-line{
-  font-family:var(--mono);font-size:13px;line-height:1.42;color:#3F4451;
+  font-family:var(--mono);font-size:13px;line-height:1.6;color:#3F4451;
   white-space:pre-wrap;word-break:break-word;
 }
 .tksp-md-line.is-h{font-weight:800;color:var(--ink)}
@@ -3475,3 +3476,11 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-tkd:has(.tkd-principle[data-tkd-target="boundary"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part^="boundary"],
 .ly-tkd:has(.tkd-principle[data-tkd-target="commands"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="commands"],
 .ly-tkd:has(.tkd-principle[data-tkd-target="gate"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="gate"]{background:#E4E4E7}
+
+.tkd-subs.is-single{grid-template-columns:1fr}
+.tkd-principles.is-quad{grid-template-columns:1fr 1fr}
+.ly-tkd:has(.tkd-principle[data-tkd-target="budget"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="budget"],
+.ly-tkd:has(.tkd-principle[data-tkd-target="guard"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="guard"],
+.ly-tkd:has(.tkd-principle[data-tkd-target="route"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="route"]{background:#E4E4E7}
+
+.ly-tksp .ps-segbar{display:none}
