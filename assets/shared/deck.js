@@ -691,33 +691,27 @@ function renderSlideHtml(entry) {
   }
 
   if (s.layout === "sheet-linear-map") {
-    const arrSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`;
-    const rowsHtml = (s.mappings || []).map((m, idx) => `
-      <div class="slm-row">
-        <div class="slm-left">
-          <div class="slm-sheets">${(m.sheets || []).map(sh => esc(sh)).join(" · ")}</div>
-          <div class="slm-src">${enrich(m.source)}</div>
-        </div>
-        <div class="slm-arr" aria-hidden="true">${arrSvg}</div>
-        <div class="slm-right">
-          <div class="slm-target-tag">0${idx + 1} · ${esc(m.target_tag)}</div>
-          <div class="slm-target-desc">${enrich(m.target_desc)}</div>
-        </div>
-      </div>
-    `).join("");
-
+    const flowColor = { blue: "#2563EB", indigo: "#6366F1", rose: "#E11D48", teal: "#0F766E" };
+    const flowSvg = (tone) => `<svg class="slm-flow-svg" viewBox="0 0 56 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C 28 12, 28 34, 56 34 L 56 66 C 28 66, 28 88, 0 88 Z" fill="${flowColor[tone] || "#2563EB"}"/></svg>`;
     const ticket = s.ticket || {};
-    const sectionsHtml = (ticket.sections || []).map((sec) => `
-      <div class="slm-tk-sec">
-        <div class="slm-tk-sec-hdr">
-          <span class="slm-tk-sec-title">${esc(sec.title)}</span>
-          <span class="slm-tk-sec-src">${esc(sec.from)}</span>
-        </div>
-        <ul class="slm-tk-list">
-          ${(sec.items || []).map(it => `<li>${enrich(it)}</li>`).join("")}
-        </ul>
+    const rowsHtml = (s.mappings || []).map((m, idx) => {
+      const sec = (ticket.sections || [])[idx] || {};
+      return `
+      <div class="slm-src-card" data-slm-row="${idx}" tabindex="0">
+        <div class="slm-sheets">${(m.sheets || []).map(sh => esc(sh)).join(" · ")}</div>
+        <div class="slm-src">${enrich(m.source)}</div>
       </div>
-    `).join("");
+      <div class="slm-flow" data-slm-row="${idx}">${flowSvg(m.tone)}</div>
+      <div class="slm-el-card" data-slm-row="${idx}" tabindex="0">
+        <div class="slm-target-tag">0${idx + 1} · ${esc(m.target_tag)}</div>
+        <div class="slm-target-desc">${enrich(m.target_desc)}</div>
+      </div>
+      <div class="slm-flow" data-slm-row="${idx}">${flowSvg(m.tone)}</div>
+      <div class="slm-tk-sec" data-slm-row="${idx}" tabindex="0">
+        <div class="slm-tk-sec-title">${esc(sec.title || "")}</div>
+        <ul class="slm-tk-list">${(sec.items || []).map(it => `<li>${enrich(it)}</li>`).join("")}</ul>
+      </div>`;
+    }).join("");
 
     const footerHtml = s.local_note ? `
       <div class="slm-footer">
@@ -733,26 +727,12 @@ function renderSlideHtml(entry) {
           <p>${esc(s.subtitle)}</p>
         </div>
         <div class="slm-body">
-          <div class="slm-map-col">
-            <div class="slm-col-hdr">
-              <span class="slm-col-title">12/29 작업표.xlsx · 7개 시트</span>
-              <span class="slm-col-sub">Linear 티켓 구성 요소</span>
-            </div>
-            <div class="slm-rows">${rowsHtml}</div>
-          </div>
-          <div class="slm-ticket-col">
-            <div class="slm-ticket-card">
-              <div class="slm-tk-top">
-                <div class="slm-tk-id-wrap">
-                  <img src="${ICONS.linear}" alt="Linear" class="slm-tk-ic">
-                  <span class="slm-tk-id">${esc(ticket.id || "[12/30]")}</span>
-                </div>
-                <span class="slm-tk-status">${esc(ticket.status || "Todo -> In Progress -> Done")}</span>
-              </div>
-              <div class="slm-tk-title">${esc(ticket.title || "")}</div>
-              <div class="slm-tk-sections">${sectionsHtml}</div>
-            </div>
-          </div>
+          <div class="slm-col-hdr"><span class="slm-col-title">작업표</span><span class="slm-col-sub">12/29 작업표.xlsx · 7개 시트</span></div>
+          <div></div>
+          <div class="slm-col-hdr"><span class="slm-col-title">티켓 구성 요소</span><span class="slm-col-sub">항목에 올리면 흐름이 강조됩니다</span></div>
+          <div></div>
+          <div class="slm-col-hdr slm-col-hdr-ticket"><span class="slm-col-title">완성 티켓</span><span class="slm-col-sub">${esc(ticket.id || "[12/30]")} ${esc(ticket.title || "")} · ${esc(ticket.status || "")}</span></div>
+          ${rowsHtml}
         </div>
         ${footerHtml}
       </div>
