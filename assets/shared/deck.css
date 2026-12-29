@@ -3533,3 +3533,27 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ly-tkd:has(.tkd-principle[data-tkd-target="route"]:is(:hover,:focus-visible)) .tkd-row[data-tkd-part="route"]{background:#E4E4E7}
 
 .ly-tksp .ps-segbar{display:none}
+
+/* 03-7 4단계 우회 공격 클릭 복사 */
+.atk-root{background:#fff;border-radius:12px;padding:22px 24px;color:#262A34;width:100%}
+.atk-head{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.atk-head b{font-size:28px;letter-spacing:-.02em}
+.atk-head span{font-size:15px;font-weight:600;color:#525866}
+.atk-body{display:grid;grid-template-columns:1fr 220px;gap:14px}
+.atk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atk-item{display:flex;align-items:center;gap:12px;text-align:left;background:#F4F4F5;border:0;border-radius:10px;padding:16px 18px;cursor:pointer;font-family:inherit;color:#262A34;transition:background .15s,transform .15s}
+.atk-item:hover,.atk-item:focus-visible{background:#E4E4E7;transform:translateY(-2px);outline:none}
+.atk-item.is-copied{background:#262A34;color:#fff}
+.atk-num{font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:800;color:#525866}
+.atk-item.is-copied .atk-num{color:#D4D4D8}
+.atk-label{flex:1;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.atk-copy{font-size:13px;font-weight:700;color:#525866;white-space:nowrap}
+.atk-item.is-copied .atk-copy{color:#fff}
+.atk-side{background:#262A34;color:#fff;border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.atk-side b{font-size:20px;line-height:1.4}
+.atk-side span{font-size:14px;line-height:1.55;font-weight:600;color:#D4D4D8}
+.atk-foot{margin-top:14px;background:#F4F4F5;border-radius:10px;padding:14px;text-align:center;font-size:15px;font-weight:700}
+.atk-item.is-picked{background:#E4E4E7}
+.atk-item.is-picked .atk-num{color:#262A34}
+.atk-item.is-picked .atk-copy{color:#262A34}
+.atk-item.is-copied{background:#262A34;color:#fff}
