@@ -1055,7 +1055,7 @@ function renderSlideHtml(entry) {
             <span class="sec-time">${esc(g.time)}</span>
           </div>
           <h1>${esc(g.label)}</h1>
-          <p class="goal">${enrich(s.goal)}</p>
+          ${s.hide_goal ? "" : `<p class="goal">${enrich(s.goal)}</p>`}
         </div>
         <div class="sec-right">
           <div class="sec-jumps-lbl">이 파트 구성</div>
@@ -3292,6 +3292,8 @@ function renderInteractiveWidget(widgetId, compact) {
       + '<div class="iw-dark-title iw-dark-title-sm"><small data-iw-field="prkicker">' + esc(f.kicker) + '</small><b data-iw-field="prtitle">' + esc(f.title) + '</b></div>'
       + '<div class="iw-dr-feedback" data-iw-field="prbody">' + esc(f.body) + '</div>'
       + '<div class="iw-dark-tip" data-iw-field="prtip">' + esc(f.tip) + '</div>'
+      + '<div class="pr-bottom"><div class="pr-bottom-row"><span><b>Files changed</b> 바뀐 파일이 내 범위 안인가</span><span><b>Checks</b> 초록 체크가 떴는가</span><span><b>Conversation</b> 지적마다 판정을 골랐는가</span></div>'
+      + '<div class="pr-bottom-rule">세 탭을 다 확인한 뒤에만 합치기 버튼을 누릅니다. 머지만 사람이 클릭합니다.</div></div>'
       + '</div></aside>'
       + '</div></div></div>';
   }
@@ -3324,8 +3326,9 @@ function renderInteractiveWidget(widgetId, compact) {
       + '<div class="wf-big">CI와 CD</div>'
       + '<div class="wf-funnel">'
       + '<div class="wf-src"><b>PR 변경</b><small>자동 검사 1차</small><b>머지된 변경</b><small>배포 전 검사 2차</small></div>'
-      + '<svg class="wf-funnel-svg" viewBox="0 0 220 140" preserveAspectRatio="none" aria-hidden="true">'
-      + [18, 38, 58, 82, 102, 122].map(y => '<path d="M0 ' + y + ' C 90 ' + y + ', 130 70, 220 70" fill="none" stroke="#525866" stroke-width="1.2" opacity="0.55"/>').join("")
+      + '<svg class="wf-funnel-svg" viewBox="0 0 260 180" preserveAspectRatio="none" aria-hidden="true">'
+      + [8, 28, 48, 68, 88, 112, 132, 152, 172].map((y,i) => '<path d="M0 ' + y + ' C 110 ' + y + ', 150 90, 260 90" fill="none" stroke="' + (i%2 ? '#3F4451' : '#262A34') + '" stroke-width="2.4" opacity="0.75"/>').join("")
+      + [30,70,110,150].map((x,i) => '<circle cx="' + x + '" cy="' + (38+i*34) + '" r="5" fill="#262A34"/>').join("")
       + '</svg>'
       + '<div class="wf-gate"><img class="wf-logo" src="./images/logo_githubactions.svg" alt="GitHub Actions 로고"><b>검사 게이트</b><small>실패하면 차단</small></div>'
       + '<div class="wf-dots" aria-hidden="true">' + '<i></i>'.repeat(7) + '</div>'
