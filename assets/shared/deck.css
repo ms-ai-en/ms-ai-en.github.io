@@ -3321,32 +3321,79 @@ body, .slide, .slide h1, .slide h2, .slide h3, .slide h4, .slide p, .slide li,
 .ipyr-foot-lbl{font-family:var(--mono);font-size:13px;font-weight:800;color:#D4D4D8;flex:none}
 .ipyr-foot-txt{font-size:15px;line-height:1.5;color:var(--canvas);font-weight:600}
 
-/* ===== 3-FILE ROLES MATRIX (ly-frole · Vincs DTCG Achromatic) ===== */
+/* ===== 3-FILE ROLES MATRIX (ly-frole · Vincs DTCG Achromatic) =====
+   scope(03-4): 읽히는 범위를 띠 높이로, gate(04-4): 위험도를 명도 단계와
+   계단 배치로 표현한다. 색은 쓰지 않고 무채색 토큰만 사용한다. */
 .ly-frole{
   height:100%;padding:24px 44px 20px;display:flex;flex-direction:column;gap:14px;
   background:var(--canvas);color:var(--ink);
 }
-.ly-frole-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex:none}
+.ly-frole-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex:none}
 .ly-frole-head h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:var(--ink)}
-.ly-frole-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:right;line-height:1.45;max-width:420px}
+.ly-frole-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:right;line-height:1.5;max-width:440px}
+
+.frole-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.frole-segs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.frole-seg{
+  border:0;border-radius:8px;padding:10px 14px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  font-size:15px;font-weight:800;line-height:1.4;
+  transition:transform .18s var(--ease);
+}
+.frole-seg-desc{font-size:13px;font-weight:600;text-align:right}
+.ly-frole.is-scope .frole-seg.is-0{height:72px;background:var(--ink);color:var(--canvas)}
+.ly-frole.is-scope .frole-seg.is-1{height:54px;background:var(--muted);color:var(--canvas)}
+.ly-frole.is-scope .frole-seg.is-2{height:38px;background:#E4E4E7;color:var(--ink)}
+.ly-frole.is-gate .frole-seg{height:40px}
+.ly-frole.is-gate .frole-seg.is-0{background:#E4E4E7;color:var(--ink)}
+.ly-frole.is-gate .frole-seg.is-1{background:var(--muted);color:var(--canvas);justify-content:center}
+.ly-frole.is-gate .frole-seg.is-2{background:var(--ink);color:var(--canvas);justify-content:flex-end}
 
 .frole-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .frole-card{
   background:var(--soft);border:0;border-radius:10px;padding:18px;
-  display:flex;flex-direction:column;gap:12px;min-height:0;
+  display:flex;flex-direction:column;gap:12px;min-height:0;outline:none;
+  transition:transform .18s var(--ease);
 }
+.frole-card:hover,.frole-card:focus-visible{transform:translateY(-3px)}
+.ly-frole.is-gate .frole-card[data-frole-idx="1"]{margin-top:28px}
+.ly-frole.is-gate .frole-card[data-frole-idx="2"]{margin-top:56px}
+.frole-card.is-stop{background:var(--ink);color:var(--canvas)}
 .frole-top{display:flex;flex-direction:column;gap:4px;flex:none}
 .frole-idx{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--muted)}
-.frole-name{font-family:var(--mono);font-size:18px;font-weight:800;line-height:1.3;color:var(--ink);word-break:break-all}
-.frole-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.frole-card.is-stop .frole-idx{color:#D4D4D8}
+.frole-name{font-family:var(--mono);font-size:18px;font-weight:800;line-height:1.35;word-break:break-all;min-height:48px}
+.frole-rows{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
 .frole-row{
-  background:var(--canvas);border:0;border-radius:8px;padding:10px 12px;
-  display:flex;flex-direction:column;gap:3px;
+  background:var(--canvas);border:0;border-radius:8px;padding:11px 13px;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
 }
+.ly-frole.is-scope .frole-row,.ly-frole.is-gate .frole-row{flex:1}
+.frole-card.is-stop .frole-row{background:#3F4451}
 .frole-k{font-size:13px;font-weight:800;color:var(--muted)}
+.frole-card.is-stop .frole-k{color:#D4D4D8}
 .frole-v{font-size:15px;line-height:1.45;color:#3F4451;font-weight:500}
 .frole-v.is-strong{color:var(--ink);font-weight:700}
 .frole-v.is-muted{color:var(--muted)}
+.frole-card.is-stop .frole-v{color:var(--canvas)}
+.frole-budget{
+  flex:none;display:flex;gap:8px;align-items:baseline;
+  font-size:13px;font-weight:600;color:var(--muted);padding:2px 2px 0;
+}
+.frole-budget-lbl{font-weight:800;color:var(--ink)}
+.frole-stop{
+  background:var(--canvas);color:var(--ink);border:0;border-radius:8px;
+  padding:11px 13px;display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:800;line-height:1.45;
+}
+.frole-stop-mark{
+  flex:none;width:14px;height:14px;background:var(--ink);
+  clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+}
+/* 카드에 올리면 위쪽 구간 띠가 함께 움직여 연결을 보여 준다 */
+.frole-body:has(.frole-card[data-frole-idx="0"]:is(:hover,:focus-visible)) .frole-seg[data-frole-idx="0"],
+.frole-body:has(.frole-card[data-frole-idx="1"]:is(:hover,:focus-visible)) .frole-seg[data-frole-idx="1"],
+.frole-body:has(.frole-card[data-frole-idx="2"]:is(:hover,:focus-visible)) .frole-seg[data-frole-idx="2"]{transform:translateY(-3px)}
 
 /* ===== ATTACK SIMULATION SPOTLIGHT (ly-asim · Vincs DTCG Achromatic) ===== */
 .ly-asim{

@@ -443,28 +443,46 @@ function renderSlideHtml(entry) {
   }
 
   if (s.layout === "file-roles-matrix") {
-    const colsHtml = (s.files_Spec || []).map((f, i) => `
-      <div class="frole-card">
+    const variant = s.variant === "gate" ? "gate" : "scope";
+    const specs = s.files_Spec || [];
+    const rowHtml = (label, value, cls) => `
+          <div class="frole-row"><span class="frole-k">${esc(label)}</span><span class="frole-v ${cls || ""}">${enrich(value || "")}</span></div>`;
+    const segsHtml = specs.map((f, i) => `
+        <div class="frole-seg is-${i}" data-frole-idx="${i}"><span>${esc(f.seg || "")}</span>${f.seg_desc ? `<span class="frole-seg-desc">${esc(f.seg_desc)}</span>` : ""}</div>`).join("");
+    const colsHtml = specs.map((f, i) => {
+      const rowsHtml = variant === "gate"
+        ? (i === specs.length - 1
+          ? `<div class="frole-stop"><span class="frole-stop-mark" aria-hidden="true"></span><span>${enrich(f.when || "")}</span></div>`
+          : rowHtml((s.row_labels && s.row_labels[0]) || "실행 방식", f.when, "is-strong"))
+          + rowHtml((s.row_labels && s.row_labels[1]) || "허용 도구 · 작업", f.budget)
+          + rowHtml((s.row_labels && s.row_labels[2]) || "Harbor 실무 예시", f.put)
+          + rowHtml((s.row_labels && s.row_labels[3]) || "주의 · 금지선", f.avoid, "is-muted")
+        : rowHtml("적어야 할 것", f.put, "is-strong")
+          + rowHtml("적지 말 것", f.avoid, "is-muted")
+          + `<div class="frole-budget"><span class="frole-budget-lbl">분량</span><span>${enrich(f.budget || "")}</span></div>`;
+      return `
+      <div class="frole-card${variant === "gate" && i === specs.length - 1 ? " is-stop" : ""}" data-frole-idx="${i}" tabindex="0">
         <div class="frole-top">
           <span class="frole-idx">0${i + 1} · ${esc(f.role || "")}</span>
           <div class="frole-name">${esc(f.name || "")}</div>
         </div>
-        <div class="frole-rows">
-          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[0]) || "로드 시점")}</span><span class="frole-v">${enrich(f.when || "")}</span></div>
-          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[1]) || "분량 · 범위")}</span><span class="frole-v">${enrich(f.budget || "")}</span></div>
-          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[2]) || "적어야 할 것")}</span><span class="frole-v is-strong">${enrich(f.put || "")}</span></div>
-          <div class="frole-row"><span class="frole-k">${esc((s.row_labels && s.row_labels[3]) || "적지 말 것")}</span><span class="frole-v is-muted">${enrich(f.avoid || "")}</span></div>
+        <div class="frole-rows">${rowsHtml}
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
 
     return `
-      <div class="slide ly-frole">
+      <div class="slide ly-frole is-${variant}">
         <div class="ly-frole-head">
           <h1>${esc(s.title)}</h1>
           <p>${esc(s.subtitle || "")}</p>
         </div>
-        <div class="frole-grid">${colsHtml}</div>
+        <div class="frole-body">
+          <div class="frole-segs">${segsHtml}
+          </div>
+          <div class="frole-grid">${colsHtml}
+          </div>
+        </div>
         ${s.takeaway ? `<div class="ipyr-foot"><span class="ipyr-foot-lbl">${esc(s.takeaway_label || "배치 기준")}</span><span class="ipyr-foot-txt">${enrich(s.takeaway)}</span></div>` : ""}
       </div>
     `;
