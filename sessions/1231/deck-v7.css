@@ -199,3 +199,135 @@
   .ly-practice.ps-prose-mode:has(.ps-seg[aria-label="주제 확정과 문서 1장 쓰기"]) .pr-prompt-box { margin: 0 !important; }
   .ly-practice.ps-prose-mode:has(.ps-seg[aria-label="주제 확정과 문서 1장 쓰기"]) .pr-prompt-txt { line-height: 1.4 !important; }
 }
+
+/* ===== 1231 전용 도식 재설계 (01-2 세 층, 00-2 오늘의 흐름, 04-2 공격 시뮬레이션) ===== */
+
+/* 01-2 세 층: 본인 Foundry 리소스 > 내 프로젝트 > 에이전트 */
+.h1231-root{display:flex;flex-direction:column;min-height:0;width:100%;height:100%}
+.h1231-window{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;background:#FFFFFF;border-radius:12px;padding:26px 30px}
+.h1231-head{flex:none}
+.h1231-title{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#262A34}
+.h1231-sub{margin-top:6px;font-size:16px;line-height:1.5;color:#525866}
+.h1231-flow{flex:1.35;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch}
+.h1231-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font:inherit;color:#262A34;
+  background:#FFFFFF;border:1.5px solid #C9CBD3;border-radius:14px;padding:22px 24px;cursor:pointer}
+.h1231-card:hover{background:#F7F7F8}
+.h1231-card.is-active{border-color:#4F46E5;box-shadow:inset 0 0 0 1.5px #4F46E5;background:#FFFFFF}
+.h1231-card:focus-visible{outline:3px solid #4F46E5;outline-offset:3px}
+.h1231-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.h1231-num{font-size:16px;font-weight:800;color:#525866;letter-spacing:.04em}
+.h1231-card.is-active .h1231-num{color:#4F46E5}
+.h1231-owner{font-size:14px;font-weight:700;color:#3F4451;background:#F4F4F5;border-radius:999px;padding:4px 12px}
+.h1231-name{font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#262A34}
+.h1231-contains{font-size:16px;font-weight:700;color:#3F4451;display:flex;align-items:center;gap:8px}
+.h1231-contains-k{font-size:14px;font-weight:800;color:#525866;border:1px solid #C9CBD3;border-radius:6px;padding:1px 7px}
+.h1231-items{margin-top:auto;display:flex;flex-direction:column;gap:8px;width:100%}
+.h1231-item{font-size:16px;line-height:1.4;font-weight:600;color:#262A34;background:#F4F4F5;border-radius:8px;padding:9px 12px}
+.h1231-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 8px}
+.h1231-arrow-label{font-size:14px;font-weight:700;color:#525866;white-space:nowrap}
+.h1231-arrow-line{position:relative;display:block;width:100%;height:2px;background:#8A8F9C}
+.h1231-arrow-line::after{content:"";position:absolute;right:-1px;top:50%;width:10px;height:10px;border-top:2px solid #8A8F9C;border-right:2px solid #8A8F9C;transform:translateY(-50%) rotate(45deg)}
+.h1231-detail{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px;row-gap:8px;
+  background:#F4F4F5;border-radius:14px;padding:22px 26px}
+.h1231-detail-head{grid-column:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.h1231-detail-num{font-size:16px;font-weight:800;color:#FFFFFF;background:#4F46E5;border-radius:8px;padding:3px 10px}
+.h1231-detail-title{font-size:22px;font-weight:800;color:#262A34}
+.h1231-detail-owner{font-size:14px;font-weight:700;color:#525866}
+.h1231-detail-desc{grid-column:1;margin:0;font-size:17px;line-height:1.55;color:#3F4451;align-self:start}
+.h1231-detail-rows{grid-column:2;grid-row:1 / span 2;margin:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.h1231-detail-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:baseline;background:#FFFFFF;border-radius:8px;padding:9px 14px}
+.h1231-detail-row dt{font-size:14px;font-weight:800;color:#525866}
+.h1231-detail-row dd{margin:0;font-size:16px;line-height:1.45;color:#262A34}
+.h1231-foot{flex:none;display:flex;align-items:center;gap:18px;font-size:16px;color:#3F4451}
+.h1231-foot b{color:#262A34}
+.h1231-foot-sep{width:1px;height:18px;background:#C9CBD3}
+
+/* 00-2 오늘의 흐름: 어두운 구역을 밝은 면으로, 작은 글자를 키운다 */
+.ff-zone-local{background:#F4F4F5 !important;color:#262A34 !important}
+.ff-zone-badge-dark{color:#3F4451 !important}
+.ff-zone-local .ff-arrow{color:#525866 !important}
+.ff-zone-local .ff-card{background:#FFFFFF !important;color:#262A34 !important;border:1px solid #D9DAE0 !important}
+.ff-zone-local .ff-card:hover{background:#F7F7F8 !important}
+.ff-zone-local .ff-card.is-active{background:#FFFFFF !important;box-shadow:inset 0 0 0 2px #262A34 !important}
+.ff-zone-local .ff-card:focus-visible{outline-color:#262A34 !important}
+.ff-zone-local .ff-card-num,.ff-zone-local .ff-card-summary,.ff-zone-local .ff-card-time{color:#525866 !important}
+.ff-zone-local .ff-card.is-active .ff-card-num{color:#262A34 !important}
+.ff-zone-cloud .ff-card{background:#FFFFFF !important;border:1px solid #D9DAE0 !important}
+.ff-card-title{font-size:22px !important}
+.ff-card-summary,.ff-card-time,.ff-card-num,.ff-zone-badge,.ff-chip,.ff-loop-label,.ff-bridge-badge,.ff-detail-time,.ff-subtitle{font-size:14px !important}
+.ff-detail-line{font-size:16px !important}
+.ff-detail-title{font-size:22px !important}
+.ff-loop{height:26px !important}
+.ff-loop-label{top:10px !important}
+
+/* 04-2: 비어 있던 비교 칸을 실패/통과 기준으로 채우고 밝은 면으로 바꾼다 */
+.a1231-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:20px !important}
+.a1231-col{display:flex;flex-direction:column;justify-content:center;gap:18px;border-radius:14px;padding:28px 30px;background:#FFFFFF;border:1.5px solid #D9DAE0;min-height:0}
+.a1231-col.is-fail{border-top:6px solid #A94409}
+.a1231-col.is-pass{border-top:6px solid #1F7A4C}
+.a1231-col-head{display:flex;align-items:center;gap:12px}
+.a1231-mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:800;color:#FFFFFF}
+.a1231-col.is-fail .a1231-mark{background:#A94409}
+.a1231-col.is-pass .a1231-mark{background:#1F7A4C}
+.a1231-col-title{font-size:22px;font-weight:800;color:#262A34}
+.a1231-text{margin:0;font-size:22px;line-height:1.5;font-weight:600;color:#262A34}
+.a1231-slide .asim-prompt-lbl{font-size:14px !important}
+.a1231-slide .asim-prompt-txt{font-size:22px !important}
+.a1231-slide .asim-formula-txt{font-size:16px !important}
+
+@media (max-height: 780px) {
+  .h1231-window{padding:18px 22px;gap:12px}
+  .h1231-card{padding:16px 18px;gap:8px}
+  .h1231-name{font-size:22px}
+  .h1231-item{padding:7px 10px}
+  .h1231-detail{padding:16px 20px}
+  .h1231-detail-desc{font-size:16px}
+  .h1231-detail-row{padding:7px 12px}
+  .a1231-col{padding:20px 22px;gap:12px}
+  .a1231-text{font-size:20px}
+}
+
+/* 1280x720: 01-2 카드와 설명 겹침, 00-2 아래 구역 잘림과 재시험 문구 겹침 보정 */
+@media (max-height: 780px) {
+  .h1231-window{padding:16px 20px;gap:10px}
+  .h1231-sub{font-size:15px;margin-top:4px}
+  .h1231-flow{flex:1.6}
+  .h1231-card{padding:14px 16px;gap:6px}
+  .h1231-name{font-size:22px}
+  .h1231-items{gap:6px}
+  .h1231-item{font-size:15px;padding:6px 10px}
+  .h1231-detail{flex:1;padding:12px 18px;row-gap:4px}
+  .h1231-detail-desc{font-size:15px;line-height:1.45}
+  .h1231-detail-rows{gap:6px}
+  .h1231-detail-row{padding:6px 12px}
+  .h1231-detail-row dd{font-size:15px}
+  .h1231-foot{font-size:15px}
+
+  .ff-window{gap:6px !important;padding:12px 18px !important}
+  .ff-zone{padding:8px 14px !important;gap:5px !important}
+  .ff-card{padding:8px 12px !important;gap:2px !important}
+  .ff-zone-local{flex-grow:1 !important}
+  .ff-loop{height:20px !important;margin-top:2px !important}
+  .ff-loop-label{top:4px !important}
+  .ff-detail{padding:8px 14px !important}
+}
+
+@media (max-height: 780px) {
+  .h1231-card-top{gap:6px}
+  .h1231-owner{padding:2px 9px}
+  .h1231-card{gap:5px;padding:12px 14px}
+  .h1231-items{gap:5px}
+  .h1231-item{padding:5px 9px;line-height:1.35}
+  .h1231-detail{padding:10px 16px}
+  .h1231-detail-row{padding:5px 10px}
+  .h1231-flow{flex:2.1}
+  .h1231-detail{flex:0.9}
+
+  .ff-zone-local{padding-top:6px !important;padding-bottom:6px !important}
+  .ff-zone-local .ff-card{padding:6px 12px !important}
+  .ff-detail{padding:6px 14px !important}
+  .ff-zone-cloud{padding-bottom:4px !important}
+}
+
+.a1231-grid{align-items:center !important}
+.a1231-col{align-self:center;min-height:0;justify-content:center;padding:28px 32px}
