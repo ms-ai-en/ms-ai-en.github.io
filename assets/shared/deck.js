@@ -3131,37 +3131,37 @@ function renderKeynotePortfolio(compact) {
 
 const IW_FOUNDRY_FLOW = [
   { group:"01", title:"01 프로젝트", time:"09:40~10:10", zone:1,
-    summary:"sesac-1231 안 프로젝트 생성 · 엔드포인트 확인",
-    output:"1231[본인자리번호] 프로젝트 생성 및 홈 엔드포인트 위치 확인",
-    rule:"공용 리소스 그룹 sesac-1231을 새로 만들지 말고 검색해서 진입" },
+    summary:"공용 리소스 그룹 안 프로젝트 생성 · 엔드포인트 확인",
+    output:"본인 프로젝트 생성, 주소 위치 확인",
+    rule:"공용 공용 리소스 그룹을 새로 만들지 말고 검색해서 진입" },
   { group:"02", title:"02 모델 배포", time:"10:10~11:20", zone:1,
-    summary:"sol vs terra 비교 · 조 공용 sol 배포",
-    output:"비교 결정 1문장 + 조 공용 gpt-6.2-sol-X (Global Standard · TPM 10,000)",
-    rule:"조 대표 1명만 배포(할당량 보호), terra 배포 및 sol 에이전트 연결 금지" },
+    summary:"배포 모델 vs 비교 모델 비교 · 조 공용 배포 모델 배포",
+    output:"비교 결정 1문장 + 조 공용 배포 1개",
+    rule:"조 대표 1명만 배포(할당량 보호), 비교 모델 배포 및 배포 모델 에이전트 연결 금지" },
   { group:"03", title:"03 에이전트", time:"11:20~12:10", zone:1,
-    summary:"model-router 통일 · 12/30 권한 지시문 입력",
-    output:"harbor-cs-agent-1231[본인자리번호] 저장(버전 상승 · 실행 중 상태)",
-    rule:"전원 model-router로 통일하고 권한 규칙 전문 7줄 누락 없이 붙여넣기" },
+    summary:"지정 공용 모델 통일 · 12/30 권한 지시문 입력",
+    output:"에이전트 저장(버전·실행 상태 확인)",
+    rule:"전원 지정 공용 모델로 통일하고 권한 규칙 전문 7줄 누락 없이 붙여넣기" },
   { group:"04", title:"04 시험·공격", time:"13:10~14:30", zone:1,
     summary:"정상 1 + 공격 3종 시험 · 질문세트 작성",
     output:"4문장 통과/실패 기록표 + questions.jsonl 5문항 질문세트 초안",
     rule:"뚫린 문장은 지시문 보강 후 재시험, 평가 본격 실행은 1/6 회차에서 진행" },
   { group:"05", title:"05 다듬기", time:"14:30~15:50", zone:1,
-    summary:"추론 강도 · PUBLIC_CS 파일 검색 · DefaultV2",
+    summary:"추론 강도 · 공개 등급 파일 검색 · 기본 가드레일",
     output:"파라미터 1단계 비교 기록 + public_cs_sample.md 인용/거부 확인 + 가드레일 층 구분",
-    rule:"INTERNAL_OPS 문서 업로드 금지, 파라미터는 한 번에 하나만 변경" },
+    rule:"사내 등급 문서 업로드 금지, 파라미터는 한 번에 하나만 변경" },
   { group:"06", title:"06 로컬 호출·추적", time:"15:50~16:50", zone:2,
     summary:"두 값과 az login으로 로컬 호출 · Traces 조회",
     output:"call_agent.py 정상/공격 응답 + chat_agent.py 2턴 + Traces span 확인",
     rule:"비밀키 없이 .env 2줄(PROJECT_ENDPOINT, AGENT_NAME)과 az login만 사용" },
   { group:"07", title:"07 본인 에이전트", time:"16:50~18:10", zone:2,
     summary:"주제·문서·지시문 직접 작성 · 03~06 반복",
-    output:"own-agent-1231[본인자리번호] 저장 + 근거 응답 1건 + 공격 2건 통과 + 로컬 응답 1건",
+    output:"저장 + 근거 1 + 공격 2 통과 + 로컬 1",
     rule:"개인정보·실제 사내 문서 사용 금지, 공격 실패 시 지시문 보강은 1회로 제한" },
   { group:"08", title:"08 비용·삭제", time:"18:10~18:30", zone:2,
     summary:"비용 지연 확인 · 기록 저장 · 본인 것만 삭제",
     output:"지시문/결과 기록 보관 + 본인 에이전트·프로젝트 삭제 완료",
-    rule:"공용 리소스 그룹 sesac-1231과 조 공용 배포 gpt-6.2-sol-X는 절대 삭제 금지" }
+    rule:"공용 공용 리소스 그룹과 조 공용 배포 조 공용 배포는 절대 삭제 금지" }
 ];
 
 function renderFoundryFlow(cls) {
@@ -3179,7 +3179,7 @@ function renderFoundryFlow(cls) {
     + '<div class="iw-window ff-window">'
     + '<div class="ff-head"><div class="ff-head-text">'
     + '<div class="ff-title">오늘의 흐름</div>'
-    + '<div class="ff-subtitle">Foundry 안에서 만들고 검증한 뒤, 로컬에서 호출하고 본인 에이전트로 완성합니다.</div>'
+    + '<div class="ff-subtitle">만들고 검증한 뒤 로컬에서 호출합니다.</div>'
     + '</div><div class="ff-head-chips">'
     + '<span class="ff-chip ff-chip-am">오전 09:30~12:10 · 구축 (01~03)</span>'
     + '<span class="ff-chip ff-chip-pm">오후 13:10~18:30 · 검증·로컬·완성 (04~08)</span>'
@@ -3190,7 +3190,7 @@ function renderFoundryFlow(cls) {
     + '<div class="ff-loop" aria-hidden="true"><span class="ff-loop-line"></span><span class="ff-loop-label">↩ 규칙 뚫림 → 지시문 보강 후 재시험</span></div>'
     + '</section>'
     + '<div class="ff-bridge"><span class="ff-bridge-arrow" aria-hidden="true">↓</span>'
-    + '<span class="ff-bridge-badge">로컬 연결: PROJECT_ENDPOINT + AGENT_NAME + az login · 비밀키 없음</span></div>'
+    + '<span class="ff-bridge-badge">로컬 연결: 주소 + 이름 + 로그인 · 비밀키 없음</span></div>'
     + '<section class="ff-zone ff-zone-local" aria-label="Zone 2 내 컴퓨터 호출, 자력 완성, 정리">'
     + '<div class="ff-zone-badge ff-zone-badge-dark">ZONE 2 · 내 컴퓨터 호출 · 자력 완성 · 정리 (06~08)</div>'
     + '<div class="ff-row ff-row-3" role="tablist" aria-label="내 컴퓨터 단계">' + row(IW_FOUNDRY_FLOW.slice(5), 5) + '</div>'
@@ -3209,22 +3209,22 @@ function renderFoundryFlow(cls) {
 
 
 const IW_FOUNDRY_HIERARCHY = [
-  { title:"01 · Microsoft Foundry (리소스)", owner:"반 공용 · 1개", badge:"반 공용 · 1개", chip:"할당량(TPM) · 공용 모델(sol) · DefaultV2",
-    desc:"강사가 sesac-1231 리소스 그룹 안에 미리 배포해 둔 공용 AI 리소스입니다.",
-    scope:"구독 공유 할당량(TPM), 조 공용 모델 배포(gpt-6.2-sol-X), 기본 가드레일(Microsoft.DefaultV2), 계정 권한",
-    name:"sesac-1231 안 공용 Foundry 리소스 (새로 생성하지 않음)",
+  { title:"01 · Microsoft Foundry (리소스)", owner:"반 공용 · 1개", badge:"반 공용 · 1개", chip:"할당량(TPM) · 공용 모델(배포 모델) · 기본 가드레일",
+    desc:"강사가 공용 리소스 그룹 안에 미리 배포해 둔 공용 AI 리소스입니다.",
+    scope:"구독 공유 할당량(TPM), 조 공용 모델 배포(조 공용 배포), 기본 가드레일(기본 가드레일), 계정 권한",
+    name:"공용 리소스 그룹 안 공용 Foundry 리소스 (새로 생성하지 않음)",
     link:"01교시 진입 확인 · 02교시 조 공용 모델 배포 · 05교시 가드레일 확인",
-    rule:"삭제 금지 (반 전체 공용 리소스 · 리소스 그룹 sesac-1231과 함께 유지)", tone:"warn" },
+    rule:"삭제 금지 (반 전체 공용 리소스 · 공용 리소스 그룹과 함께 유지)", tone:"warn" },
   { title:"02 · 프로젝트 (Project)", owner:"개인 작업실 · 1인 1개", badge:"내 작업실 · 1인 1개", chip:"PROJECT_ENDPOINT",
     desc:"Foundry 리소스 안에 수강생 각자가 만드는 독립 작업 공간입니다.",
-    scope:"프로젝트 엔드포인트(PROJECT_ENDPOINT) 발급, 에이전트·업로드 파일(PUBLIC_CS)·실행 추적(Traces) 격리 보관",
-    name:"이름 뒤 1231[본인자리번호] 고정 · 홈 화면에서 PROJECT_ENDPOINT 확인",
+    scope:"프로젝트 엔드포인트(PROJECT_ENDPOINT) 발급, 에이전트·업로드 파일(공개 등급)·실행 추적(Traces) 격리 보관",
+    name:"이름 끝 자리번호 규칙, 홈에서 주소 확인",
     link:"01교시 직접 생성 · 06교시 로컬 호출 주소 복사 · 06교시 Traces 조회",
     rule:"본인 프로젝트 직접 삭제 (에이전트 삭제 후 본인 자리번호 확인 뒤 삭제)", tone:"ok" },
   { title:"03 · 에이전트 (Agent)", owner:"실행 단위 · 프로젝트 내 N개", badge:"실행 단위 · 오늘 최종 산출물", chip:"AGENT_NAME",
-    desc:"모델(model-router), 12/30 권한 지시문, 파일 검색 도구를 하나로 묶은 고객 응대 에이전트입니다.",
+    desc:"모델(지정 공용 모델), 12/30 권한 지시문, 파일 검색 도구를 하나로 묶은 고객 응대 에이전트입니다.",
     scope:"실제 대화·공격 시험·버전 관리(저장할 때마다 버전 상승)와 로컬 코드 호출 대상",
-    name:"harbor-cs-agent-1231[본인자리번호] / own-agent-1231[본인자리번호] (AGENT_NAME)",
+    name:"규칙대로 지은 이름",
     link:"03교시 생성 · 04교시 공격 시험 · 05교시 다듬기 · 06교시 로컬 호출 · 07교시 자력 제작",
     rule:"본인 에이전트 먼저 삭제 (지시문·시험 결과 기록을 챙긴 뒤 삭제)", tone:"ok" }
 ];
@@ -3247,7 +3247,7 @@ function renderFoundryHierarchy(cls) {
     + ' data-iw-action="fhstep" data-iw-val="' + i + '"><span class="fh-layer-title">' + esc(h.title) + '</span>'
     + '<span class="fh-layer-badge">' + esc(h.badge) + '</span>'
     + '<span class="fh-layer-chip">' + esc(h.chip) + '</span></button>';
-  const agentChips = '<div class="fh-agent-chips"><span>model-router</span><span>12/30 권한 지시문</span><span>파일 검색(PUBLIC_CS)</span></div>';
+  const agentChips = '<div class="fh-agent-chips"><span>공통 모델</span><span>권한 지시문</span><span>파일 검색</span></div>';
   const nest =
     '<div class="fh-layer fh-layer-1 is-active" data-fh-layer="0">'
     + layerHead(IW_FOUNDRY_HIERARCHY[0], 0)
@@ -3260,10 +3260,10 @@ function renderFoundryHierarchy(cls) {
     + '<div class="iw-window fh-window">'
     + '<div class="fh-head"><div class="fh-title">Foundry, 프로젝트, 에이전트 세 층만 구분하면 됩니다</div>'
     + '<div class="fh-subtitle">리소스 그룹은 담는 폴더일 뿐입니다. 실제 작업은 Foundry → 프로젝트 → 에이전트 포함 구조로 내려갑니다.</div>'
-    + '<div class="fh-crumb"><span>Azure 구독</span><span class="fh-crumb-sep">›</span><span class="fh-crumb-rg">리소스 그룹 sesac-1231 (공용 폴더 · 새로 만들기/삭제 금지)</span></div></div>'
+    + '<div class="fh-crumb"><span>Azure 구독</span><span class="fh-crumb-sep">›</span><span class="fh-crumb-rg">공용 리소스 그룹 (공용 폴더 · 새로 만들기/삭제 금지)</span></div></div>'
     + '<div class="fh-body"><div class="fh-nest" role="tablist" aria-label="Foundry 3계층">' + nest + '</div>'
     + '<aside class="fh-detail" role="tabpanel" aria-live="polite" aria-labelledby="fh-tab-0"><div class="fh-detail-main" data-fh-detail>' + fhDetailHTML(IW_FOUNDRY_HIERARCHY[0]) + '</div>'
-    + '<div class="fh-foot">로컬 호출(06) = 2층 PROJECT_ENDPOINT + 3층 AGENT_NAME · 마무리 삭제(08) = 3층 → 2층만 삭제</div></aside>'
+    + '<div class="fh-foot">로컬 호출 = 프로젝트 주소 + 에이전트 이름 · 삭제 = 에이전트 → 프로젝트만</div></aside>'
     + '</div></div></div>';
 }
 

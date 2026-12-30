@@ -356,8 +356,8 @@
       "title": "Microsoft Foundry 기반 LLM 애플리케이션 개발",
       "shortTitle": "Foundry LLM 앱 개발",
       "tagline": "Foundry 안에서 만들고 로컬에서 호출하기",
-      "summary": "리소스 그룹 sesac-1231 안에 각자 프로젝트를 만들고, 조 공용 gpt-6.2-sol-X 배포(TPM 10,000)와 model-router 에이전트를 구성합니다. 12/30 권한 규칙을 지시문으로 옮겨 공격 시험과 파일 검색으로 확인하고, 마지막에는 로컬 코드로 같은 에이전트를 호출합니다.",
-      "deliverable": "조 공용 모델 배포 · harbor-cs-agent-1231[본인자리번호] 에이전트 · 공격 시험 기록 · 본인 에이전트와 로컬 호출 결과",
+      "summary": "공용 리소스 그룹 안에 각자 프로젝트를 만들고, 조 공용 배포와 지정 공용 모델 에이전트를 구성합니다. 권한 규칙을 지시문으로 옮겨 공격 시험과 파일 검색으로 확인하고, 로컬 코드로 같은 에이전트를 호출합니다.",
+      "deliverable": "조 공용 배포 · 공통 에이전트 · 공격 시험 기록 · 본인 에이전트와 로컬 호출 결과",
       "icon": "foundry",
       "mark": "foundry",
       "art": "./assets/portal/art/art_1231.webp",
@@ -408,7 +408,7 @@
       "metrics": [
         {
           "k": "에이전트 모델",
-          "v": "model-router",
+          "v": "공통 모델",
           "pct": 100,
           "sub": "전원 같은 모델로 지시문 효과 비교"
         },
