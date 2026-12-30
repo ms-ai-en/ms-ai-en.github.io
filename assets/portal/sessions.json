@@ -61,7 +61,7 @@
     {
       "date": "01.07",
       "day": "목",
-      "title": "파인튜닝 · 프롬프트 고도화",
+      "title": "SI·컨설팅 프로젝트 수행 절차",
       "interactive": false
     },
     {
@@ -828,26 +828,26 @@
       "shortDate": "01.07",
       "fullDate": "2027.01.07 (목)",
       "time": "09:30~18:30",
-      "title": "모델 파인튜닝과 프롬프트 고도화 실무",
-      "shortTitle": "파인튜닝 · 프롬프트 고도화",
-      "tagline": "데이터셋 정제와 체계적 튜닝으로 도메인 응답 품질을 높인다",
-      "summary": "프롬프트 엔지니어링·RAG·파인튜닝의 적용 경계를 구분하고, 학습 데이터셋 정제·평가 기준 수립·도메인 특화 응답 품질 고도화 전략을 실습합니다.",
-      "deliverable": "도메인 학습 데이터셋 · 프롬프트 고도화 기준 및 성능 비교 리포트",
+      "title": "SI·컨설팅 프로젝트 수행 절차와 제안 실무",
+      "shortTitle": "SI·컨설팅 프로젝트 수행 절차",
+      "tagline": "RFP 분석부터 제안서, 견적, WBS까지 프로젝트 수행 절차를 익힌다",
+      "summary": "SI·컨설팅 프로젝트 수행 절차를 따라 RFP를 분석하고, 제안서 구성, 견적(M/M) 산정, WBS 작성까지 제안 실무를 실습합니다.",
+      "deliverable": "RFP 분석표 · 제안서 목차 · 견적 산정표 · WBS",
       "icon": "foundry_models",
       "mark": "finetune",
       "art": "./assets/portal/art/art_0107.webp",
       "chips": [
         [
-          "foundry_models",
-          "Fine-tuning"
+          "check",
+          "RFP 분석"
         ],
         [
           "foundry",
-          "Prompt Tuning"
+          "제안서"
         ],
         [
           "check",
-          "Eval Dataset"
+          "견적 · WBS"
         ]
       ],
       "status": "planned",
@@ -857,35 +857,35 @@
       "modules": [
         {
           "id": "",
-          "label": "프롬프트 vs RAG vs 파인튜닝",
+          "label": "SI·컨설팅 프로젝트 수행 절차",
           "time": "",
           "startIdx": 0,
           "count": 0
         },
         {
           "id": "",
-          "label": "학습 데이터셋 정제 · 포맷",
+          "label": "RFP 분석",
           "time": "",
           "startIdx": 0,
           "count": 0
         },
         {
           "id": "",
-          "label": "파인튜닝 파이프라인 설계",
+          "label": "제안서 구성",
           "time": "",
           "startIdx": 0,
           "count": 0
         },
         {
           "id": "",
-          "label": "시스템 프롬프트 고도화",
+          "label": "견적(M/M) 산정",
           "time": "",
           "startIdx": 0,
           "count": 0
         },
         {
           "id": "",
-          "label": "품질 비교 · 적용 기준",
+          "label": "WBS 작성",
           "time": "",
           "startIdx": 0,
           "count": 0

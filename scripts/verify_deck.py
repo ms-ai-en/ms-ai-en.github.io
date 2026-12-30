@@ -85,7 +85,7 @@ def main():
                 err(f"Session {did} missing image '{k}': {rel}")
 
         sk = re.search(r'starterKit:\s*\{[^}]*url:\s*"([^"]+)"', data_txt)
-        if sk and not (sdir / sk.group(1)).resolve().exists():
+        if sk and not sk.group(1).startswith("http") and not (sdir / sk.group(1)).resolve().exists():
             err(f"Session {did} missing starterKit: {sk.group(1)}")
 
         dm = re.search(r"deck:\s*(\[.*?\]),\n\s*files:", data_txt, re.S)
