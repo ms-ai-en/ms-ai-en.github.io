@@ -1467,7 +1467,7 @@ function renderSlideHtml(entry) {
                 const promptHtml = promptList.map(pr => `<div class="pr-prompt-box"><div class="pr-prompt-head"><span class="pr-prompt-lbl">${esc(pr.label || "프롬프트")}</span><button class="pr-copy-btn" type="button" data-copy-prompt="${esc(pr.text || "")}">복사하기</button></div><div class="pr-prompt-txt">${esc(pr.text || "")}</div></div>`).join("");
                 const useProseDiv = !s.clean && is1230Session();
                 if (useProseDiv) {
-                  return `<div class="pr-step ${i === 0 ? "active" : ""}" data-step-idx="${i}">
+                  return `<div class="pr-step ${i === 0 ? "active" : ""}" data-step-idx="${i}"${i === 0 ? "" : " hidden"}>
                     <div class="pr-step-txt">
                       <span class="pr-step-t">${enrich(stp.t)}</span>
                       ${stp.d ? `<span class="pr-step-d">${enrich(stp.d)}</span>` : ""}
@@ -4140,11 +4140,14 @@ function bindSlide() {
         stepBtns.forEach(el => {
           const k = Number(el.dataset.stepIdx);
           el.classList.toggle("active", k === i);
+          if (el.classList.contains("pr-step") && el.closest(".ps-prose-mode")) el.hidden = k !== i;
           if (el.classList.contains("ps-seg")) {
             el.classList.toggle("is-done", k < i);
             el.setAttribute("aria-selected", k === i ? "true" : "false");
           }
         });
+        const prCol = document.querySelector(".ly-practice .pr-col");
+        if (prCol) { prCol.scrollTop = 0; requestAnimationFrame(() => { prCol.scrollTop = 0; }); }
       };
       stepBtns.forEach(el => {
         if (el.tagName === "BUTTON") {

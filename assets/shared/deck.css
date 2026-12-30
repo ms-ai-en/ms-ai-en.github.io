@@ -3907,3 +3907,7 @@ button.circ-node:not(.is-active){opacity:.45}
 .chk-row + .chk-row{margin-top:0}
 .chk-card.is-dark .chk-row{background:#3F4451}
 .chk-row strong{font-size:15px;line-height:1.6}
+
+/* 실습 단계 전환 시 이전 단계 잔상·스크롤 위치 유지 방지 */
+.ly-practice.ps-prose-mode .pr-col{overflow-anchor:none}
+.ly-practice.ps-prose-mode .pr-step[hidden]{display:none !important}
