@@ -3911,3 +3911,170 @@ button.circ-node:not(.is-active){opacity:.45}
 /* 실습 단계 전환 시 이전 단계 잔상·스크롤 위치 유지 방지 */
 .ly-practice.ps-prose-mode .pr-col{overflow-anchor:none}
 .ly-practice.ps-prose-mode .pr-step[hidden]{display:none !important}
+
+.sec-done{margin:0;font-size:15px;font-weight:700;line-height:1.55;color:#FFFFFF;max-width:560px}
+.sec-done span{display:block;font-size:13px;font-weight:800;color:#E4E4E7;margin-bottom:2px}
+/* 실습 완료 기준 푸터: 이미지 있는 practice-split에서도 항상 표시 */
+.pr-done-bar{flex:none;display:flex;align-items:baseline;gap:12px;background:#F4F4F5;border-radius:10px;padding:10px 14px}
+.pr-done-lbl{flex:none;font-size:13px;font-weight:800;color:#525866;white-space:nowrap}
+.pr-done-txt{font-size:15px;font-weight:700;line-height:1.5;color:#262A34}
+@media (max-width:1100px){.pr-done-bar{flex-wrap:wrap;gap:4px 12px}}
+
+/* ===== 1231 00-2 foundry-flow (vincs 무채색 토큰) ===== */
+/* vincs design.principles: 표면 #FFFFFF/#F4F4F5/#F5F6F8/#E4E4E7, 잉크 #262A34,
+   보조 #3F4451, muted #525866, 경고 #A94409만 예외.
+   파스텔 틴트·틴트 알약·유채색 테두리 금지, 타입 28/18/15/13px, radius 8/10/12px만 사용.
+   공통 .iw-hybrid(radius 18)/.iw-window(radius 14)/파란 focus 링은 fh/ff 범위에서만 덮는다. */
+.ff-root,.fh-root{min-height:0;border-radius:12px}
+.ff-root button:focus-visible,.fh-root button:focus-visible{outline:2px solid #262A34;outline-offset:2px}
+.ff-window{background:#FFFFFF;padding:18px 22px;gap:10px;border-radius:12px;overflow-y:auto;overflow-x:hidden}
+.ff-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.ff-title{font-size:28px;font-weight:800;line-height:1.2;color:#262A34;letter-spacing:-.02em}
+.ff-subtitle{margin-top:4px;font-size:15px;line-height:1.45;color:#525866}
+.ff-head-chips{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ff-chip{font-size:13px;font-weight:700;line-height:1.35;color:#3F4451;white-space:nowrap}
+.ff-zone{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;border-radius:12px;padding:12px 16px}
+.ff-zone-cloud{background:#F4F4F5}
+.ff-zone-local{background:#262A34;color:#FFFFFF;flex-grow:.82}
+.ff-zone-badge{flex:none;font-size:13px;font-weight:800;letter-spacing:.04em;color:#3F4451}
+.ff-zone-badge-dark{color:#E4E4E7}
+.ff-row{flex:1;min-height:0;display:grid;align-items:stretch;gap:6px}
+.ff-row-5{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+.ff-row-3{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+.ff-arrow{align-self:center;font-size:15px;font-weight:800;color:#525866}
+.ff-zone-local .ff-arrow{color:#E4E4E7}
+.ff-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  background:#FFFFFF;border:0;border-radius:10px;padding:12px 14px;color:#262A34;
+  font:inherit;transition:background .18s,box-shadow .18s}
+.ff-card:hover{background:#F5F6F8}
+.ff-card.is-active{background:#E4E4E7;box-shadow:inset 0 0 0 2px #262A34}
+.ff-card-num{font-size:13px;font-weight:800;letter-spacing:.06em;color:#525866}
+.ff-card.is-active .ff-card-num{color:#262A34}
+.ff-card-title{font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.ff-card-summary{font-size:13px;line-height:1.45;color:#525866}
+.ff-card-time{margin-top:auto;font-size:13px;font-weight:700;color:#525866}
+.ff-zone-local .ff-card{background:#3F4451;color:#FFFFFF}
+.ff-zone-local .ff-card:hover{background:#525866}
+.ff-zone-local .ff-card.is-active{background:#525866;box-shadow:inset 0 0 0 2px #FFFFFF}
+.ff-zone-local .ff-card:focus-visible{outline-color:#FFFFFF}
+.ff-zone-local .ff-card-num{color:#E4E4E7}
+.ff-zone-local .ff-card.is-active .ff-card-num{color:#FFFFFF}
+.ff-zone-local .ff-card-summary{color:#E4E4E7}
+.ff-zone-local .ff-card-time{color:#E4E4E7}
+.ff-loop{flex:none;position:relative;height:22px;margin:0 23% 0 43%}
+.ff-loop-line{position:absolute;left:6%;right:6%;top:2px;height:14px;
+  border-left:1.5px dashed #525866;border-right:1.5px dashed #525866;
+  border-bottom:1.5px dashed #525866;border-radius:0 0 10px 10px}
+.ff-loop-label{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;
+  background:#F4F4F5;padding:1px 10px;font-size:13px;font-weight:700;color:#3F4451}
+.ff-bridge{flex:none;display:flex;align-items:center;justify-content:center;gap:10px}
+.ff-bridge-arrow{font-size:15px;font-weight:800;color:#262A34}
+.ff-bridge-badge{font-size:13px;font-weight:800;color:#262A34;white-space:nowrap}
+.ff-detail{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;
+  background:#F4F4F5;border-radius:12px;padding:12px 16px}
+.ff-detail-left{display:flex;flex-direction:column;gap:4px;min-width:128px}
+.ff-detail-title{font-size:18px;font-weight:800;color:#262A34;white-space:nowrap}
+.ff-detail-time{align-self:flex-start;font-size:13px;font-weight:700;color:#3F4451;white-space:nowrap}
+.ff-detail-mid{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ff-detail-line{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#3F4451}
+.ff-detail-k{flex:none;font-weight:800;color:#262A34}
+.ff-detail-k-rule{color:#A94409}
+.ff-jump{flex:none;border:0;border-radius:8px;background:#262A34;color:#FFFFFF;
+  font:inherit;font-size:15px;font-weight:800;padding:11px 16px;white-space:nowrap}
+.ff-jump:hover{background:#3F4451}
+@media (max-height:780px){
+  .ff-window{padding:12px 18px;gap:7px}
+  .ff-subtitle{font-size:13px}
+  .ff-zone{padding:9px 14px;gap:6px}
+  .ff-card{padding:9px 12px}
+  .ff-card-title{font-size:15px}
+  .ff-loop{height:18px}
+  .ff-detail{padding:9px 14px}
+  .ff-detail-title{font-size:15px}
+  .ff-detail-line{font-size:13px}
+  .ff-jump{font-size:13px;padding:9px 14px}
+}
+/* 901-1100px: 5열 카드·상세 줄이 좁아 잘리던 구간. 창 스크롤 허용 + 여백/줄바꿈 완화 */
+@media (max-width:1100px){
+  .ff-window{padding:14px 16px;gap:8px}
+  .ff-head{flex-wrap:wrap;gap:8px 14px}
+  .ff-head-chips{align-items:flex-start}
+  .ff-chip{white-space:normal}
+  .ff-zone{padding:10px 12px}
+  .ff-card{padding:10px}
+  .ff-bridge-badge{white-space:normal;text-align:center}
+  .ff-detail{gap:12px;padding:10px 12px}
+  .ff-detail-left{min-width:0}
+  .ff-detail-title{white-space:normal}
+}
+@media (max-width:900px){
+  .ff-head{flex-direction:column}
+  .ff-row-5,.ff-row-3{grid-template-columns:minmax(0,1fr)}
+  .ff-arrow{transform:rotate(90deg);justify-self:center}
+  .ff-loop{display:none}
+  .ff-detail{grid-template-columns:minmax(0,1fr)}
+  .ff-jump{justify-self:start}
+}
+
+
+/* ===== 1231 01-2 foundry-hierarchy (vincs 무채색) ===== */
+.fh-window{background:#FFFFFF;padding:14px 20px;gap:8px;border-radius:12px;overflow-y:auto;overflow-x:hidden}
+.fh-head{flex:none}
+.fh-title{font-size:28px;font-weight:800;line-height:1.2;color:#262A34;letter-spacing:-.02em}
+.fh-subtitle{margin-top:3px;font-size:13px;line-height:1.45;color:#525866}
+.fh-crumb{margin-top:7px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;color:#525866;background:#F4F4F5;border-radius:8px;padding:7px 12px;width:fit-content;max-width:100%}
+.fh-crumb-rg{color:#262A34}
+.fh-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.fh-nest{min-height:0;display:flex}
+.fh-layer{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;border-radius:12px;padding:16px;cursor:pointer}
+.fh-layer-1{background:#F5F6F8;border:1.5px solid #E4E4E7}
+.fh-layer-2{background:#FFFFFF;border:1.5px solid #E4E4E7;margin:0 14px 14px}
+.fh-layer-3{background:#262A34;color:#FFFFFF;margin:0 14px 14px}
+.fh-layer.is-active{box-shadow:0 0 0 2.5px #262A34}
+.fh-layer-3.is-active{box-shadow:0 0 0 2.5px #525866}
+.fh-layer-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fh-layer-btn{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;
+  border-radius:8px;padding:2px;cursor:pointer}
+.fh-layer-3 .fh-layer-btn:focus-visible{outline-color:#FFFFFF}
+.fh-layer-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.fh-layer-badge{font-size:13px;font-weight:700;background:#E4E4E7;color:#262A34;border-radius:8px;padding:3px 10px}
+.fh-layer-3 .fh-layer-badge{background:#3F4451;color:#FFFFFF}
+.fh-layer-chip{margin-left:auto;font-size:13px;font-weight:700;color:#525866}
+.fh-layer-3 .fh-layer-chip{color:#E4E4E7}
+.fh-agent-chips{display:flex;gap:8px;flex-wrap:wrap}
+.fh-agent-chips span{font-size:13px;font-weight:700;background:#3F4451;border-radius:8px;padding:7px 11px}
+.fh-detail{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#F5F6F8;border-radius:12px;padding:12px}
+.fh-detail-main{flex:none;display:flex;flex-direction:column;gap:7px}
+.fh-detail-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fh-detail-tag{font-size:13px;font-weight:800;background:#262A34;color:#FFFFFF;border-radius:8px;padding:3px 9px}
+.fh-detail-title{font-size:18px;font-weight:800;color:#262A34}
+.fh-detail-owner{font-size:13px;font-weight:700;color:#525866}
+.fh-detail-desc{font-size:13px;line-height:1.5;color:#3F4451}
+.fh-row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px;background:#FFFFFF;border-radius:8px;padding:7px 10px}
+.fh-row-k{font-size:13px;font-weight:800;color:#525866}
+.fh-row-v{font-size:13px;line-height:1.35;color:#262A34}
+.fh-rule{font-size:13px;font-weight:700;line-height:1.35;border-radius:8px;padding:2px 8px}
+.fh-rule-warn{color:#A94409;background:#FFFFFF}
+.fh-rule-ok{color:#262A34;background:#E4E4E7}
+.fh-foot{flex:none;margin-top:auto;font-size:13px;font-weight:700;line-height:1.4;color:#262A34;background:#E4E4E7;border-radius:8px;padding:7px 10px}
+@media (max-height:780px){
+  .fh-window{padding:12px 18px;gap:6px}
+  .fh-layer{padding:12px;gap:6px}
+  .fh-layer-2,.fh-layer-3{margin:0 10px 10px}
+  .fh-detail{padding:10px;gap:6px}
+  .fh-detail-main{gap:5px}
+  .fh-row{padding:6px 10px}
+}
+/* 901-1100px: 상세 패널·푸터가 overflow hidden에 잘리던 구간 완화 */
+@media (max-width:1100px){
+  .fh-window{padding:12px 16px}
+  .fh-body{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+  .fh-layer{padding:12px}
+  .fh-layer-2,.fh-layer-3{margin:0 10px 10px}
+  .fh-layer-chip{margin-left:0}
+  .fh-row{grid-template-columns:88px minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .fh-body{grid-template-columns:minmax(0,1fr)}
+  .fh-nest{min-height:320px}
+}

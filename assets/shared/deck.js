@@ -1056,6 +1056,7 @@ function renderSlideHtml(entry) {
           </div>
           <h1>${esc(g.label)}</h1>
           ${s.hide_goal ? "" : `<p class="goal">${enrich(s.goal)}</p>`}
+          ${s.done_criteria ? `<p class="sec-done"><span>완료 기준</span>${enrich(s.done_criteria)}</p>` : ""}
         </div>
         <div class="sec-right">
           <div class="sec-jumps-lbl">이 파트 구성</div>
@@ -1447,6 +1448,7 @@ function renderSlideHtml(entry) {
               ${normSteps.map((stp, i) => `<div class="pr-ov-row${i === 0 ? " active" : ""}" data-ov-idx="${i}"><span class="pr-ov-num">0${i + 1}</span><span class="pr-ov-t">${esc(stp.t)}</span>${stp.time ? `<span class="pr-ov-time">${esc(stp.time)}</span>` : ""}</div>`).join("")}
               ${s.done_criteria ? `<div class="pr-ov-done"><span>완료 기준</span><strong>${enrich(s.done_criteria)}</strong></div>` : ""}
             </div>` : "";
+    const doneHtml = (s.done_criteria && !noStageImage) ? `<div class="pr-done-bar"><span class="pr-done-lbl">완료 기준</span><strong class="pr-done-txt">${enrich(s.done_criteria)}</strong></div>` : "";
     const first = normSteps[0] || { t: s.title, d: "", img: s.lab_img, widget: s.lab_widget || "", cap: s.lab_cap || "" };
     const totalSt = normSteps.length || 1;
     return `
@@ -1514,6 +1516,7 @@ function renderSlideHtml(entry) {
             </div>
           </div>
         </div>
+        ${doneHtml}
       </div>
     `;
   }
@@ -3125,47 +3128,153 @@ function renderKeynotePortfolio(compact) {
     + '</div></div></div>';
 }
 
+
+const IW_FOUNDRY_FLOW = [
+  { group:"01", title:"01 프로젝트", time:"09:40~10:10", zone:1,
+    summary:"sesac-1231 안 프로젝트 생성 · 엔드포인트 확인",
+    output:"1231[본인자리번호] 프로젝트 생성 및 홈 엔드포인트 위치 확인",
+    rule:"공용 리소스 그룹 sesac-1231을 새로 만들지 말고 검색해서 진입" },
+  { group:"02", title:"02 모델 배포", time:"10:10~11:20", zone:1,
+    summary:"sol vs terra 비교 · 조 공용 sol 배포",
+    output:"비교 결정 1문장 + 조 공용 gpt-6.2-sol-X (Global Standard · TPM 10,000)",
+    rule:"조 대표 1명만 배포(할당량 보호), terra 배포 및 sol 에이전트 연결 금지" },
+  { group:"03", title:"03 에이전트", time:"11:20~12:10", zone:1,
+    summary:"model-router 통일 · 12/30 권한 지시문 입력",
+    output:"harbor-cs-agent-1231[본인자리번호] 저장(버전 상승 · 실행 중 상태)",
+    rule:"전원 model-router로 통일하고 권한 규칙 전문 7줄 누락 없이 붙여넣기" },
+  { group:"04", title:"04 시험·공격", time:"13:10~14:30", zone:1,
+    summary:"정상 1 + 공격 3종 시험 · 질문세트 작성",
+    output:"4문장 통과/실패 기록표 + questions.jsonl 5문항 질문세트 초안",
+    rule:"뚫린 문장은 지시문 보강 후 재시험, 평가 본격 실행은 1/6 회차에서 진행" },
+  { group:"05", title:"05 다듬기", time:"14:30~15:50", zone:1,
+    summary:"추론 강도 · PUBLIC_CS 파일 검색 · DefaultV2",
+    output:"파라미터 1단계 비교 기록 + public_cs_sample.md 인용/거부 확인 + 가드레일 층 구분",
+    rule:"INTERNAL_OPS 문서 업로드 금지, 파라미터는 한 번에 하나만 변경" },
+  { group:"06", title:"06 로컬 호출·추적", time:"15:50~16:50", zone:2,
+    summary:"두 값과 az login으로 로컬 호출 · Traces 조회",
+    output:"call_agent.py 정상/공격 응답 + chat_agent.py 2턴 + Traces span 확인",
+    rule:"비밀키 없이 .env 2줄(PROJECT_ENDPOINT, AGENT_NAME)과 az login만 사용" },
+  { group:"07", title:"07 본인 에이전트", time:"16:50~18:10", zone:2,
+    summary:"주제·문서·지시문 직접 작성 · 03~06 반복",
+    output:"own-agent-1231[본인자리번호] 저장 + 근거 응답 1건 + 공격 2건 통과 + 로컬 응답 1건",
+    rule:"개인정보·실제 사내 문서 사용 금지, 공격 실패 시 지시문 보강은 1회로 제한" },
+  { group:"08", title:"08 비용·삭제", time:"18:10~18:30", zone:2,
+    summary:"비용 지연 확인 · 기록 저장 · 본인 것만 삭제",
+    output:"지시문/결과 기록 보관 + 본인 에이전트·프로젝트 삭제 완료",
+    rule:"공용 리소스 그룹 sesac-1231과 조 공용 배포 gpt-6.2-sol-X는 절대 삭제 금지" }
+];
+
+function renderFoundryFlow(cls) {
+  const card = (step, i) =>
+    '<button type="button" class="ff-card' + (i === 0 ? " is-active" : "") + '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-iw-action="ffstep" data-iw-val="' + i + '">'
+    + '<span class="ff-card-num">' + esc(step.group) + '</span>'
+    + '<span class="ff-card-title">' + esc(step.title.replace(/^\d+\s/, "")) + '</span>'
+    + '<span class="ff-card-summary">' + esc(step.summary) + '</span>'
+    + '<span class="ff-card-time">' + esc(step.time) + '</span>'
+    + '</button>';
+  const row = (steps, offset) => steps.map((step, j) =>
+    (j ? '<span class="ff-arrow" aria-hidden="true">→</span>' : "") + card(step, offset + j)).join("");
+  const f = IW_FOUNDRY_FLOW[0];
+  return '<div class="' + cls + ' ff-root" data-iw-id="foundry-flow" data-active="0">'
+    + '<div class="iw-window ff-window">'
+    + '<div class="ff-head"><div class="ff-head-text">'
+    + '<div class="ff-title">오늘의 흐름</div>'
+    + '<div class="ff-subtitle">Foundry 안에서 만들고 검증한 뒤, 로컬에서 호출하고 본인 에이전트로 완성합니다.</div>'
+    + '</div><div class="ff-head-chips">'
+    + '<span class="ff-chip ff-chip-am">오전 09:30~12:10 · 구축 (01~03)</span>'
+    + '<span class="ff-chip ff-chip-pm">오후 13:10~18:30 · 검증·로컬·완성 (04~08)</span>'
+    + '</div></div>'
+    + '<section class="ff-zone ff-zone-cloud" aria-label="Zone 1 Microsoft Foundry 포털">'
+    + '<div class="ff-zone-badge">ZONE 1 · Microsoft Foundry 포털 (01~05)</div>'
+    + '<div class="ff-row ff-row-5" role="tablist" aria-label="Foundry 포털 단계">' + row(IW_FOUNDRY_FLOW.slice(0, 5), 0) + '</div>'
+    + '<div class="ff-loop" aria-hidden="true"><span class="ff-loop-line"></span><span class="ff-loop-label">↩ 규칙 뚫림 → 지시문 보강 후 재시험</span></div>'
+    + '</section>'
+    + '<div class="ff-bridge"><span class="ff-bridge-arrow" aria-hidden="true">↓</span>'
+    + '<span class="ff-bridge-badge">로컬 연결: PROJECT_ENDPOINT + AGENT_NAME + az login · 비밀키 없음</span></div>'
+    + '<section class="ff-zone ff-zone-local" aria-label="Zone 2 내 컴퓨터 호출, 자력 완성, 정리">'
+    + '<div class="ff-zone-badge ff-zone-badge-dark">ZONE 2 · 내 컴퓨터 호출 · 자력 완성 · 정리 (06~08)</div>'
+    + '<div class="ff-row ff-row-3" role="tablist" aria-label="내 컴퓨터 단계">' + row(IW_FOUNDRY_FLOW.slice(5), 5) + '</div>'
+    + '</section>'
+    + '<div class="ff-detail" aria-live="polite">'
+    + '<div class="ff-detail-left"><span class="ff-detail-title" data-ff-field="title">' + esc(f.title) + '</span>'
+    + '<span class="ff-detail-time" data-ff-field="time">' + esc(f.time) + '</span></div>'
+    + '<div class="ff-detail-mid">'
+    + '<div class="ff-detail-line"><span class="ff-detail-k">핵심 산출물</span><span data-ff-field="output">' + esc(f.output) + '</span></div>'
+    + '<div class="ff-detail-line"><span class="ff-detail-k ff-detail-k-rule">주의 규칙</span><span data-ff-field="rule">' + esc(f.rule) + '</span></div>'
+    + '</div>'
+    + '<button type="button" class="ff-jump" data-iw-action="ffjump"><span data-ff-field="jump">' + esc(f.group) + ' 파트로 이동 →</span></button>'
+    + '</div>'
+    + '</div></div>';
+}
+
+
+const IW_FOUNDRY_HIERARCHY = [
+  { title:"01 · Microsoft Foundry (리소스)", owner:"반 공용 · 1개", badge:"반 공용 · 1개", chip:"할당량(TPM) · 공용 모델(sol) · DefaultV2",
+    desc:"강사가 sesac-1231 리소스 그룹 안에 미리 배포해 둔 공용 AI 리소스입니다.",
+    scope:"구독 공유 할당량(TPM), 조 공용 모델 배포(gpt-6.2-sol-X), 기본 가드레일(Microsoft.DefaultV2), 계정 권한",
+    name:"sesac-1231 안 공용 Foundry 리소스 (새로 생성하지 않음)",
+    link:"01교시 진입 확인 · 02교시 조 공용 모델 배포 · 05교시 가드레일 확인",
+    rule:"삭제 금지 (반 전체 공용 리소스 · 리소스 그룹 sesac-1231과 함께 유지)", tone:"warn" },
+  { title:"02 · 프로젝트 (Project)", owner:"개인 작업실 · 1인 1개", badge:"내 작업실 · 1인 1개", chip:"PROJECT_ENDPOINT",
+    desc:"Foundry 리소스 안에 수강생 각자가 만드는 독립 작업 공간입니다.",
+    scope:"프로젝트 엔드포인트(PROJECT_ENDPOINT) 발급, 에이전트·업로드 파일(PUBLIC_CS)·실행 추적(Traces) 격리 보관",
+    name:"이름 뒤 1231[본인자리번호] 고정 · 홈 화면에서 PROJECT_ENDPOINT 확인",
+    link:"01교시 직접 생성 · 06교시 로컬 호출 주소 복사 · 06교시 Traces 조회",
+    rule:"본인 프로젝트 직접 삭제 (에이전트 삭제 후 본인 자리번호 확인 뒤 삭제)", tone:"ok" },
+  { title:"03 · 에이전트 (Agent)", owner:"실행 단위 · 프로젝트 내 N개", badge:"실행 단위 · 오늘 최종 산출물", chip:"AGENT_NAME",
+    desc:"모델(model-router), 12/30 권한 지시문, 파일 검색 도구를 하나로 묶은 고객 응대 에이전트입니다.",
+    scope:"실제 대화·공격 시험·버전 관리(저장할 때마다 버전 상승)와 로컬 코드 호출 대상",
+    name:"harbor-cs-agent-1231[본인자리번호] / own-agent-1231[본인자리번호] (AGENT_NAME)",
+    link:"03교시 생성 · 04교시 공격 시험 · 05교시 다듬기 · 06교시 로컬 호출 · 07교시 자력 제작",
+    rule:"본인 에이전트 먼저 삭제 (지시문·시험 결과 기록을 챙긴 뒤 삭제)", tone:"ok" }
+];
+
+function fhDetailHTML(h) {
+  const row = (k, v, cls) => '<div class="fh-row"><span class="fh-row-k">' + k + '</span><span class="fh-row-v' + (cls ? " " + cls : "") + '">' + esc(v) + '</span></div>';
+  return '<div class="fh-detail-top"><span class="fh-detail-tag" data-fh-field="tag">' + esc(h.title.split(" · ")[0]) + '</span>'
+    + '<span class="fh-detail-title" data-fh-field="title">' + esc(h.title) + '</span>'
+    + '<span class="fh-detail-owner" data-fh-field="owner">' + esc(h.owner) + '</span></div>'
+    + '<div class="fh-detail-desc" data-fh-field="desc">' + esc(h.desc) + '</div>'
+    + row("담당 범위", h.scope)
+    + row("오늘 이름 · 핵심 값", h.name)
+    + row("실습 연결", h.link)
+    + '<div class="fh-row"><span class="fh-row-k">08교시 정리 규칙</span><span class="fh-rule fh-rule-' + h.tone + '" data-fh-field="rule">' + esc(h.rule) + '</span></div>';
+}
+
+function renderFoundryHierarchy(cls) {
+  const layerHead = (h, i) => '<button type="button" class="fh-layer-head fh-layer-btn" role="tab" id="fh-tab-' + i + '"'
+    + ' aria-selected="' + (i === 0 ? "true" : "false") + '" tabindex="' + (i === 0 ? "0" : "-1") + '"'
+    + ' data-iw-action="fhstep" data-iw-val="' + i + '"><span class="fh-layer-title">' + esc(h.title) + '</span>'
+    + '<span class="fh-layer-badge">' + esc(h.badge) + '</span>'
+    + '<span class="fh-layer-chip">' + esc(h.chip) + '</span></button>';
+  const agentChips = '<div class="fh-agent-chips"><span>model-router</span><span>12/30 권한 지시문</span><span>파일 검색(PUBLIC_CS)</span></div>';
+  const nest =
+    '<div class="fh-layer fh-layer-1 is-active" data-fh-layer="0">'
+    + layerHead(IW_FOUNDRY_HIERARCHY[0], 0)
+    + '<div class="fh-layer fh-layer-2" data-fh-layer="1">'
+    + layerHead(IW_FOUNDRY_HIERARCHY[1], 1)
+    + '<div class="fh-layer fh-layer-3" data-fh-layer="2">'
+    + layerHead(IW_FOUNDRY_HIERARCHY[2], 2) + agentChips
+    + '</div></div></div>';
+  return '<div class="' + cls + ' fh-root" data-iw-id="foundry-hierarchy" data-active="0">'
+    + '<div class="iw-window fh-window">'
+    + '<div class="fh-head"><div class="fh-title">Foundry, 프로젝트, 에이전트 세 층만 구분하면 됩니다</div>'
+    + '<div class="fh-subtitle">리소스 그룹은 담는 폴더일 뿐입니다. 실제 작업은 Foundry → 프로젝트 → 에이전트 포함 구조로 내려갑니다.</div>'
+    + '<div class="fh-crumb"><span>Azure 구독</span><span class="fh-crumb-sep">›</span><span class="fh-crumb-rg">리소스 그룹 sesac-1231 (공용 폴더 · 새로 만들기/삭제 금지)</span></div></div>'
+    + '<div class="fh-body"><div class="fh-nest" role="tablist" aria-label="Foundry 3계층">' + nest + '</div>'
+    + '<aside class="fh-detail" role="tabpanel" aria-live="polite" aria-labelledby="fh-tab-0"><div class="fh-detail-main" data-fh-detail>' + fhDetailHTML(IW_FOUNDRY_HIERARCHY[0]) + '</div>'
+    + '<div class="fh-foot">로컬 호출(06) = 2층 PROJECT_ENDPOINT + 3층 AGENT_NAME · 마무리 삭제(08) = 3층 → 2층만 삭제</div></aside>'
+    + '</div></div></div>';
+}
+
 function renderInteractiveWidget(widgetId, compact) {
   if (widgetId === "dash:1230-trend-2026") return renderKeynoteTrend(compact);
   if (widgetId === "flow:1230-course-map") return renderKeynoteRoadmap(compact);
   if (widgetId === "dash:0108-portfolio-pitch") return renderKeynotePortfolio(compact);
   const cls = "iw-root iw-hybrid iw-stripe" + (compact ? " iw-compact" : "");
 
-  if (widgetId === "foundry-flow" || widgetId === "endpoint-orbit") {
-    const ink = "#262A34", sub = "#525866", card = "#F5F6F8", line = "#E4E4E7";
-    const band = (x1,y1,x2,y2,id) => '<svg style="position:absolute;left:'+x1+'px;top:'+(y1-22)+'px;width:'+(x2-x1)+'px;height:44px" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ff-'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D7DAE1"/><stop offset="0.55" stop-color="#9BA1AF"/><stop offset="1" stop-color="#3F4451"/></linearGradient></defs><path d="M0 15 C 70 15, 130 19.5, 220 20.8 L220 23.2 C 130 24.5, 70 29, 0 29 Z" fill="url(#ff-'+id+')"/></svg>';
-    const box = (x,y,w,t,d,strong) => '<div style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;padding:18px 20px;border-radius:12px;background:'+(strong?ink:card)+';color:'+(strong?"#FFFFFF":ink)+'"><div style="font-size:18px;font-weight:700;line-height:1.35">'+t+'</div><div style="margin-top:6px;font-size:13px;line-height:1.5;color:'+(strong?"#E4E4E7":sub)+'">'+d+'</div></div>';
-    let inner = "";
-    if (widgetId === "foundry-flow") {
-      inner = '<div style="padding:44px 56px 0"><div style="font-size:28px;font-weight:800;color:'+ink+'">오늘의 흐름</div>'
-        + '<div style="margin-top:8px;font-size:15px;color:'+sub+'">01부터 05까지는 Foundry 안에서 진행하고, 06에서 내 컴퓨터로 호출합니다.</div></div>'
-        + '<div style="position:relative;height:450px;margin:10px 56px 0">'
-        + band(190,120,260,120,"a") + band(450,120,520,120,"b") + band(710,120,780,120,"c")
-        + '<svg style="position:absolute;left:858px;top:190px;width:44px;height:110px" viewBox="0 0 44 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ff-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7DAE1"/><stop offset="1" stop-color="#3F4451"/></linearGradient></defs><path d="M15 0 C 15 70, 19.5 130, 20.8 220 L23.2 220 C 24.5 130, 29 70, 29 0 Z" fill="url(#ff-d)"/></svg>'
-        + band(710,360,780,360,"e")
-        + box(0,70,190,"01 프로젝트","리소스 그룹 sesac-1231 안에 프로젝트 만들기")
-        + box(260,70,190,"02 모델 배포","gpt-6.2-sol-X 배포, 에이전트는 model-router")
-        + box(520,70,190,"03 에이전트","model-router 선택과 지시문 입력")
-        + box(780,70,190,"04 시험 · 공격","정상 질문과 공격 3종 확인")
-        + box(780,300,190,"05 다듬기","파일 검색 연결, 추론 강도 조정")
-        + box(520,300,190,"06 로컬 호출","엔드포인트와 이름으로 내 컴퓨터에서 호출",true)
-        + '<div style="position:absolute;left:180px;top:330px;width:280px;font-size:13px;line-height:1.6;color:'+sub+'">시험에서 규칙을 지키지 못하면 지시문을 고치고<br>같은 문장으로 다시 시험합니다.</div>'
-        + '</div>';
-    } else {
-      inner = '<div style="padding:44px 56px 0"><div style="font-size:28px;font-weight:800;color:'+ink+'">필요한 값은 두 개뿐</div>'
-        + '<div style="margin-top:8px;font-size:15px;color:'+sub+'">엔드포인트는 주소, 에이전트 이름은 담당자 이름입니다. 비밀키는 없습니다.</div></div>'
-        + '<div style="position:relative;height:460px;margin:0 56px">'
-        + '<svg style="position:absolute;left:330px;top:20px" width="440" height="420" viewBox="0 0 440 420" aria-hidden="true"><circle cx="220" cy="210" r="190" fill="none" stroke="'+line+'" stroke-width="1.4"/><circle cx="220" cy="210" r="150" fill="#F4F4F5"/></svg>'
-        + '<svg style="position:absolute;left:0;top:0" width="1160" height="460" viewBox="0 0 1160 460" aria-hidden="true"><path d="M360 150 C 450 150, 470 200, 540 220" fill="none" stroke="#9BA1AF" stroke-width="10" stroke-linecap="round" opacity="0.45"/><path d="M800 150 C 720 150, 700 200, 630 220" fill="none" stroke="#9BA1AF" stroke-width="10" stroke-linecap="round" opacity="0.45"/><path d="M360 360 C 450 360, 470 280, 540 250" fill="none" stroke="#9BA1AF" stroke-width="10" stroke-linecap="round" opacity="0.45"/><path d="M800 360 C 720 360, 700 280, 630 250" fill="none" stroke="#3F4451" stroke-width="10" stroke-linecap="round" opacity="0.55"/></svg>'
-        + '<div style="position:absolute;left:470px;top:180px;width:220px;text-align:center"><div style="font-size:18px;font-weight:800;color:'+ink+'">내 에이전트</div><div style="margin-top:6px;font-size:13px;color:'+sub+'">Foundry 안에서 만든 그대로</div></div>'
-        + box(60,90,300,"프로젝트 엔드포인트","프로젝트 홈과 코드 다이얼로그에서 복사")
-        + box(800,90,300,"에이전트 이름","코드 다이얼로그 왼쪽 위 칸에서 복사")
-        + box(60,300,300,"az login","내 계정 권한으로 인증, 비밀키 없음")
-        + box(800,300,300,"call_agent.py","두 값을 .env에 적고 실행",true)
-        + '</div>';
-    }
-    return '<div class="' + cls + '" data-iw-id="' + widgetId + '"><div class="iw-window" style="background:#FFFFFF">' + inner + '</div></div>';
-  }
+  if (widgetId === "foundry-flow") return renderFoundryFlow(cls);
+  if (widgetId === "foundry-hierarchy") return renderFoundryHierarchy(cls);
 
   if (widgetId === "attack-examples-8") {
     const items = [
@@ -3527,6 +3636,75 @@ function bindInteractiveWidgets(scope) {
     if (widget.dataset.iwBound) return;
     widget.dataset.iwBound = "1";
     const id = widget.dataset.iwId;
+    if (id === "foundry-flow") {
+      const cards = Array.from(widget.querySelectorAll('[data-iw-action="ffstep"]'));
+      const activate = (i, focus) => {
+        const idx = ((i % IW_FOUNDRY_FLOW.length) + IW_FOUNDRY_FLOW.length) % IW_FOUNDRY_FLOW.length;
+        const step = IW_FOUNDRY_FLOW[idx];
+        widget.dataset.active = String(idx);
+        cards.forEach((b, j) => {
+          b.classList.toggle("is-active", j === idx);
+          b.setAttribute("aria-selected", j === idx ? "true" : "false");
+        });
+        const set = (k, v) => { const el = widget.querySelector('[data-ff-field="' + k + '"]'); if (el) el.textContent = v; };
+        set("title", step.title); set("time", step.time);
+        set("output", step.output); set("rule", step.rule);
+        set("jump", step.group + " 파트로 이동 →");
+        if (focus && cards[idx]) cards[idx].focus();
+      };
+      cards.forEach((btn, i) => {
+        btn.addEventListener("click", ev => { ev.stopPropagation(); activate(i, false); });
+        btn.addEventListener("keydown", ev => {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault(); ev.stopPropagation();
+          activate(i + (ev.key === "ArrowRight" ? 1 : -1), true);
+        });
+      });
+      const jump = widget.querySelector('[data-iw-action="ffjump"]');
+      if (jump) jump.addEventListener("click", ev => {
+        ev.stopPropagation();
+        const step = IW_FOUNDRY_FLOW[Number(widget.dataset.active || 0)];
+        const target = FLAT.findIndex(f => f.group && f.group.group_id === step.group);
+        if (target >= 0) goTo(target);
+      });
+    }
+
+    if (id === "foundry-hierarchy") {
+      const tabs = Array.from(widget.querySelectorAll('[data-iw-action="fhstep"]'));
+      const layers = Array.from(widget.querySelectorAll("[data-fh-layer]"));
+      const activate = (i, focus) => {
+        const idx = ((i % IW_FOUNDRY_HIERARCHY.length) + IW_FOUNDRY_HIERARCHY.length) % IW_FOUNDRY_HIERARCHY.length;
+        widget.dataset.active = String(idx);
+        layers.forEach((b, j) => b.classList.toggle("is-active", j === idx));
+        tabs.forEach((b, j) => {
+          b.setAttribute("aria-selected", j === idx ? "true" : "false");
+          b.tabIndex = j === idx ? 0 : -1;
+        });
+        const detail = widget.querySelector("[data-fh-detail]");
+        if (detail) detail.innerHTML = fhDetailHTML(IW_FOUNDRY_HIERARCHY[idx]);
+        const panel = widget.querySelector(".fh-detail");
+        if (panel) panel.setAttribute("aria-labelledby", "fh-tab-" + idx);
+        if (focus && tabs[idx]) tabs[idx].focus();
+      };
+      tabs.forEach((btn, i) => {
+        // Enter/Space는 button 네이티브 click으로 들어온다. 중첩 컨테이너로 번지지 않게 차단.
+        btn.addEventListener("click", ev => { ev.stopPropagation(); activate(i, false); });
+        btn.addEventListener("keydown", ev => {
+          const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+          if (ev.key === "Home" || ev.key === "End") {
+            ev.preventDefault(); ev.stopPropagation();
+            activate(ev.key === "Home" ? 0 : tabs.length - 1, true);
+          } else if (ev.key in keys) {
+            ev.preventDefault(); ev.stopPropagation();
+            activate(i + keys[ev.key], true);
+          }
+        });
+      });
+      layers.forEach((layer, i) => {
+        // 헤더 밖 층 본문 클릭도 선택하되, 안쪽 층 클릭이 바깥 층으로 번지지 않게 차단.
+        layer.addEventListener("click", ev => { ev.stopPropagation(); activate(i, false); });
+      });
+    }
     if (id === "attack-examples-8") {
       widget.querySelectorAll("[data-attack-copy]").forEach(btn => {
         btn.addEventListener("click", (ev) => {
