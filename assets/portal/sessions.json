@@ -421,63 +421,70 @@
       ],
       "status": "ready",
       "url": "./sessions/1231/",
-      "slidesCount": 25,
+      "slidesCount": 43,
       "filesCount": 9,
       "modules": [
         {
-          "id": "",
+          "id": "00",
           "label": "시작하기",
           "time": "09:30",
           "startIdx": 0,
           "count": 3
         },
         {
-          "id": "",
+          "id": "01",
           "label": "프로젝트 만들기",
-          "time": "09:30~10:30",
+          "time": "09:30~10:10",
           "startIdx": 3,
-          "count": 3
+          "count": 4
         },
         {
-          "id": "",
-          "label": "모델 배포하기",
-          "time": "10:30~11:30",
-          "startIdx": 6,
-          "count": 3
+          "id": "02",
+          "label": "모델 배포와 비교",
+          "time": "10:10~11:20",
+          "startIdx": 7,
+          "count": 7
         },
         {
-          "id": "",
+          "id": "03",
           "label": "에이전트 만들기",
-          "time": "11:30~12:30",
-          "startIdx": 9,
-          "count": 3
+          "time": "11:20~12:10",
+          "startIdx": 14,
+          "count": 5
         },
         {
-          "id": "",
-          "label": "시험하고 공격하기",
-          "time": "13:30~14:30",
-          "startIdx": 12,
-          "count": 3
+          "id": "04",
+          "label": "시험, 공격, 평가 맛보기",
+          "time": "13:10~14:30",
+          "startIdx": 19,
+          "count": 5
         },
         {
-          "id": "",
-          "label": "다듬기",
-          "time": "14:30~15:30",
-          "startIdx": 15,
-          "count": 3
+          "id": "05",
+          "label": "다듬기, 파일 검색, 가드레일",
+          "time": "14:30~15:50",
+          "startIdx": 24,
+          "count": 6
         },
         {
-          "id": "",
-          "label": "로컬에서 호출하기",
-          "time": "15:30~16:30",
-          "startIdx": 18,
-          "count": 3
+          "id": "06",
+          "label": "로컬 호출과 추적",
+          "time": "15:50~16:50",
+          "startIdx": 30,
+          "count": 5
         },
         {
-          "id": "",
-          "label": "마무리",
-          "time": "16:30~17:30",
-          "startIdx": 21,
+          "id": "07",
+          "label": "본인 에이전트 완성",
+          "time": "16:50~18:10",
+          "startIdx": 35,
+          "count": 4
+        },
+        {
+          "id": "08",
+          "label": "마무리, 비용, 삭제",
+          "time": "18:10~18:30",
+          "startIdx": 39,
           "count": 4
         }
       ]
