@@ -356,7 +356,7 @@
       "title": "Microsoft Foundry 기반 LLM 애플리케이션 개발",
       "shortTitle": "Foundry LLM 앱 개발",
       "tagline": "Foundry 안에서 만들고 로컬에서 호출하기",
-      "summary": "Microsoft Foundry에서 각자 프로젝트를 만들고, 각자 배포한 모델과 gpt-5.6-luna 에이전트를 구성합니다. 권한 규칙을 지시문으로 옮겨 공격 시험과 파일 검색으로 확인하고, 로컬 코드로 같은 에이전트를 호출합니다.",
+      "summary": "Microsoft Foundry에서 각자 프로젝트를 만들고, gpt-5.6-luna를 한 번 배포하고, 그 배포로 에이전트를 구성합니다. 권한 규칙을 지시문으로 옮겨 공격 시험과 파일 검색으로 확인하고, 로컬 코드로 같은 에이전트를 호출합니다.",
       "deliverable": "본인 배포 · 공통 에이전트 · 공격 시험 기록 · 본인 에이전트와 로컬 호출 결과",
       "icon": "foundry",
       "mark": "foundry",
@@ -414,9 +414,9 @@
         },
         {
           "k": "본인 배포 TPM",
-          "v": "10,000",
+          "v": "30,000",
           "pct": 100,
-          "sub": "gpt-6.2-sol 10,000 · gpt-5.6-luna 30,000, 각자 배포"
+          "sub": "gpt-5.6-luna 30,000, 각자 1개 배포"
         }
       ],
       "status": "ready",

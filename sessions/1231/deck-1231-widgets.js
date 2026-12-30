@@ -14,9 +14,9 @@
     {
       num: "01", name: "본인 Foundry 리소스", owner: "수강생마다 1개",
       contains: "모델 배포",
-      items: ["gpt-6.2-sol 배포 (배포 실습용)", "gpt-5.6-luna 배포 (에이전트용)"],
+      items: ["gpt-5.6-luna 배포 (02 파트, 에이전트에서도 사용)"],
       desc: "새 프로젝트를 만들 때 함께 생기는 본인 AI 공간입니다. 모델 배포는 이 리소스에 속하고, 같은 리소스의 프로젝트가 그 배포를 사용합니다.",
-      rows: [["들어 있는 것", "모델 카탈로그, 모델 배포"], ["오늘 만드는 것", "본인 리소스 1개, 모델 배포 2개"], ["실습 연결", "01 파트 프로젝트 생성, 02 파트 모델 비교와 배포"]]
+      rows: [["들어 있는 것", "모델 카탈로그, 모델 배포"], ["오늘 만드는 것", "본인 리소스 1개, 모델 배포 1개"], ["실습 연결", "01 파트 프로젝트 생성, 02 파트 모델 비교와 배포"]]
     },
     {
       num: "02", name: "내 프로젝트", owner: "리소스 안에 1개",
@@ -127,14 +127,37 @@
     slide.classList.add("a1231-slide");
   }
 
+
+  function rewriteFlow() {
+    var root = document.querySelector('[data-iw-id="foundry-flow"]');
+    if (!root || root.dataset.lunaOnly === "1") return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+    var changed = false;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue;
+      if (!v) continue;
+      var next = v.replace(
+        "각자 본인 리소스에 배포, 비교 모델 배포 금지, gpt-6.2-sol은 에이전트 모델 목록에 없음",
+        "각자 본인 리소스에 gpt-5.6-luna 1개 배포, 비교 모델 gpt-6.2-sol은 배포하지 않기"
+      );
+      if (next !== v) {
+        node.nodeValue = next;
+        changed = true;
+      }
+    }
+    if (changed) root.dataset.lunaOnly = "1";
+  }
+
   function upgrade() {
     var h = document.querySelector('.fh-root[data-iw-id="foundry-hierarchy"]');
     if (h && !h.dataset.h1231) buildHierarchy(h);
     var a = document.querySelector(".slide.ly-asim");
     if (a) upgradeAttack(a);
+    rewriteFlow();
   }
 
   var wrap = document.getElementById("slideWrap");
-  if (wrap) new MutationObserver(upgrade).observe(wrap, { childList: true });
+  if (wrap) new MutationObserver(upgrade).observe(wrap, { childList: true, subtree: true, characterData: true });
   upgrade();
 })();
