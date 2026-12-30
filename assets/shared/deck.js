@@ -3138,18 +3138,18 @@ function renderInteractiveWidget(widgetId, compact) {
     let inner = "";
     if (widgetId === "foundry-flow") {
       inner = '<div style="padding:44px 56px 0"><div style="font-size:28px;font-weight:800;color:'+ink+'">오늘의 흐름</div>'
-        + '<div style="margin-top:8px;font-size:15px;color:'+sub+'">순환 안은 Foundry 안에서, 로컬 호출은 순환 밖 도착지입니다.</div></div>'
+        + '<div style="margin-top:8px;font-size:15px;color:'+sub+'">01부터 05까지는 Foundry 안에서 진행하고, 06에서 내 컴퓨터로 호출합니다.</div></div>'
         + '<div style="position:relative;height:450px;margin:10px 56px 0">'
-        + band(210,120,300,120,"a") + band(510,120,600,120,"b") + band(810,120,900,120,"c")
-        + '<svg style="position:absolute;left:988px;top:190px;width:44px;height:110px" viewBox="0 0 44 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ff-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7DAE1"/><stop offset="1" stop-color="#3F4451"/></linearGradient></defs><path d="M15 0 C 15 70, 19.5 130, 20.8 220 L23.2 220 C 24.5 130, 29 70, 29 0 Z" fill="url(#ff-d)"/></svg>'
-        + band(810,360,900,360,"e")
-        + box(0,70,210,"01 프로젝트","리소스 그룹 안에 작업 공간 만들기")
-        + box(300,70,210,"02 모델 배포","gpt-6.1-terra-X Global Standard")
-        + box(600,70,210,"03 에이전트","모델 연결과 지시문 붙여넣기")
-        + box(900,70,210,"04 시험 · 공격","정상 질문과 공격 3종 확인")
-        + box(900,300,210,"05 다듬기","파일 검색 연결, 추론 강도 조정")
-        + box(600,300,210,"06 로컬 호출","엔드포인트와 이름으로 내 컴퓨터에서 호출",true)
-        + '<div style="position:absolute;left:300px;top:330px;width:280px;font-size:13px;line-height:1.6;color:'+sub+'">시험에서 뚫리면 지시문을 고치고<br>같은 문장으로 다시 시험합니다.</div>'
+        + band(190,120,260,120,"a") + band(450,120,520,120,"b") + band(710,120,780,120,"c")
+        + '<svg style="position:absolute;left:858px;top:190px;width:44px;height:110px" viewBox="0 0 44 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ff-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7DAE1"/><stop offset="1" stop-color="#3F4451"/></linearGradient></defs><path d="M15 0 C 15 70, 19.5 130, 20.8 220 L23.2 220 C 24.5 130, 29 70, 29 0 Z" fill="url(#ff-d)"/></svg>'
+        + band(710,360,780,360,"e")
+        + box(0,70,190,"01 프로젝트","리소스 그룹 sesac-1231 안에 프로젝트 만들기")
+        + box(260,70,190,"02 모델 배포","gpt-6.2-sol-X 배포, 에이전트는 model-router")
+        + box(520,70,190,"03 에이전트","model-router 선택과 지시문 입력")
+        + box(780,70,190,"04 시험 · 공격","정상 질문과 공격 3종 확인")
+        + box(780,300,190,"05 다듬기","파일 검색 연결, 추론 강도 조정")
+        + box(520,300,190,"06 로컬 호출","엔드포인트와 이름으로 내 컴퓨터에서 호출",true)
+        + '<div style="position:absolute;left:180px;top:330px;width:280px;font-size:13px;line-height:1.6;color:'+sub+'">시험에서 규칙을 지키지 못하면 지시문을 고치고<br>같은 문장으로 다시 시험합니다.</div>'
         + '</div>';
     } else {
       inner = '<div style="padding:44px 56px 0"><div style="font-size:28px;font-weight:800;color:'+ink+'">필요한 값은 두 개뿐</div>'

@@ -355,9 +355,9 @@
       "time": "09:30~18:30",
       "title": "Microsoft Foundry 기반 LLM 애플리케이션 개발",
       "shortTitle": "Foundry LLM 앱 개발",
-      "tagline": "프롬프트 실험에서 엔터프라이즈 제품 골격으로",
-      "summary": "New Foundry 배포와 azure-ai-projects 2.x 무키 인증 위에, 12/30에 마크다운으로 설계한 PUBLIC_CS / INTERNAL_OPS 권한 경계와 사람 승인(HITL) 기준을 업무 챗봇의 프롬프트와 스키마에 이식하고, 코드 수정 없이 채팅 공격 테스트로 규칙이 작동하는지 확인합니다.",
-      "deliverable": "Global Standard 모델 배포 · 12/30 규칙이 들어간 4계층 프롬프트 · 승인 분기 필드가 있는 의도 분류기 · 공격 테스트 기록",
+      "tagline": "Foundry 안에서 만들고 로컬에서 호출하기",
+      "summary": "리소스 그룹 sesac-1231 안에 각자 프로젝트를 만들고, 조 공용 gpt-6.2-sol-X 배포(TPM 10,000)와 model-router 에이전트를 구성합니다. 12/30 권한 규칙을 지시문으로 옮겨 공격 시험과 파일 검색으로 확인하고, 마지막에는 로컬 코드로 같은 에이전트를 호출합니다.",
+      "deliverable": "조 공용 모델 배포 · harbor-cs-agent-1231[본인자리번호] 에이전트 · 공격 시험 기록 · 본인 에이전트와 로컬 호출 결과",
       "icon": "foundry",
       "mark": "foundry",
       "art": "./assets/portal/art/art_1231.webp",
@@ -407,16 +407,16 @@
       ],
       "metrics": [
         {
-          "k": "SDK & 인증 표준화",
-          "v": "SDK 2.x",
-          "pct": 95,
-          "sub": "DefaultAzureCredential 무키 연결 & 스트리밍"
+          "k": "에이전트 모델",
+          "v": "model-router",
+          "pct": 100,
+          "sub": "전원 같은 모델로 지시문 효과 비교"
         },
         {
-          "k": "출력 스키마 신뢰도",
-          "v": "Strict 100%",
+          "k": "조 공용 배포 TPM",
+          "v": "10,000",
           "pct": 100,
-          "sub": "Pydantic 정형 파싱 + refusal 안전 분기"
+          "sub": "조당 1개, 구독 공유 할당량 보호"
         }
       ],
       "status": "ready",
@@ -454,7 +454,7 @@
         },
         {
           "id": "04",
-          "label": "시험, 공격, 평가 맛보기",
+          "label": "시험·공격과 평가 준비",
           "time": "13:10~14:30",
           "startIdx": 19,
           "count": 5
