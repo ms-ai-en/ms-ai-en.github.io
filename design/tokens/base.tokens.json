@@ -1,0 +1,199 @@
+{
+  "font-size": {
+    "$type": "dimension",
+    "display": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "v7: cover, section and closing headline"
+    },
+    "xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "v7: slide title (was 28px, four-tier rule retired 2026-12-31)"
+    },
+    "lg": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "v7: card title (was 18px)"
+    },
+    "md": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "v7: body prose, code, table, button (was 15px)"
+    },
+    "sm": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "v7: LNB, metadata, caption, time; minimum size (was 13px)"
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "11": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Minimum touch target. Slide horizontal padding is a separate token whose value is not decided yet."
+    }
+  },
+  "color": {
+    "shape": {
+      "$type": "color",
+      "azure-start": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3294,
+            0.7529,
+            0.9961
+          ],
+          "hex": "#54C0FE"
+        },
+        "$description": "Section break shape gradient start. Decoration only, no text on top (v7)."
+      },
+      "azure-mid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1451,
+            0.3765,
+            0.9098
+          ],
+          "hex": "#2560E8"
+        },
+        "$description": "Section break shape gradient mid"
+      },
+      "indigo-end": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.2392,
+            0.9412
+          ],
+          "hex": "#5B3DF0"
+        },
+        "$description": "Spotlight shape gradient end"
+      },
+      "navy-deep": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0902,
+            0.2314,
+            0.4784
+          ],
+          "hex": "#173B7A"
+        },
+        "$description": "Section and closing background, white text 10.81:1"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.149,
+            0.1647,
+            0.2039
+          ],
+          "hex": "#262A34"
+        },
+        "$description": "v7 default text"
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2471,
+            0.2667,
+            0.3176
+          ],
+          "hex": "#3F4451"
+        },
+        "$description": "v7 secondary body text"
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3216,
+            0.3451,
+            0.4
+          ],
+          "hex": "#525866"
+        },
+        "$description": "semantic.text.muted: muted text on all light surfaces"
+      }
+    },
+    "action": {
+      "$type": "color",
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.2745,
+            0.898
+          ],
+          "hex": "#4F46E5"
+        },
+        "$description": "Primary action and links, white text 6.29:1"
+      }
+    },
+    "status": {
+      "$type": "color",
+      "success": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.4784,
+            0.298
+          ],
+          "hex": "#1F7A4C"
+        },
+        "$description": "Success, 5.32:1 against white"
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6627,
+            0.2667,
+            0.0353
+          ],
+          "hex": "#A94409"
+        },
+        "$description": "Warning and caution button background, white text 5.97:1"
+      }
+    },
+    "capture": {
+      "$type": "color",
+      "highlight": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7843,
+            0.1176,
+            0.1176
+          ],
+          "hex": "#C81E1E"
+        },
+        "$description": "Capture highlight border, 5.74:1 against white"
+      }
+    }
+  }
+}
