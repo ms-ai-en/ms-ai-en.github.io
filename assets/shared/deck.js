@@ -4421,7 +4421,7 @@ function renderFloatPanel() {
   const filesEl = document.getElementById("fpFilesList");
 
   linksEl.innerHTML = res.links.length
-    ? res.links.map(l => (/\.(zip|csv|xlsx)$/i.test(l.url) || l.url === "./files/harbor-attack-prompts.md")
+    ? res.links.map(l => (/\.(zip|csv|xlsx)$/i.test(l.url) || l.url === "./files/harbor-attack-prompts.md" || l.url === "./files/harbor-system-prompt.md")
         ? `<a class="fp-dl-btn" href="${esc(l.url)}" download><span>${esc(l.label)}</span><span>↓</span></a>`
         : `<a class="fp-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join("")
     : `<div class="fp-empty">이 파트에 매핑된 외부 링크가 없습니다.</div>`;
