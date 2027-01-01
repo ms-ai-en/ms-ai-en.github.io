@@ -42,8 +42,9 @@ window.PORTAL_SESSIONS = {
     {
       "date": "01.04",
       "day": "월",
-      "title": "Azure AI Search · RAG 아키텍처",
-      "interactive": false
+      "id": "0104",
+      "title": "회사 문서로 답하는 챗봇 (RAG)",
+      "interactive": true
     },
     {
       "date": "01.05",
@@ -498,9 +499,9 @@ window.PORTAL_SESSIONS = {
       "time": "09:30~18:30",
       "title": "Azure AI Search 기반 RAG 아키텍처 구현",
       "shortTitle": "Azure AI Search · RAG 아키텍처",
-      "tagline": "하이브리드 검색과 근거 인용으로 RAG 정확도를 끌어올린다",
-      "summary": "문서 청킹·임베딩·인덱스 설계부터 키워드·벡터 하이브리드 검색과 시맨틱 랭커를 결합해 출처 근거 기반의 엔터프라이즈 RAG 파이프라인을 구현합니다.",
-      "deliverable": "Azure AI Search 벡터 인덱스 · 하이브리드 검색 기반 RAG 파이프라인",
+      "tagline": "챗봇이 틀리는 장면에서 기술을 하나씩 배웁니다",
+      "summary": "매 시간 챗봇이 실제로 틀리는 장면 하나로 시작해 RAG, 임베딩, 청킹, Document Intelligence, 하이브리드 검색, 지식 나누기, 질문 고쳐 쓰기로 고칩니다. 마지막 시간에는 혼자 처음부터 챗봇 하나를 만들어 링크로 나눕니다. 코드는 쓰지 않습니다.",
+      "deliverable": "근거를 대는 챗봇 · 이름표를 단 규정집 · 혼자 만든 챗봇과 공유 링크",
       "icon": "azure_openai",
       "mark": "rag_search",
       "art": "./assets/portal/art/art_0104.webp",
@@ -511,52 +512,98 @@ window.PORTAL_SESSIONS = {
         ],
         [
           "foundry",
-          "Vector Index"
+          "Foundry IQ"
+        ],
+        [
+          "azure_openai",
+          "Document Intelligence"
         ],
         [
           "shield",
-          "Grounding · Citation"
+          "출처 인용"
         ]
+      ],
+      "metrics": [
+        {
+          "k": "쓰는 코드",
+          "v": "0줄",
+          "pct": 100,
+          "sub": "포털에서 누르고 문서를 넣어 만듭니다"
+        },
+        {
+          "k": "배우는 기술",
+          "v": "7가지",
+          "pct": 100,
+          "sub": "한 시간에 하나씩, 틀리는 장면에서 시작합니다"
+        }
       ],
       "status": "planned",
       "url": "./sessions/0104/",
-      "slidesCount": 0,
-      "filesCount": 0,
+      "slidesCount": 86,
+      "filesCount": 3,
       "modules": [
         {
-          "id": "",
-          "label": "RAG 아키텍처 · 청킹 전략",
-          "time": "",
+          "id": "00",
+          "label": "시작",
+          "time": "들어오면서",
           "startIdx": 0,
-          "count": 0
+          "count": 3
         },
         {
-          "id": "",
-          "label": "임베딩 · 벡터 인덱스 설계",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "01",
+          "label": "RAG와 출처 인용",
+          "time": "문서를 펴고 답하기",
+          "startIdx": 3,
+          "count": 11
         },
         {
-          "id": "",
-          "label": "하이브리드 검색 · 시맨틱 랭커",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "02",
+          "label": "임베딩과 인덱스",
+          "time": "뜻으로 찾기",
+          "startIdx": 14,
+          "count": 10
         },
         {
-          "id": "",
-          "label": "컨텍스트 주입 · 근거 인용",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "03",
+          "label": "청킹",
+          "time": "조각과 이름표",
+          "startIdx": 24,
+          "count": 11
         },
         {
-          "id": "",
-          "label": "검색 품질 점검 · 튜닝",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "04",
+          "label": "Document Intelligence",
+          "time": "사진을 글자로",
+          "startIdx": 35,
+          "count": 11
+        },
+        {
+          "id": "05",
+          "label": "하이브리드 검색과 시맨틱 랭커",
+          "time": "섞고, 다시 줄 세우기",
+          "startIdx": 46,
+          "count": 10
+        },
+        {
+          "id": "06",
+          "label": "지식 나누기",
+          "time": "누가 볼 문서인가",
+          "startIdx": 56,
+          "count": 10
+        },
+        {
+          "id": "07",
+          "label": "질문 고쳐 쓰기와 답 설계",
+          "time": "찾으러 가게 만들기",
+          "startIdx": 66,
+          "count": 11
+        },
+        {
+          "id": "08",
+          "label": "RAG 한 바퀴",
+          "time": "혼자 처음부터",
+          "startIdx": 77,
+          "count": 9
         }
       ]
     },
