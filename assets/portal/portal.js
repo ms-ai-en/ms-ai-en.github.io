@@ -83,7 +83,9 @@
   async function probeDeck(did) {
     const d = DAYS[did];
     if (!d || !d.url) return false;
-    const target = d.url.endsWith("/") ? d.url + "index.html" : d.url;
+    // Probe data.js, not index.html: a locked session keeps a "준비 중" placeholder
+    // index.html, but its deck data.js is only published on class day.
+    const target = d.url.endsWith("/") ? d.url + "data.js" : d.url;
     try {
       const res = await fetch(target, { method: "GET", cache: "no-cache" });
       return res.ok;

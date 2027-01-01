@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuse to push if a locked (planned) session still has deck files in the public site.
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/scripts/unlock.py" --site "$root" check || {
+  echo "pre-push: locked deck content found; push blocked. Run: python3 scripts/unlock.py lock <id>" >&2
+  exit 1
+}
