@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, Noto Sans KR, sans-serif">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="32" y="28" width="1216" height="664" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="68" y="78" font-size="14" font-weight="700" fill="#0078D4" letter-spacing="1.2">COMMON PRACTICE EXAMPLE · PUBLIC FACTS ONLY</text>
+  <text x="68" y="116" font-size="28" font-weight="800" fill="#0F172A">공통 실습 예시: Pickle AI 공개 사실 지도와 추정 경계</text>
+  <text x="68" y="146" font-size="15" fill="#475569">출처: pickle.com 공식 FAQ · Korea JoongAng Daily(2026.12.28, WiseApp Retail) · Korea Herald(2026.12.03). 비공개 내부 구조는 [추정]으로 분리합니다.</text>
+
+  <rect x="68" y="176" width="370" height="476" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="92" y="212" font-size="16" font-weight="800" fill="#0F172A">국내 AI 에이전트 앱 WAU (2026.12.21~27)</text>
+  <text x="92" y="234" font-size="13" fill="#64748B">WiseApp Retail 집계 · Korea JoongAng Daily 보도</text>
+
+  <g transform="translate(92, 260)">
+    <text x="0" y="16" font-size="14" font-weight="700" fill="#0F172A">Pickle (Pickle, Inc.)</text>
+    <text x="320" y="16" text-anchor="end" font-size="14" font-weight="800" fill="#0078D4">314만</text>
+    <rect x="0" y="24" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="24" width="320" height="16" rx="8" fill="#0078D4"/>
+
+    <text x="0" y="72" font-size="14" font-weight="600" fill="#334155">Meta Muse</text>
+    <text x="320" y="72" text-anchor="end" font-size="14" font-weight="700" fill="#475569">173만</text>
+    <rect x="0" y="80" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="80" width="176" height="16" rx="8" fill="#64748B"/>
+
+    <text x="0" y="128" font-size="14" font-weight="600" fill="#334155">SKT A.ll</text>
+    <text x="320" y="128" text-anchor="end" font-size="14" font-weight="700" fill="#475569">120만</text>
+    <rect x="0" y="136" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="136" width="122" height="16" rx="8" fill="#64748B"/>
+
+    <text x="0" y="184" font-size="14" font-weight="600" fill="#334155">Naver Bird (전주 34만 → 급증)</text>
+    <text x="320" y="184" text-anchor="end" font-size="14" font-weight="700" fill="#0D9488">90.1만</text>
+    <rect x="0" y="192" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="192" width="92" height="16" rx="8" fill="#0D9488"/>
+
+    <text x="0" y="240" font-size="14" font-weight="600" fill="#334155">KT eeumcube</text>
+    <text x="320" y="240" text-anchor="end" font-size="14" font-weight="700" fill="#475569">46.6만</text>
+    <rect x="0" y="248" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="248" width="48" height="16" rx="8" fill="#94A3B8"/>
+
+    <text x="0" y="296" font-size="14" font-weight="600" fill="#334155">Anthropic Claude Duet</text>
+    <text x="320" y="296" text-anchor="end" font-size="14" font-weight="700" fill="#475569">31.5만</text>
+    <rect x="0" y="304" width="320" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="0" y="304" width="32" height="16" rx="8" fill="#94A3B8"/>
+  </g>
+
+  <rect x="92" y="594" width="322" height="40" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="108" y="619" font-size="13" font-weight="600" fill="#1E40AF">KT · LG U+ 협력 · 국내 투자사 약 1,000억 원 조달</text>
+
+  <rect x="462" y="176" width="750" height="476" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="488" y="212" font-size="16" font-weight="800" fill="#0F172A">공개 기능 기반 리버스 엔지니어링 경계 (사실 vs 추정)</text>
+
+  <rect x="488" y="232" width="340" height="122" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.5"/>
+  <text x="506" y="258" font-size="12" font-weight="800" fill="#0369A1">[공개 사실] 사용자 앱 · 실행 채널</text>
+  <text x="506" y="284" font-size="14" font-weight="700" fill="#0F172A">모바일 캐릭터 · 클라우드 브라우저 · 전화</text>
+  <text x="506" y="308" font-size="13" fill="#334155">기차 예매, 주문, 친구와 일정 조율(에이전트 간 대화)</text>
+  <text x="506" y="330" font-size="13" fill="#334155">전화 통화 시 AI 어시스턴트임을 자동 고지(해제 불가)</text>
+
+  <rect x="848" y="232" width="340" height="122" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="866" y="258" font-size="12" font-weight="800" fill="#15803D">[공개 사실] Vault 암호화 · 권한 분리</text>
+  <text x="866" y="284" font-size="14" font-weight="700" fill="#0F172A">비밀번호 · 카드 번호는 AI에 미전달</text>
+  <text x="866" y="308" font-size="13" fill="#334155">기기 생성 키로 암호화 보관, 필요 시 사이트 입력칸만</text>
+  <text x="866" y="330" font-size="13" fill="#334155">주입 후 결과 화면에서 값 숨김 · 접근 기한 설정 가능</text>
+
+  <rect x="488" y="372" width="700" height="114" rx="12" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.5"/>
+  <text x="506" y="398" font-size="12" font-weight="800" fill="#A16207">[공개 사실] 되돌리기 어려운 작업의 사람 승인(HITL)</text>
+  <text x="506" y="424" font-size="14" font-weight="700" fill="#0F172A">결제 · 예약 전 작업 내용과 금액 사전 확인 → 합의 범위 안에서만 진행</text>
+  <text x="506" y="448" font-size="13.5" fill="#422006">결제 직전 금액이 오르면 인상분을 보여 주고 다시 승인 요청 · 앱 Activity 화면에서 카드·계정 사용 이력 상시 조회</text>
+  <text x="506" y="470" font-size="13" fill="#713F12">→ 오늘 PRD · ADR · BDD 실습에서 승인 경계와 실패 시 동작을 설계하는 기준선</text>
+
+  <rect x="488" y="504" width="700" height="124" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="506" y="530" font-size="12" font-weight="800" fill="#BE123C">[추정 · 미확인] 외부에 공개되지 않은 영역 (반드시 라벨링)</text>
+  <text x="506" y="556" font-size="13.5" fill="#4C0519">• 내부 모델 라우팅, 브라우저 세션 재시도 정책, 에이전트 간 프로토콜 세부 스키마</text>
+  <text x="506" y="580" font-size="13.5" fill="#4C0519">• 외부 쇼핑몰·플랫폼 차단(봇 탐지) 시 폴백 규칙 및 장애 복구 절차</text>
+  <text x="506" y="604" font-size="13.5" font-weight="700" fill="#9F1239">원칙: 공개 문서에서 확인한 사실과 우리 팀의 설계 가정을 문서에서 명확히 구분합니다.</text>
+</svg>

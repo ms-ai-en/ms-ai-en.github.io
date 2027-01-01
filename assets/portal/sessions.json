@@ -68,7 +68,7 @@
       "date": "01.08",
       "day": "금",
       "id": "0108",
-      "title": "프로젝트 직무 이해 · 협업 체계",
+      "title": "AI 시대의 명세 · Software Factory",
       "interactive": true
     }
   ],
@@ -898,13 +898,13 @@
       "shortDate": "01.08",
       "fullDate": "2027.01.08 (금)",
       "time": "09:30~18:30",
-      "title": "프로젝트 직무 이해와 협업 체계",
-      "shortTitle": "프로젝트 직무 · 협업 체계",
-      "tagline": "역할은 직함이 아니라 게이트를 통과시키는 산출물로 정한다",
-      "summary": "AI 프로젝트 4대 직무(PO/PM · AI Engineer · Backend/Infra · Frontend/UX)와 5행 RACI로 책임 경계를 정하고, Mini PRD · ADR-001, Contract-First OpenAPI 3.1 계약, Linear 스프린트 보드, PR 위생 규칙과 3중 데모 안전망을 확정합니다.",
-      "deliverable": "팀 1차 역할 배정 · 5행 RACI 매트릭스 · Mini PRD/ADR & OpenAPI 계약 · Linear 스프린트 보드",
-      "icon": "linear",
-      "mark": "linear",
+      "title": "AI 시대의 명세와 Software Factory",
+      "shortTitle": "명세 · Software Factory",
+      "tagline": "코드는 싸졌다, 명세와 검증이 일이 된다",
+      "summary": "1/6 운영·품질 기록을 이어받아 Pickle AI 공개 사례로 조사(리버스·타사), PRD·ADR·BDD, Software Factory, AI Slop 리뷰 게이트, 데이터 관리까지 완주하고 팀 프로젝트 저장소에 바로 이식합니다.",
+      "deliverable": "조사 보고서 · PRD · ADR · BDD 시나리오 · 3단 티켓 · AI Slop 리뷰 체크리스트 · 데이터 대장",
+      "icon": "copilot",
+      "mark": "copilot",
       "art": "./assets/portal/art/art_0108.webp",
       "theme": {
         "c1": "#EA580C",
@@ -930,100 +930,107 @@
       },
       "chips": [
         [
-          "check",
-          "RACI Matrix"
-        ],
-        [
           "vscode",
-          "PRD · ADR"
+          "리버스 · 타사 조사"
         ],
         [
-          "branch",
-          "Contract-First API"
+          "check",
+          "PRD · ADR · BDD"
         ],
         [
-          "linear",
-          "Linear Sprint"
+          "copilot",
+          "Software Factory"
         ],
         [
-          "pr",
-          "PR 위생"
+          "shield",
+          "AI Slop · 리뷰 게이트"
+        ],
+        [
+          "foundry",
+          "데이터 · 평가셋 대장"
         ]
       ],
       "metrics": [
         {
-          "k": "책임 단일화 매트릭스",
-          "v": "5 RACI",
+          "k": "명세 · 팩토리 템플릿",
+          "v": "7 Templates",
           "pct": 100,
-          "sub": "5대 산출물 행마다 최종 책임자(A) 정확히 1명"
+          "sub": "조사 · PRD · ADR · BDD · 티켓 · 리뷰 · 데이터 대장"
         },
         {
-          "k": "협업 계약 통합 검증",
-          "v": "8 Gates",
+          "k": "오프라인 게이트 검증",
+          "v": "6 Tests",
           "pct": 100,
-          "sub": "RACI · PRD · ADR · OpenAPI · PR 위생 · 데모 안전망"
+          "sub": "PRD · ADR · BDD · 대장 · 승인 가드 자동 검증"
         }
       ],
       "status": "planned",
       "url": "./sessions/0108/",
-      "slidesCount": 27,
-      "filesCount": 3,
+      "slidesCount": 34,
+      "filesCount": 8,
       "modules": [
         {
-          "id": "",
+          "id": "00",
           "label": "시작하기",
           "time": "09:30 ~ 09:50",
           "startIdx": 0,
           "count": 4
         },
         {
-          "id": "",
-          "label": "AI 프로젝트 4대 직무 · RACI",
-          "time": "09:30 ~ 10:50",
+          "id": "01",
+          "label": "조사 · 리버스 엔지니어링과 타사 조사",
+          "time": "09:50 ~ 10:50",
           "startIdx": 4,
           "count": 4
         },
         {
-          "id": "",
-          "label": "PRD · ADR 기술 설계 문서",
-          "time": "11:00 ~ 12:00",
+          "id": "02",
+          "label": "AI와 함께 쓰는 PRD",
+          "time": "10:50 ~ 12:30",
           "startIdx": 8,
-          "count": 3
-        },
-        {
-          "id": "",
-          "label": "Contract-First API 계약",
-          "time": "12:00 ~ 14:50",
-          "startIdx": 11,
-          "count": 3
-        },
-        {
-          "id": "",
-          "label": "애자일 스프린트 · Linear 보드",
-          "time": "15:00 ~ 16:00",
-          "startIdx": 14,
           "count": 4
         },
         {
-          "id": "",
-          "label": "PR 위생 · 코드 리뷰 규칙",
-          "time": "16:10 ~ 17:00",
-          "startIdx": 18,
+          "id": "03",
+          "label": "ADR · 결정과 이유를 남기기",
+          "time": "13:30 ~ 14:20",
+          "startIdx": 12,
           "count": 3
         },
         {
-          "id": "",
-          "label": "최종 데모 · 회고 · 통합 검증",
-          "time": "17:10 ~ 18:00",
-          "startIdx": 21,
+          "id": "04",
+          "label": "BDD · 요구를 실행 가능한 시나리오로",
+          "time": "14:20 ~ 15:20",
+          "startIdx": 15,
+          "count": 4
+        },
+        {
+          "id": "05",
+          "label": "작업 분해와 Software Factory",
+          "time": "15:20 ~ 16:30",
+          "startIdx": 19,
+          "count": 4
+        },
+        {
+          "id": "06",
+          "label": "AI Slop 판별과 리뷰 게이트",
+          "time": "16:30 ~ 17:20",
+          "startIdx": 23,
+          "count": 4
+        },
+        {
+          "id": "07",
+          "label": "데이터 · 평가셋 관리",
+          "time": "17:20 ~ 18:00",
+          "startIdx": 27,
           "count": 3
         },
         {
-          "id": "",
-          "label": "최종 점검 · 프로젝트 출정",
+          "id": "08",
+          "label": "팀 킥오프와 정리",
           "time": "18:00 ~ 18:30",
-          "startIdx": 24,
-          "count": 2
+          "startIdx": 30,
+          "count": 4
         }
       ]
     }
