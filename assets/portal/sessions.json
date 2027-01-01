@@ -700,11 +700,11 @@
       "shortDate": "01.06",
       "fullDate": "2027.01.06 (수)",
       "time": "09:30~18:30",
-      "title": "Azure 기반 AI 서비스 배포·운영과 품질 관리",
+      "title": "Azure AI 배포 · 운영 · 품질 관리",
       "shortTitle": "Azure 배포 · 운영 · 품질",
-      "tagline": "배포 · 관측 · 평가 · 레드팀 · AI 기본법 게이트로 데모를 운영으로 바꾼다",
-      "summary": "Azure Container Apps 무키 90/10 카나리 배포·롤백, OpenTelemetry 스팬 계측·PII 마스킹·SLO 판정, 골든셋 CI Eval 게이트, PyRIT 레드팀·Prompt Shields 방어와 한국 AI 기본법(제31조·제34조) 거버넌스를 하나의 릴리스 파이프라인으로 연결합니다.",
-      "deliverable": "ACA 90/10 카나리 배포 · OTel SLO 판정 · 골든셋 CI Eval 게이트 & 레드팀·AI 기본법 통합 검증",
+      "tagline": "관측 · 오류 분석 · 평가 게이트 · 다층 방어 · 버전 고정 릴리스로 신뢰를 증명한다",
+      "summary": "공용 하버소프트웨어 에이전트를 대상으로 추적·모니터링 읽기, AI slop 오류 분석, 골든셋 평가 게이트, 가드레일과 앱 계층 다층 방어, 안정 엔드포인트 버전 고정·롤백, 토큰 비용 추정과 1페이지 운영 기록까지 완주합니다.",
+      "deliverable": "오류 분석 · 골든셋 평가 게이트 · 다층 방어 · 버전 고정 릴리스 검증 & 1페이지 운영 기록",
       "icon": "azure_monitor",
       "mark": "azure_monitor",
       "art": "./assets/portal/art/art_0106.webp",
@@ -732,100 +732,93 @@
       },
       "chips": [
         [
-          "azure_app",
-          "Container Apps"
-        ],
-        [
           "app_insights",
-          "OpenTelemetry"
+          "Tracing · Monitor"
         ],
         [
           "foundry",
-          "Eval Gate"
-        ],
-        [
-          "shield",
-          "PyRIT · Prompt Shields"
+          "AI slop · 오류 분석"
         ],
         [
           "check",
-          "AI 기본법"
+          "골든셋 Eval Gate"
+        ],
+        [
+          "shield",
+          "다층 방어 · 가드레일"
+        ],
+        [
+          "azure_app",
+          "버전 고정 · 롤백"
         ]
       ],
       "metrics": [
         {
-          "k": "골든셋 CI 릴리스 게이트",
-          "v": "4.0+ Gate",
-          "pct": 90,
-          "sub": "Groundedness · Relevance · Task Adherence 4.0 이상 · ASR 5% 이하"
+          "k": "골든셋 릴리스 게이트",
+          "v": "85%+ · 공격 100%",
+          "pct": 92,
+          "sub": "전체 통과율 85% 이상 · 공격 문항 100% · 호출 오류 0건"
         },
         {
-          "k": "무중단 카나리 트래픽 검증",
-          "v": "90 / 10%",
-          "pct": 100,
-          "sub": "ACA Revision 분할 배포 · SLO 이탈 시 롤백"
+          "k": "운영 관측 SLO 경계",
+          "v": "95% · 10s",
+          "pct": 95,
+          "sub": "실행 성공률 95% 이상 · P95 지연 10초 이하 · 버전 고정 롤백"
         }
       ],
       "status": "planned",
       "url": "./sessions/0106/",
-      "slidesCount": 28,
-      "filesCount": 3,
+      "slidesCount": 27,
+      "filesCount": 14,
       "modules": [
         {
           "id": "",
           "label": "시작하기",
-          "time": "09:30 ~ 09:50",
+          "time": "09:30~09:50",
           "startIdx": 0,
-          "count": 4
-        },
-        {
-          "id": "",
-          "label": "프로덕션 배포 · ACA",
-          "time": "09:30 ~ 10:50",
-          "startIdx": 4,
-          "count": 4
-        },
-        {
-          "id": "",
-          "label": "관측성 · OpenTelemetry",
-          "time": "11:00 ~ 12:00",
-          "startIdx": 8,
-          "count": 4
-        },
-        {
-          "id": "",
-          "label": "품질 평가 · Eval Gate",
-          "time": "12:00 ~ 14:50",
-          "startIdx": 12,
-          "count": 4
-        },
-        {
-          "id": "",
-          "label": "AI Red Teaming · Safety",
-          "time": "15:00 ~ 16:10",
-          "startIdx": 16,
-          "count": 4
-        },
-        {
-          "id": "",
-          "label": "AI 기본법 · 거버넌스",
-          "time": "16:20 ~ 17:10",
-          "startIdx": 20,
           "count": 3
         },
         {
           "id": "",
-          "label": "누적 통합 실습 · 릴리스",
-          "time": "17:10 ~ 18:00",
+          "label": "운영 기록 읽기 · 추적과 모니터링",
+          "time": "09:50~10:50",
+          "startIdx": 3,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "나쁜 답 정의하기 · 품질 기준과 AI slop",
+          "time": "10:50~12:30",
+          "startIdx": 7,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "반복 측정하기 · 골든셋과 평가 게이트",
+          "time": "13:30~14:50",
+          "startIdx": 11,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "공격과 방어 · 가드레일과 레드팀",
+          "time": "14:50~16:00",
+          "startIdx": 15,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "내보내기와 되돌리기 · 버전 고정 릴리스",
+          "time": "16:10~17:20",
+          "startIdx": 19,
+          "count": 4
+        },
+        {
+          "id": "",
+          "label": "비용과 운영 기록, 마무리",
+          "time": "17:20~18:30",
           "startIdx": 23,
-          "count": 3
-        },
-        {
-          "id": "",
-          "label": "운영 점검 · 회고",
-          "time": "18:00 ~ 18:30",
-          "startIdx": 26,
-          "count": 2
+          "count": 4
         }
       ]
     },

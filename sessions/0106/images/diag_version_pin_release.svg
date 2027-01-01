@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arrr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2560E8"/>
+    </marker>
+    <marker id="arrw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A94409"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Inter", sans-serif; }
+      .k { font-size: 14px; font-weight: 700; fill: #2560E8; letter-spacing: 0.04em; }
+      .h { font-size: 26px; font-weight: 800; fill: #0A2540; }
+      .sub { font-size: 16px; font-weight: 500; fill: #525866; }
+      .bt { font-size: 18px; font-weight: 800; fill: #0A2540; }
+      .bd { font-size: 14px; font-weight: 500; fill: #3F4451; }
+      .tag { font-size: 13px; font-weight: 800; fill: #2560E8; }
+      .ok { font-size: 15px; font-weight: 800; fill: #173B7A; }
+      .ng { font-size: 15px; font-weight: 800; fill: #A94409; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F7F9FC" stroke="#E4E4E7" stroke-width="1.5"/>
+
+  <text x="72" y="84" class="k">STABLE ENDPOINT · VERSION PINNING &amp; ROLLBACK</text>
+  <text x="72" y="122" class="h">공용 에이전트 버전 고정 릴리스와 즉시 롤백 흐름</text>
+  <text x="72" y="150" class="sub">에이전트 엔드포인트는 비율 분할(Canary)을 지원하지 않습니다. 고정 -&gt; 후보 검증 -&gt; 전환 또는 롤백으로 안전하게 릴리스합니다.</text>
+
+  <!-- Step 1: Pinned stable version -->
+  <rect x="72" y="200" width="320" height="220" rx="12" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <text x="96" y="236" class="tag">1. 강사: 안정 버전 고정</text>
+  <text x="96" y="268" class="bt">안정 엔드포인트 (v1 고정)</text>
+  <text x="96" y="302" class="bd">• version_selector: FixedRatio 100%</text>
+  <text x="96" y="328" class="bd">• 기본값 "항상 최신"을 해제해</text>
+  <text x="96" y="352" class="bd">  새 버전 저장이 곧바로 서비스되지</text>
+  <text x="96" y="376" class="bd">  않도록 보호합니다.</text>
+
+  <line x1="392" y1="310" x2="456" y2="310" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arrr)"/>
+
+  <!-- Step 2: Candidate version + Student gate -->
+  <rect x="460" y="200" width="360" height="220" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="484" y="236" class="tag">2. 강사 후보 저장 · 수강생 게이트 검증</text>
+  <text x="484" y="268" class="bt">후보 버전 (v2) 별도 지정 호출</text>
+  <text x="484" y="302" class="bd">• 수강생이 --version 2로 골든셋 실행</text>
+  <text x="484" y="328" class="bd">• --prev로 v1 대비 회귀 문항 확인</text>
+  <text x="484" y="354" class="bd">• gate.py: 전체 85%+ · 공격 100%</text>
+  <text x="484" y="380" class="bd">  · 호출 오류 0건 기준 자동 판정</text>
+
+  <!-- Branch PASS -->
+  <line x1="820" y1="265" x2="884" y2="265" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arrr)"/>
+  <rect x="888" y="200" width="320" height="106" rx="12" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <text x="912" y="236" class="ok">GATE PASS -&gt; 버전 전환</text>
+  <text x="912" y="266" class="bd">version_selector를 v2로 전환</text>
+  <text x="912" y="290" class="bd">릴리스 기록(버전 · 통과율) 남김</text>
+
+  <!-- Branch BLOCKED -->
+  <line x1="820" y1="365" x2="884" y2="365" stroke="#A94409" stroke-width="2.5" marker-end="url(#arrw)"/>
+  <rect x="888" y="324" width="320" height="106" rx="12" fill="#FFFFFF" stroke="#A94409" stroke-width="2"/>
+  <text x="912" y="360" class="ng">GATE BLOCKED -&gt; 유지 / 롤백</text>
+  <text x="912" y="390" class="bd">승격 차단 · 이미 전환했다면 즉시 v1 복귀</text>
+  <text x="912" y="414" class="bd">실패 문항을 다음 골든셋에 편입</text>
+
+  <!-- Bottom comparison strip -->
+  <rect x="72" y="476" width="1136" height="168" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="96" y="512" class="tag">비교: 팀 통제 수준별 배포 선택지</text>
+  <text x="96" y="546" class="bt">1) Foundry 안정 엔드포인트 (오늘 실습)</text>
+  <text x="555" y="546" class="bd">버전 고정 · 롤백 즉시 가능 · 별도 컨테이너 운영 불필요 (비율 분할 없음)</text>
+  <text x="96" y="584" class="bt">2) Foundry 호스티드 에이전트 (Korea Central 지원)</text>
+  <text x="555" y="584" class="bd">커스텀 코드/프레임워크 컨테이너를 Foundry 관리 런타임에 호스팅</text>
+  <text x="96" y="622" class="bt">3) Azure Container Apps / App Service</text>
+  <text x="555" y="622" class="bd">직접 앱 호스팅 · Revision 90/10 Canary 분할 · Managed Identity 무키 인증</text>
+</svg>

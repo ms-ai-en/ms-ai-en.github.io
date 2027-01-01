@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2560E8"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans KR", "Inter", sans-serif; }
+      .k { font-size: 14px; font-weight: 700; fill: #2560E8; letter-spacing: 0.04em; }
+      .h { font-size: 26px; font-weight: 800; fill: #0A2540; }
+      .sub { font-size: 16px; font-weight: 500; fill: #525866; }
+      .num { font-size: 13px; font-weight: 800; fill: #2560E8; }
+      .ct { font-size: 18px; font-weight: 800; fill: #0A2540; }
+      .cd { font-size: 14px; font-weight: 500; fill: #3F4451; }
+      .ft { font-size: 14px; font-weight: 700; fill: #173B7A; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F7F9FC" stroke="#E4E4E7" stroke-width="1.5"/>
+
+  <text x="72" y="84" class="k">SHARED AGENT PRODUCTION LOOP</text>
+  <text x="72" y="122" class="h">공용 하버소프트웨어 에이전트로 완주하는 6단계 운영 루프</text>
+  <text x="72" y="150" class="sub">12/31 · 1/5 에이전트를 강사 프로젝트에 하나 올려 두고, 수강생 23명이 같은 대상으로 증거를 모아 1/8 협업 스펙으로 넘깁니다.</text>
+
+  <!-- Row 1: 01 -> 02 -> 03 -->
+  <rect x="72" y="190" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="96" y="224" class="num">01 · 관측 (09:50~10:50)</text>
+  <text x="96" y="256" class="ct">추적과 모니터링 읽기</text>
+  <text x="96" y="286" class="cd">• 공용 에이전트 첫 호출 (az login)</text>
+  <text x="96" y="310" class="cd">• Trace / Span · 도구 호출 확인</text>
+  <text x="96" y="334" class="cd">• 성공률 95% · P95 10초 기준</text>
+
+  <line x1="412" y1="278" x2="466" y2="278" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="470" y="190" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="494" y="224" class="num">02 · 품질 기준 (10:50~12:30)</text>
+  <text x="494" y="256" class="ct">오류 분석과 AI slop 정의</text>
+  <text x="494" y="286" class="cd">• 질문 20건 배치 호출 (429 재시도)</text>
+  <text x="494" y="310" class="cd">• 응답 직접 읽기 · 실패 유형 분류</text>
+  <text x="494" y="334" class="cd">• eval/golden.jsonl 초안 작성</text>
+
+  <line x1="810" y1="278" x2="864" y2="278" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="868" y="190" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="892" y="224" class="num">03 · 평가 게이트 (13:30~14:50)</text>
+  <text x="892" y="256" class="ct">자동 측정과 릴리스 차단</text>
+  <text x="892" y="286" class="cd">• run_eval.py 유형별 통과율 집계</text>
+  <text x="892" y="310" class="cd">• 개선 전후 회귀(PASS-&gt;FAIL) 비교</text>
+  <text x="892" y="334" class="cd">• gate.py 85%+ / 공격 100% 판정</text>
+
+  <!-- Connector down from 03 to 04 -->
+  <path d="M 1038 366 L 1038 398 L 242 398 L 242 426" fill="none" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Row 2: 04 -> 05 -> 06 -->
+  <rect x="72" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="96" y="464" class="num">04 · 방어 (14:50~16:00)</text>
+  <text x="96" y="496" class="ct">가드레일과 다층 방어</text>
+  <text x="96" y="526" class="cd">• 기본 가드레일 4개 검사 지점 확인</text>
+  <text x="96" y="550" class="cd">• eval/attacks.jsonl 공격 회귀 실행</text>
+  <text x="96" y="574" class="cd">• guard.py 사전·사후 검사 검증</text>
+
+  <line x1="412" y1="518" x2="466" y2="518" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="470" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="494" y="464" class="num">05 · 릴리스 (16:10~17:20)</text>
+  <text x="494" y="496" class="ct">버전 고정과 즉시 롤백</text>
+  <text x="494" y="526" class="cd">• 강사: 안정 엔드포인트 버전 고정</text>
+  <text x="494" y="550" class="cd">• 수강생: 후보 버전 게이트 검증</text>
+  <text x="494" y="574" class="cd">• BLOCKED 확인 후 이전 버전 롤백</text>
+
+  <line x1="810" y1="518" x2="864" y2="518" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="868" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <text x="892" y="464" class="num">06 · 기록 (17:20~18:30)</text>
+  <text x="892" y="496" class="ct">비용 추정과 운영 기록</text>
+  <text x="892" y="526" class="cd">• 토큰 합산 비용 추정 (8~24h 지연)</text>
+  <text x="892" y="550" class="cd">• 1페이지 운영 기록(투명성 체크 포함)</text>
+  <text x="892" y="574" class="cd">• 1/8 PRD 인수 기준 · ADR로 인계</text>
+
+  <rect x="72" y="628" width="1136" height="40" rx="8" fill="#EAEAEF"/>
+  <text x="96" y="653" class="ft">대체 경로: 429 제한이나 포털 추적 지연 시에도 recorded_baseline.jsonl과 로컬 로그로 모든 분석·게이트 실습을 완주합니다.</text>
+</svg>
