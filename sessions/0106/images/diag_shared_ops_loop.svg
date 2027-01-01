@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<svg font-family="Inter, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2560E8"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
     </marker>
     <style>
       text { font-family: "Noto Sans KR", "Inter", sans-serif; }
-      .k { font-size: 14px; font-weight: 700; fill: #2560E8; letter-spacing: 0.04em; }
-      .h { font-size: 26px; font-weight: 800; fill: #0A2540; }
+      .k { font-size: 14px; font-weight: 700; fill: #4F46E5; letter-spacing: 0.04em; }
+      .h { font-size: 26px; font-weight: 800; fill: #262A34; }
       .sub { font-size: 16px; font-weight: 500; fill: #525866; }
-      .num { font-size: 13px; font-weight: 800; fill: #2560E8; }
-      .ct { font-size: 18px; font-weight: 800; fill: #0A2540; }
+      .num { font-size: 13px; font-weight: 800; fill: #4F46E5; }
+      .ct { font-size: 18px; font-weight: 800; fill: #262A34; }
       .cd { font-size: 14px; font-weight: 500; fill: #3F4451; }
       .ft { font-size: 14px; font-weight: 700; fill: #173B7A; }
     </style>
   </defs>
   <rect width="1280" height="720" fill="#FFFFFF"/>
-  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F7F9FC" stroke="#E4E4E7" stroke-width="1.5"/>
+  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1.5"/>
 
   <text x="72" y="84" class="k">SHARED AGENT PRODUCTION LOOP</text>
   <text x="72" y="122" class="h">공용 하버소프트웨어 에이전트로 완주하는 6단계 운영 루프</text>
@@ -29,7 +29,7 @@
   <text x="96" y="310" class="cd">• Trace / Span · 도구 호출 확인</text>
   <text x="96" y="334" class="cd">• 성공률 95% · P95 10초 기준</text>
 
-  <line x1="412" y1="278" x2="466" y2="278" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="412" y1="278" x2="466" y2="278" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr)"/>
 
   <rect x="470" y="190" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="494" y="224" class="num">02 · 품질 기준 (10:50~12:30)</text>
@@ -38,7 +38,7 @@
   <text x="494" y="310" class="cd">• 응답 직접 읽기 · 실패 유형 분류</text>
   <text x="494" y="334" class="cd">• eval/golden.jsonl 초안 작성</text>
 
-  <line x1="810" y1="278" x2="864" y2="278" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="810" y1="278" x2="864" y2="278" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr)"/>
 
   <rect x="868" y="190" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="892" y="224" class="num">03 · 평가 게이트 (13:30~14:50)</text>
@@ -48,7 +48,7 @@
   <text x="892" y="334" class="cd">• gate.py 85%+ / 공격 100% 판정</text>
 
   <!-- Connector down from 03 to 04 -->
-  <path d="M 1038 366 L 1038 398 L 242 398 L 242 426" fill="none" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M 1038 366 L 1038 398 L 242 398 L 242 426" fill="none" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr)"/>
 
   <!-- Row 2: 04 -> 05 -> 06 -->
   <rect x="72" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
@@ -58,7 +58,7 @@
   <text x="96" y="550" class="cd">• eval/attacks.jsonl 공격 회귀 실행</text>
   <text x="96" y="574" class="cd">• guard.py 사전·사후 검사 검증</text>
 
-  <line x1="412" y1="518" x2="466" y2="518" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="412" y1="518" x2="466" y2="518" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr)"/>
 
   <rect x="470" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="494" y="464" class="num">05 · 릴리스 (16:10~17:20)</text>
@@ -67,9 +67,9 @@
   <text x="494" y="550" class="cd">• 수강생: 후보 버전 게이트 검증</text>
   <text x="494" y="574" class="cd">• BLOCKED 확인 후 이전 버전 롤백</text>
 
-  <line x1="810" y1="518" x2="864" y2="518" stroke="#2560E8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="810" y1="518" x2="864" y2="518" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr)"/>
 
-  <rect x="868" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <rect x="868" y="430" width="340" height="176" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
   <text x="892" y="464" class="num">06 · 기록 (17:20~18:30)</text>
   <text x="892" y="496" class="ct">비용 추정과 운영 기록</text>
   <text x="892" y="526" class="cd">• 토큰 합산 비용 추정 (8~24h 지연)</text>

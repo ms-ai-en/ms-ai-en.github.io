@@ -6,21 +6,21 @@
   --lnb-active:#E4E6EB;
   --soft:#F4F4F5;
   --code:#F4F4F5;
-  --slate-deep:#283149;
-  --primary:#2563EB;
-  --primary-hover:#1D4ED8;
+  --slate-deep:#173B7A;
+  --primary:#4F46E5;
+  --primary-hover:#3730A3;
   --ink:#262A34;
-  --ink2:#475061;
+  --ink2:#3F4451;
   --muted:#525866;
   --faint:#525866;
-  --hair:#E5E7EB;
-  --hair-soft:#ECEEF2;
-  --accent:#2563EB;
+  --hair:rgba(38,42,52,0.08);
+  --hair-soft:rgba(38,42,52,0.06);
+  --accent:#4F46E5;
   --warn:#A94409;
   --ok:#1F7A4C;
 
   --t-xl:32px;
-  --t-lg:20px;
+  --t-lg:22px;
   --t-md:16px;
   --t-sm:14px;
 
@@ -1127,31 +1127,10 @@ img{max-width:100%;display:block}
   text-overflow: ellipsis;
 }
 
-/* =====================================================================
-   PORTAL-ALIGNED STRIPE EDITORIAL DESIGN SYSTEM (UNIFIED WITH index.html)
-   ===================================================================== */
-:root {
-  --chrome: #F7F9FC;
-  --canvas: #FFFFFF;
-  --lnb-bg: #F7F9FC;
-  --lnb-hover: #EEF2F7;
-  --lnb-active: #E6EBF2;
-  --soft: #F7F9FC;
-  --code: #F7F9FC;
-  --slate-deep: #0A2540;
-  --primary: #4F46E5;
-  --primary-hover: #0A2540;
-  --accent: #4F46E5;
-  --ink: #0A2540;
-  --ink2: #425466;
-  --muted: #697386;
-  --faint: #697386;
-  --hair: rgba(10, 37, 64, 0.08);
-  --hair-soft: rgba(10, 37, 64, 0.06);
-}
+/* Portal-aligned layout shell (uses canonical v7 :root tokens above) */
 
 /* LNB & Viewport Shell aligned to Portal Surface */
-.lnb { background: #F7F9FC !important; border-right: 1px solid rgba(10, 37, 64, 0.06) !important; }
+.lnb { background: var(--lnb-bg) !important; border-right: 1px solid rgba(10, 37, 64, 0.06) !important; }
 .lnb-grp { background: transparent !important; border: 1px solid transparent !important; }
 .lnb-grp:hover { background: rgba(255, 255, 255, 0.72) !important; }
 .lnb-grp.open { background: #FFFFFF !important; border: 1px solid rgba(10, 37, 64, 0.07) !important; box-shadow: 0 2px 6px rgba(10, 37, 64, 0.04) !important; }
@@ -1270,9 +1249,9 @@ img{max-width:100%;display:block}
 .wb-box { justify-content: flex-start !important; gap: 14px !important; }
 .vs-pill.good { border: 1.5px solid #4F46E5 !important; }
 .vs-pill.good .vs-ic { background: #4F46E5 !important; color: #FFFFFF !important; }
-.vs-pill.bad .vs-ic { background: #F7F9FC !important; color: #697386 !important; border: 1px solid rgba(10,37,64,0.12) !important; }
+.vs-pill.bad .vs-ic { background: #F7F9FC !important; color: #525866 !important; border: 1px solid rgba(10,37,64,0.12) !important; }
 .gate-row .g-good { border-color: rgba(99, 91, 255, 0.45) !important; background: #FFFFFF !important; color: #0A2540 !important; }
-.gate-row .g-bad { background: #FFFFFF !important; border: 1px solid rgba(10, 37, 64, 0.08) !important; color: #697386 !important; }
+.gate-row .g-bad { background: #FFFFFF !important; border: 1px solid rgba(10, 37, 64, 0.08) !important; color: #525866 !important; }
 .gate-row .g-arr, .pipe-arr, .why-vs .g-arr { color: #4F46E5 !important; }
 .pipe-art { background: #F7F9FC !important; color: #4F46E5 !important; border: 1px solid rgba(99, 91, 255, 0.18) !important; }
 
@@ -1560,7 +1539,7 @@ img{max-width:100%;display:block}
 .pr-files-inline .pr-files-lbl {
   font-size: 12.5px !important;
   font-weight: 700 !important;
-  color: #697386 !important;
+  color: #525866 !important;
 }
 .pr-files-inline .file-btns {
   display: inline-flex !important;
@@ -1600,7 +1579,7 @@ img{max-width:100%;display:block}
 .pr-col-lbl {
   font-size: 12px !important;
   font-weight: 700 !important;
-  color: #697386 !important;
+  color: #525866 !important;
   letter-spacing: -0.01em !important;
 }
 .ly-practice .pr-steps {
@@ -4077,4 +4056,207 @@ button.circ-node:not(.is-active){opacity:.45}
 @media (max-width:900px){
   .fh-body{grid-template-columns:minmax(0,1fr)}
   .fh-nest{min-height:320px}
+}
+
+
+/* =====================================================================
+   DESIGN SYSTEM v7 (2026-12-31 approved, unified across all sessions)
+   Tokens: #FFFFFF / #F4F4F5, text #262A34 / #3F4451 / #525866,
+   action #4F46E5, ok #1F7A4C, warn #A94409, scale 48/32/22/16/14px.
+   ===================================================================== */
+.vs-pill.bad .vs-ic,
+.gate-row .g-bad,
+.pr-files-inline .pr-files-lbl,
+.pr-col-lbl { color: #525866 !important; }
+
+.st-head-l h1,
+.st-promo-txt strong,
+.sub-btn.on,
+.eyebrow-ul,
+.rm-lbl,
+.gate-row .g-good,
+.lnb-portal-link,
+.hud-right .float-dock-tab,
+.pr-topbar h1,
+.pr-stage-title,
+.ly-sw-head h1,
+.ly-asim-head h1,
+.toc-left h1,
+.chk-t,
+.pr-step-t,
+.close-inner h1,
+.close-inner h1 .ms-grad,
+.st-cap,
+.inl-code,
+.ly-comp h1,
+.ly-vis h1,
+.ly-wwh h1 { color: #262A34 !important; }
+
+.eyebrow-ul { border-bottom-color: #262A34 !important; }
+
+.st-head-r p,
+.st-promo-txt p,
+.close-inner p,
+.grp-btn { color: #3F4451 !important; }
+
+/* v7 Typography scale: 48 / 32 / 22 / 16 / 14 */
+.st-head-l h1,
+.close-inner h1,
+.ly-section .sec-left h1 { font-size: 48px !important; }
+
+.pr-topbar h1,
+.ly-practice h1,
+.ly-sw-head h1,
+.ly-asim-head h1,
+.toc-left h1,
+.ly-toc h1,
+.ly-comp h1,
+.ly-vis h1,
+.ly-wwh h1,
+.ff-title,
+.fh-title { font-size: 32px !important; }
+
+.chk-t,
+.ly-practice.ps-prose-mode .pr-step-t,
+.ly-practice.ps-prose-mode .pr-step.active .pr-step-t,
+.pr-step-t,
+.ff-card-title,
+.ff-detail-title,
+.fh-layer-title,
+.fh-detail-title,
+.ly-section .sec-left .goal,
+.modal-card h3,
+.modal-card h3.sn-title,
+.nd-h1 { font-size: 22px !important; }
+
+.chk-d,
+.chk-row strong,
+.chk-num,
+.ipyr-foot-txt,
+.pr-done-txt,
+.sec-done,
+.ff-subtitle,
+.ff-detail-line,
+.ff-jump,
+.asim-prompt-txt,
+.asim-rule,
+.asim-resp-txt,
+.asim-formula-txt,
+.close-inner p,
+.nd-callout p,
+.nd-h2 { font-size: 16px !important; }
+
+.ff-arrow,
+.ff-bridge-arrow,
+.grp-btn,
+.sub-btn,
+.lnb-portal-link,
+.lnb-open-btn,
+.hud-right > span,
+.hud-right > span > span,
+.hud-help-btn,
+.hud-right .hud-help-btn,
+.hud-help-q,
+.hud-right .float-dock-tab,
+.float-dock-tab,
+.fp-chev,
+.fp-empty,
+.fp-link,
+.fp-dl-btn,
+.ms-brand-lockup .ms-name,
+.ms-brand-lockup .ms-date,
+.st-cta,
+.st-head-r p,
+.st-brand,
+.st-cap,
+.st-link,
+.st-promo-txt p,
+.sec-jumps-lbl,
+.ly-section .sec-jumps-lbl,
+.pr-step,
+.pr-step b,
+.pr-stage-badge,
+.pr-stage-title,
+.pr-prompt-lbl,
+.pr-copy-btn,
+.pr-prompt-txt,
+.ly-practice.ps-prose-mode .pr-prompt-txt,
+.pr-done-lbl,
+.ly-sw-head p,
+.sw-tag,
+.chk-row span,
+.ipyr-foot-lbl,
+.sec-done span,
+.ly-asim-head p,
+.asim-prompt-lbl,
+.asim-col-lbl,
+.asim-col-state,
+.asim-resp-lbl,
+.asim-formula-lbl,
+.asim-vs span,
+.asim-verdict span,
+.tksp-nav-btn,
+.ff-chip,
+.ff-zone-badge,
+.ff-card-num,
+.ff-card-summary,
+.ff-card-time,
+.ff-loop-label,
+.ff-bridge-badge,
+.ff-detail-time,
+.fh-subtitle,
+.fh-crumb,
+.fh-layer-badge,
+.fh-layer-chip,
+.fh-agent-chips span,
+.fh-detail-tag,
+.fh-detail-owner,
+.fh-detail-desc,
+.fh-row-k,
+.fh-row-v,
+.fh-foot,
+.modal-card .sn-kicker,
+.hp-sec small,
+.hp-keys kbd,
+.nd-label,
+.nd-id,
+.nd-callout small,
+.inl-code,
+.ly-practice.ps-prose-mode .pr-step-t code,
+.ly-practice.ps-prose-mode .pr-step-d code { font-size: 14px !important; }
+
+/* Light surface for flow widget local zone */
+.ff-zone-local{background:#F4F4F5 !important;color:#262A34 !important}
+.ff-zone-badge-dark{color:#3F4451 !important}
+.ff-zone-local .ff-arrow{color:#525866 !important}
+.ff-zone-local .ff-card{background:#FFFFFF !important;color:#262A34 !important;border:1px solid #D9DAE0 !important}
+.ff-zone-local .ff-card:hover{background:#F7F7F8 !important}
+.ff-zone-local .ff-card.is-active{background:#FFFFFF !important;box-shadow:inset 0 0 0 2px #262A34 !important}
+.ff-zone-local .ff-card:focus-visible{outline-color:#262A34 !important}
+.ff-zone-local .ff-card-num,.ff-zone-local .ff-card-summary,.ff-zone-local .ff-card-time{color:#525866 !important}
+.ff-zone-local .ff-card.is-active .ff-card-num{color:#262A34 !important}
+.ff-zone-cloud .ff-card{background:#FFFFFF !important;border:1px solid #D9DAE0 !important}
+.ff-loop{height:26px !important}
+.ff-loop-label{top:10px !important}
+
+/* Prevent check-cards clipping on shorter viewports */
+.slide.ly-sw { overflow-y: auto; }
+@media (max-height: 780px) {
+  .ff-subtitle, .ff-detail-line, .ff-jump { font-size: 14px !important; }
+  .ff-card-title, .ff-detail-title { font-size: 22px !important; }
+  .ly-sw:has(.chk-grid) { justify-content: flex-start; gap: 12px; padding-top: 16px; padding-bottom: 12px; }
+  .chk-grid.cols-3 .chk-card, .chk-grid .chk-card { min-height: 0; }
+  .chk-card { padding: 18px 20px; gap: 8px; }
+  .chk-row { padding: 10px 14px; }
+  .ipyr-foot { margin-top: 0; }
+  .ly-practice.ps-prose-mode .pr-col { overflow-y: auto !important; }
+  .ff-window{gap:6px !important;padding:12px 18px !important}
+  .ff-zone{padding:8px 14px !important;gap:5px !important}
+  .ff-card{padding:8px 12px !important;gap:2px !important}
+  .ff-zone-local{flex-grow:1 !important;padding-top:6px !important;padding-bottom:6px !important}
+  .ff-zone-local .ff-card{padding:6px 12px !important}
+  .ff-loop{height:20px !important;margin-top:2px !important}
+  .ff-loop-label{top:4px !important}
+  .ff-detail{padding:6px 14px !important}
+  .ff-zone-cloud{padding-bottom:4px !important}
 }

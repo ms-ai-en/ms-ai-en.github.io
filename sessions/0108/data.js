@@ -17,7 +17,7 @@ window.SESSION_DATA = {
   {
     "group_id": "00",
     "label": "시작하기",
-    "time": "09:30 ~ 09:50",
+    "time": "09:30~09:50",
     "product": "Spec-Driven Engineering",
     "icon": "copilot",
     "warning": "오늘 실습의 공통 예시는 Pickle AI의 공개 정보만 사용합니다. 외부에 공개되지 않은 내부 구조는 반드시 [추정]으로 표시합니다.",
@@ -181,7 +181,7 @@ window.SESSION_DATA = {
   {
     "group_id": "01",
     "label": "조사 · 리버스 엔지니어링과 타사 조사",
-    "time": "09:50 ~ 10:50",
+    "time": "09:50~10:50",
     "product": "Discovery & Research",
     "icon": "vscode",
     "warning": "공개 문서와 기사에서 확인한 [사실]과 팀의 [추정], [미확인]을 반드시 구분해 적으세요.",
@@ -277,7 +277,7 @@ window.SESSION_DATA = {
   {
     "group_id": "02",
     "label": "AI와 함께 쓰는 PRD",
-    "time": "10:50 ~ 12:30",
+    "time": "10:50~12:30",
     "product": "Spec-Driven PRD",
     "icon": "check",
     "warning": "점심(12:30 ~ 13:30) 전까지 팀 PRD 1차 본과 상호 검토를 마칩니다. 수치에는 반드시 측정 방법과 평가셋을 붙이세요.",
@@ -405,7 +405,7 @@ window.SESSION_DATA = {
   {
     "group_id": "03",
     "label": "ADR · 결정과 이유를 남기기",
-    "time": "13:30 ~ 14:20",
+    "time": "13:30~14:20",
     "product": "Architecture Decision",
     "icon": "branch",
     "warning": "점심(12:30 ~ 13:30) 이후 첫 파트입니다. AI에게 선택지 비교는 맡기되, 최종 결정과 트레이드오프 수용은 반드시 팀이 합니다.",
@@ -484,7 +484,7 @@ window.SESSION_DATA = {
   {
     "group_id": "04",
     "label": "BDD · 요구를 실행 가능한 시나리오로",
-    "time": "14:20 ~ 15:20",
+    "time": "14:20~15:20",
     "product": "Executable Spec · BDD",
     "icon": "actions",
     "warning": "AI 응답은 문구가 매번 달라집니다. 문장 완전 일치가 아니라 인용·고정 문구·승인 차단·상태 코드처럼 검증 가능한 조건으로 쓰세요.",
@@ -606,7 +606,7 @@ window.SESSION_DATA = {
   {
     "group_id": "05",
     "label": "작업 분해와 Software Factory",
-    "time": "15:20 ~ 16:30",
+    "time": "15:20~16:30",
     "product": "Software Factory",
     "icon": "copilot",
     "warning": "실습은 전원 VS Code Copilot Agent 모드로 진행합니다. GitHub Copilot 클라우드 코딩 에이전트(이슈 할당 -> 자동 PR)는 강사 시연이며, 요금제가 허용하는 학생만 선택 실습합니다.",
@@ -696,7 +696,7 @@ window.SESSION_DATA = {
   {
     "group_id": "06",
     "label": "AI Slop 판별과 리뷰 게이트",
-    "time": "16:30 ~ 17:20",
+    "time": "16:30~17:20",
     "product": "Anti-Slop & Review Gate",
     "icon": "shield",
     "warning": "에이전트가 만든 결과물을 읽지 않고 승인(LGTM)하면 slop이 저장소에 쌓여 다음 에이전트가 그대로 복제합니다.",
@@ -804,7 +804,7 @@ window.SESSION_DATA = {
   {
     "group_id": "07",
     "label": "데이터 · 평가셋 관리",
-    "time": "17:20 ~ 18:00",
+    "time": "17:20~18:00",
     "product": "Data & Eval Governance",
     "icon": "foundry",
     "warning": "민감 정보나 개인정보가 포함된 원천 데이터는 Git 저장소에 커밋하지 말고, 대장(data-register.md)에 보관 위치와 접근 권한만 기록하세요.",
@@ -854,7 +854,7 @@ window.SESSION_DATA = {
   {
     "group_id": "08",
     "label": "팀 킥오프와 정리",
-    "time": "18:00 ~ 18:30",
+    "time": "18:00~18:30",
     "product": "Team Project Kickoff",
     "icon": "microsoft",
     "warning": "프로젝트 발표가 끝나면 실습·프로젝트용 Azure 리소스를 정리해 불필요한 과금을 방지하세요.",

@@ -4616,7 +4616,7 @@ function is1230ModalOpen() {
 }
 
 function setup1230InstructorTools() {
-  if (!is1230Session() || document.getElementById("btn1230Help")) return;
+  if (document.getElementById("btn1230Help")) return;
   const right = document.querySelector(".hud-top .hud-right");
   if (right) {
     const help = document.createElement("button");
@@ -4703,7 +4703,7 @@ function render1230NotePanel() {
   const dock = document.getElementById("noteDock");
   if (!dock) return;
   const s = FLAT[st.idx] && FLAT[st.idx].slide;
-  const n = (s && s.speakerNote) || { core: "", points: [], next: "" };
+  const n = (s && s.speakerNote) || { core: "이 슬라이드에는 별도 강사 노트가 없습니다.", points: [], next: "" };
   const pts = Array.isArray(n.points) ? n.points : [];
   const scroll = dock.querySelector(".nd-body");
   const prevTop = scroll ? scroll.scrollTop : 0;
@@ -4735,7 +4735,6 @@ function render1230NotePanel() {
 }
 
 function set1230NotePanel(open) {
-  if (!is1230Session()) return;
   const dock = document.getElementById("noteDock");
   const stage = document.getElementById("deckStage");
   if (!dock || !stage) return;
@@ -4778,7 +4777,6 @@ closeModals = function () {
 };
 
 function open1230HelpModal() {
-  if (!is1230Session()) return;
   const card = document.getElementById("modalCard");
   const row = (keys, text) => '<li><span class="hp-keys">' + keys.map(k => '<kbd>' + esc(k) + '</kbd>').join("") + '</span><span class="hp-txt">' + esc(text) + '</span></li>';
   open1230ModalShell(card, [
@@ -4809,7 +4807,6 @@ function open1230HelpModal() {
 }
 
 document.addEventListener("keydown", e => {
-  if (!is1230Session()) return;
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
@@ -4835,8 +4832,8 @@ document.addEventListener("keydown", e => {
     }
     return;
   }
-  // 12/30 실습(practice-split) 전용: 한 번에 한 단계만 표시, 파워포인트처럼 →/Space 다음 단계, ← 이전 단계, 끝에서 슬라이드 이동
-  if (!is1230ModalOpen() && ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", " ", "Spacebar", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(k)) {
+  // 12/30·12/31 실습(practice-split) 전용: 한 번에 한 단계만 표시, 파워포인트처럼 →/Space 다음 단계, ← 이전 단계, 끝에서 슬라이드 이동
+  if (is1230Session() && !is1230ModalOpen() && ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", " ", "Spacebar", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(k)) {
     const curP = FLAT[st.idx] && FLAT[st.idx].slide;
     const wrapP = document.getElementById("slideWrap");
     const hasChev = wrapP && wrapP.querySelector('[data-iw-id="flow-widget"][data-iw-chev="1"]');

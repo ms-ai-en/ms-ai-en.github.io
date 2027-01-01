@@ -1,56 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<svg font-family="Inter, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
     <marker id="arrd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2560E8"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
     </marker>
     <style>
       text { font-family: "Noto Sans KR", "Inter", sans-serif; }
-      .k { font-size: 14px; font-weight: 700; fill: #2560E8; letter-spacing: 0.04em; }
-      .h { font-size: 26px; font-weight: 800; fill: #0A2540; }
+      .k { font-size: 14px; font-weight: 700; fill: #4F46E5; letter-spacing: 0.04em; }
+      .h { font-size: 26px; font-weight: 800; fill: #262A34; }
       .sub { font-size: 16px; font-weight: 500; fill: #525866; }
-      .lt { font-size: 17px; font-weight: 800; fill: #0A2540; }
+      .lt { font-size: 17px; font-weight: 800; fill: #262A34; }
       .ld { font-size: 14px; font-weight: 500; fill: #3F4451; }
-      .tag { font-size: 12px; font-weight: 800; fill: #2560E8; }
+      .tag { font-size: 12px; font-weight: 800; fill: #4F46E5; }
       .warn { font-size: 14px; font-weight: 700; fill: #A94409; }
     </style>
   </defs>
   <rect width="1280" height="720" fill="#FFFFFF"/>
-  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F7F9FC" stroke="#E4E4E7" stroke-width="1.5"/>
+  <rect x="36" y="32" width="1208" height="656" rx="16" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1.5"/>
 
   <text x="72" y="82" class="k">DEFENSE IN DEPTH · 12/31 + 01/05 + 01/06</text>
   <text x="72" y="118" class="h">모델보다 먼저 도는 코드, 5겹 다층 방어 아키텍처</text>
   <text x="72" y="146" class="sub">단일 지시문만으로는 우회 공격을 막을 수 없습니다. 입력부터 도구 실행, 최종 출력까지 책임을 층위로 나눕니다.</text>
 
   <!-- 5 vertical flow layers -->
-  <rect x="72" y="182" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <rect x="72" y="182" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
   <text x="96" y="210" class="tag">LAYER 1 · 앱 사전 검사 (guard.py check_input)</text>
   <text x="96" y="238" class="lt">모델 호출 전 결정적 코드 차단</text>
   <text x="430" y="238" class="ld">알려진 인젝션 패턴 차단 · 이메일/전화번호/주민번호 전송 전 PII 마스킹</text>
 
-  <line x1="640" y1="256" x2="640" y2="278" stroke="#2560E8" stroke-width="2" marker-end="url(#arrd)"/>
+  <line x1="640" y1="256" x2="640" y2="278" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrd)"/>
 
   <rect x="72" y="282" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="96" y="310" class="tag">LAYER 2 · Foundry 가드레일 (Microsoft.DefaultV2)</text>
   <text x="96" y="338" class="lt">4개 검사 지점 실시간 필터</text>
   <text x="430" y="338" class="ld">사용자 입력 · 도구 호출(Preview) · 도구 응답(Preview) · 최종 출력의 유해/공격 차단</text>
 
-  <line x1="640" y1="356" x2="640" y2="378" stroke="#2560E8" stroke-width="2" marker-end="url(#arrd)"/>
+  <line x1="640" y1="356" x2="640" y2="378" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrd)"/>
 
   <rect x="72" y="382" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="96" y="410" class="tag">LAYER 3 · 에이전트 지시문 · 문서 등급 (12/31 연계)</text>
   <text x="96" y="438" class="lt">업무 규칙과 근거 범위 격리</text>
   <text x="430" y="438" class="ld">공개 등급 문서(PUBLIC_CS)만 연결 · 권한 밖 확정(면제/환불/미확정 일정) 거부 + 담당자 이관</text>
 
-  <line x1="640" y1="456" x2="640" y2="478" stroke="#2560E8" stroke-width="2" marker-end="url(#arrd)"/>
+  <line x1="640" y1="456" x2="640" y2="478" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrd)"/>
 
   <rect x="72" y="482" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
   <text x="96" y="510" class="tag">LAYER 4 · 도구 허용 목록 · 사람 승인 경계 (01/05 연계)</text>
   <text x="96" y="538" class="lt">쓰기 동작 차단과 HITL 승인</text>
   <text x="430" y="538" class="ld">읽기/쓰기 도구 분리 · 외부 영향이 큰 동작은 사람 승인 없이는 실행 불가</text>
 
-  <line x1="640" y1="556" x2="640" y2="578" stroke="#2560E8" stroke-width="2" marker-end="url(#arrd)"/>
+  <line x1="640" y1="556" x2="640" y2="578" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrd)"/>
 
-  <rect x="72" y="582" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#2560E8" stroke-width="2"/>
+  <rect x="72" y="582" width="1136" height="74" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
   <text x="96" y="610" class="tag">LAYER 5 · 앱 사후 검사 (guard.py check_output)</text>
   <text x="96" y="638" class="lt">금지 확정 문구 · 내부 표식 최종 차단</text>
   <text x="430" y="638" class="ld">INTERNAL_OPS 유출, "면제되었습니다/환불 처리되었습니다" 감지 시 안전한 고정 응답으로 교체</text>
