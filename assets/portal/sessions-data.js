@@ -42,8 +42,9 @@ window.PORTAL_SESSIONS = {
     {
       "date": "01.04",
       "day": "월",
-      "title": "Azure AI Search · RAG 아키텍처",
-      "interactive": false
+      "id": "0104",
+      "title": "회사 문서로 답하는 챗봇 (RAG)",
+      "interactive": true
     },
     {
       "date": "01.05",
@@ -62,8 +63,9 @@ window.PORTAL_SESSIONS = {
     {
       "date": "01.07",
       "day": "목",
-      "title": "SI·컨설팅 프로젝트 수행 절차",
-      "interactive": false
+      "id": "0107",
+      "title": "SI·컨설팅 제안 실무",
+      "interactive": true
     },
     {
       "date": "01.08",
@@ -498,9 +500,9 @@ window.PORTAL_SESSIONS = {
       "time": "09:30~18:30",
       "title": "Azure AI Search 기반 RAG 아키텍처 구현",
       "shortTitle": "Azure AI Search · RAG 아키텍처",
-      "tagline": "하이브리드 검색과 근거 인용으로 RAG 정확도를 끌어올린다",
-      "summary": "문서 청킹·임베딩·인덱스 설계부터 키워드·벡터 하이브리드 검색과 시맨틱 랭커를 결합해 출처 근거 기반의 엔터프라이즈 RAG 파이프라인을 구현합니다.",
-      "deliverable": "Azure AI Search 벡터 인덱스 · 하이브리드 검색 기반 RAG 파이프라인",
+      "tagline": "챗봇이 틀리는 장면에서 기술을 하나씩 배웁니다",
+      "summary": "매 시간 챗봇이 실제로 틀리는 장면 하나로 시작해 RAG, 임베딩, 청킹, Document Intelligence, 하이브리드 검색, 지식 나누기, 질문 고쳐 쓰기로 고칩니다. 마지막 시간에는 혼자 처음부터 챗봇 하나를 만들어 링크로 나눕니다. 코드는 쓰지 않습니다.",
+      "deliverable": "근거를 대는 챗봇 · 이름표를 단 규정집 · 혼자 만든 챗봇과 공유 링크",
       "icon": "azure_openai",
       "mark": "rag_search",
       "art": "./assets/portal/art/art_0104.webp",
@@ -511,52 +513,98 @@ window.PORTAL_SESSIONS = {
         ],
         [
           "foundry",
-          "Vector Index"
+          "Foundry IQ"
+        ],
+        [
+          "azure_openai",
+          "Document Intelligence"
         ],
         [
           "shield",
-          "Grounding · Citation"
+          "출처 인용"
         ]
+      ],
+      "metrics": [
+        {
+          "k": "쓰는 코드",
+          "v": "0줄",
+          "pct": 100,
+          "sub": "포털에서 누르고 문서를 넣어 만듭니다"
+        },
+        {
+          "k": "배우는 기술",
+          "v": "7가지",
+          "pct": 100,
+          "sub": "한 시간에 하나씩, 틀리는 장면에서 시작합니다"
+        }
       ],
       "status": "planned",
       "url": "./sessions/0104/",
-      "slidesCount": 0,
-      "filesCount": 0,
+      "slidesCount": 86,
+      "filesCount": 3,
       "modules": [
         {
-          "id": "",
-          "label": "RAG 아키텍처 · 청킹 전략",
-          "time": "",
+          "id": "00",
+          "label": "시작",
+          "time": "들어오면서",
           "startIdx": 0,
-          "count": 0
+          "count": 3
         },
         {
-          "id": "",
-          "label": "임베딩 · 벡터 인덱스 설계",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "01",
+          "label": "RAG와 출처 인용",
+          "time": "문서를 펴고 답하기",
+          "startIdx": 3,
+          "count": 11
         },
         {
-          "id": "",
-          "label": "하이브리드 검색 · 시맨틱 랭커",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "02",
+          "label": "임베딩과 인덱스",
+          "time": "뜻으로 찾기",
+          "startIdx": 14,
+          "count": 10
         },
         {
-          "id": "",
-          "label": "컨텍스트 주입 · 근거 인용",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "03",
+          "label": "청킹",
+          "time": "조각과 이름표",
+          "startIdx": 24,
+          "count": 11
         },
         {
-          "id": "",
-          "label": "검색 품질 점검 · 튜닝",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "04",
+          "label": "Document Intelligence",
+          "time": "사진을 글자로",
+          "startIdx": 35,
+          "count": 11
+        },
+        {
+          "id": "05",
+          "label": "하이브리드 검색과 시맨틱 랭커",
+          "time": "섞고, 다시 줄 세우기",
+          "startIdx": 46,
+          "count": 10
+        },
+        {
+          "id": "06",
+          "label": "지식 나누기",
+          "time": "누가 볼 문서인가",
+          "startIdx": 56,
+          "count": 10
+        },
+        {
+          "id": "07",
+          "label": "질문 고쳐 쓰기와 답 설계",
+          "time": "찾으러 가게 만들기",
+          "startIdx": 66,
+          "count": 11
+        },
+        {
+          "id": "08",
+          "label": "RAG 한 바퀴",
+          "time": "혼자 처음부터",
+          "startIdx": 77,
+          "count": 9
         }
       ]
     },
@@ -831,65 +879,111 @@ window.PORTAL_SESSIONS = {
       "time": "09:30~18:30",
       "title": "SI·컨설팅 프로젝트 수행 절차와 제안 실무",
       "shortTitle": "SI·컨설팅 프로젝트 수행 절차",
-      "tagline": "RFP 분석부터 제안서, 견적, WBS까지 프로젝트 수행 절차를 익힌다",
-      "summary": "SI·컨설팅 프로젝트 수행 절차를 따라 RFP를 분석하고, 제안서 구성, 견적(M/M) 산정, WBS 작성까지 제안 실무를 실습합니다.",
-      "deliverable": "RFP 분석표 · 제안서 목차 · 견적 산정표 · WBS",
+      "tagline": "하나를 정하면 금액과 날짜가 같이 움직입니다",
+      "summary": "고객의 부탁을 받아 안 적힌 것을 묻고, 견적 계산기를 만들고, 며칠 버틸 수 있는지 세고, 40일 안에 끝나는 일정을 짭니다. 오후에는 고객 자료로 돌아가는 화면과 직접 잰 숫자의 제안서를 만들고, 변경 요청을 합의서로 남깁니다. 마지막 시간에는 처음 보는 회사에 혼자 한 장을 제안합니다.",
+      "deliverable": "질의서와 전제 · 견적 계산기 · 예산안 · 일정표 · 시제품 · 제안서 · 변경 합의서",
       "icon": "foundry_models",
       "mark": "finetune",
       "art": "./assets/portal/art/art_0107.webp",
       "chips": [
         [
           "check",
-          "RFP 분석"
+          "질의와 전제"
         ],
         [
           "foundry",
-          "제안서"
+          "견적과 예산안"
         ],
         [
-          "check",
-          "견적 · WBS"
+          "branch",
+          "WBS와 주공정"
+        ],
+        [
+          "azure_openai",
+          "시제품과 제안서"
         ]
+      ],
+      "metrics": [
+        {
+          "k": "직접 만져 보는 판",
+          "v": "5개",
+          "pct": 100,
+          "sub": "누르면 금액과 날짜가 바로 바뀝니다"
+        },
+        {
+          "k": "손에 남는 것",
+          "v": "8개",
+          "pct": 100,
+          "sub": "한 시간에 하나씩, 프로젝트에서 그대로 씁니다"
+        }
       ],
       "status": "planned",
       "url": "./sessions/0107/",
-      "slidesCount": 0,
-      "filesCount": 0,
+      "slidesCount": 83,
+      "filesCount": 3,
       "modules": [
         {
-          "id": "",
-          "label": "SI·컨설팅 프로젝트 수행 절차",
-          "time": "",
+          "id": "00",
+          "label": "시작",
+          "time": "들어오면서",
           "startIdx": 0,
-          "count": 0
+          "count": 3
         },
         {
-          "id": "",
-          "label": "RFP 분석",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "01",
+          "label": "질의",
+          "time": "안 적힌 것 묻기",
+          "startIdx": 3,
+          "count": 11
         },
         {
-          "id": "",
-          "label": "제안서 구성",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "02",
+          "label": "견적",
+          "time": "9,000만 원 안에 넣기",
+          "startIdx": 14,
+          "count": 10
         },
         {
-          "id": "",
-          "label": "견적(M/M) 산정",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "03",
+          "label": "예산안",
+          "time": "얼마가 남나",
+          "startIdx": 24,
+          "count": 10
         },
         {
-          "id": "",
-          "label": "WBS 작성",
-          "time": "",
-          "startIdx": 0,
-          "count": 0
+          "id": "04",
+          "label": "WBS와 주공정",
+          "time": "40일 안에 끝내기",
+          "startIdx": 34,
+          "count": 11
+        },
+        {
+          "id": "05",
+          "label": "시제품",
+          "time": "고객 자료로 돌아가는 화면",
+          "startIdx": 45,
+          "count": 10
+        },
+        {
+          "id": "06",
+          "label": "제안서",
+          "time": "잰 숫자로 약속하기",
+          "startIdx": 55,
+          "count": 9
+        },
+        {
+          "id": "07",
+          "label": "변경 요청",
+          "time": "9,000만 원 그대로 지키기",
+          "startIdx": 64,
+          "count": 11
+        },
+        {
+          "id": "08",
+          "label": "약식 제안서",
+          "time": "처음 보는 회사에 한 장",
+          "startIdx": 75,
+          "count": 8
         }
       ]
     },
